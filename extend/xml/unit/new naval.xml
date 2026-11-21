@@ -365,10 +365,7 @@
 		</Row>
 
 		<!--*****************************以下为新增*******************************************-->
-		<Row>
-			<UnitType>UNIT_FUTURE_CARRIER</UnitType>
-			<PromotionType>PROMOTION_CARRIER_FIGHTER_SORTIE_2</PromotionType>
-		</Row>
+
 		<Row>
 			<UnitType>UNIT_FUTURE_CARRIER</UnitType>
 			<PromotionType>PROMOTION_ONLY_DEFENSIVE</PromotionType>

@@ -662,10 +662,6 @@
 		</Update>
 
 
-		<Update>
-			<Set  Combat="200" PrereqTech="TECH_PLANETARY_NETWORKS"/>
-			<Where Type="UNIT_UAV" />
-		</Update>
 
 
 		<Update>

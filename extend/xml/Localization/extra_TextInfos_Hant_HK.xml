@@ -9973,12 +9973,7 @@
 		</Replace>
 
 
-		<Row Tag="TXT_KEY_PROMOTION_CARRIER_FIGHTER_SORTIE_2">
-			<Text>快速调度</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_CARRIER_FIGHTER_SORTIE_2_HELP">
-			<Text>每回合+1[COLOR_POSITIVE_TEXT]攻击[ENDCOLOR]或[COLOR_POSITIVE_TEXT]游猎[ENDCOLOR]次数。</Text>
-		</Row>
+
 
 		<Row Tag="TXT_KEY_PROMOTION_CQB_COMBAT_3">
 			<Text>防守三级</Text>

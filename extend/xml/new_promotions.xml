@@ -551,18 +551,6 @@
 		</Update>
 		
 
-		<Row>
-			<Type>PROMOTION_CARRIER_FIGHTER_SORTIE_2</Type>
-			<Description>TXT_KEY_PROMOTION_CARRIER_FIGHTER_SORTIE_2</Description>
-			<Help>TXT_KEY_PROMOTION_CARRIER_FIGHTER_SORTIE_2_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>true</CannotBeChosen>
-			<ExtraAttacks>1</ExtraAttacks>
-			<PortraitIndex>13</PortraitIndex>
-			<IconAtlas>promoVP_atlas_02</IconAtlas>
-			<PediaType>PEDIA_AIR</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_CARRIER_FIGHTER_SORTIE_2</PediaEntry>
-		</Row>
 
 		<Row>
 			<Type>PROMOTION_SPY_ADJACENCY_BUFF</Type>
@@ -3581,8 +3569,8 @@
 			<Description>TXT_KEY_PROMOTION_BLIALI</Description>
 			<Help>TXT_KEY_PROMOTION_BLIALI_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>MORE_NEW_PROMOS_ATLAS</IconAtlas>
+			<PortraitIndex>19</PortraitIndex>
+			<IconAtlas>promoMUC_atlas_01</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_BLIALI</PediaEntry>
 			<CannotBeChosen>true</CannotBeChosen>
@@ -3747,9 +3735,9 @@
 			<Description>TXT_KEY_PROMOTION_URBAN</Description>
 			<Help>TXT_KEY_PROMOTION_URBAN_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PortraitIndex>19</PortraitIndex>
+			<PortraitIndex>63</PortraitIndex>
 			<CannotBeChosen>true</CannotBeChosen>
-			<IconAtlas>promoMUC_atlas_01</IconAtlas>
+			<IconAtlas>promoVP_atlas_03</IconAtlas>
 			<PediaType>PEDIA_ATTRIBUTES</PediaType>
 			<PediaEntry>TXT_KEY_PROMOTION_URBAN</PediaEntry>
 			<SiegeInflictDamageChangeMaxHPPercent>8</SiegeInflictDamageChangeMaxHPPercent>

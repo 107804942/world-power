@@ -1698,7 +1698,7 @@
 				<BuildingClass>BUILDINGCLASS_MINEFIELD</BuildingClass>
 				<Cost>5000</Cost>
 				<GoldMaintenance>100</GoldMaintenance>
-				<PrereqTech>TECH_ARTIFICIAL_INTELLIGENCE</PrereqTech>
+				<PrereqTech>TECH_PLANETARY_NETWORKS</PrereqTech>
 				<Description>TXT_KEY_BUILDING_MINEFIELD</Description>
 				<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MINEFIELD_TEXT</Civilopedia>
 				<Strategy>TXT_KEY_SP_CITY_MILITARY_BUILDINGS_STRATEGY</Strategy>
