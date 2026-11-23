@@ -76,9 +76,8 @@ WHERE Class = 'UNITCLASS_LITTORAL_COMBAT_SHIP';
 -------------------------------------------------------------------------
 -- ÐÂº½Ä¸½úÉý
 -------------------------------------------------------------------------
-
-INSERT INTO SPCarrierTransferPromotions (CarrierPromotionType, FighterPromotionType) VALUES
-('PROMOTION_CARRIER_FIGHTER_SORTIE_2', 'PROMOTION_CARRIER_FIGHTER_SORTIE_2');
+--INSERT INTO SPCarrierTransferPromotions (CarrierPromotionType, FighterPromotionType) VALUES
+--('PROMOTION_CARRIER_FIGHTER_SORTIE_2', 'PROMOTION_CARRIER_FIGHTER_SORTIE_2');
 
 -------------------------------------------------------------------------
 -- Ô¶³Ì¼Ð»÷

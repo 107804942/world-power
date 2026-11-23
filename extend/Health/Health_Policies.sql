@@ -5,8 +5,6 @@
 --CREATE TABLE IF NOT EXISTS Policy_CityYieldPerXPopChanges (PolicyType TEXT DEFAULT NULL,YieldType TEXT DEFAULT NULL, Yield INTEGER DEFAULT 0);
 
 
-
-
 INSERT INTO Policy_ImprovementYieldChanges (PolicyType,	ImprovementType,YieldType,			Yield)
 SELECT 'POLICY_KNOWLEDGE_6','IMPROVEMENT_PLANTATION',	'YIELD_HEALTH',		2 ;
 

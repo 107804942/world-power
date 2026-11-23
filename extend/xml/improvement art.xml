@@ -32,12 +32,7 @@
 			<FriendlyName>GENERATOR</FriendlyName>
 		</Row>
 
-		<Row>
-			<Type>ART_DEF_IMPROVEMENT_COMM_ARRAY</Type>
-			<LandmarkType>Improvement</LandmarkType>
-			<FriendlyName>COMM_ARRAY</FriendlyName>
-		</Row>
-
+		
 
 
 		<Row>
@@ -243,37 +238,7 @@
 
 
 
-		<Row>
-			<Era>Any</Era>
-			<State>Constructed</State>
-			<Scale>1.0</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
-			<Model>CommsArray.fxsxml</Model>
-		</Row>
-		<Row>
-			<Era>Any</Era>
-			<State>Pillaged</State>
-			<Scale>1.0</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
-			<Model>CommsArray_PL.fxsxml</Model>
-		</Row>
-		<Row>
-			<Era>Any</Era>
-			<State>UnderConstruction</State>
-			<Scale>1.0</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
-			<Model>CommsArray_build.fxsxml</Model>
-		</Row>
-
-
-
-
+		
 
 
 
@@ -627,12 +592,7 @@
 			<TileType>Improvement</TileType>
 			<Asset>sv_NaturePreserve.dds</Asset>
 		</Row>
-		<Row>
-			<StrategicViewType>ART_DEF_IMPROVEMENT_COMM_ARRAY</StrategicViewType>
-			<TileType>Improvement</TileType>
-			<Asset>sv_CommArray.dds</Asset>
-		</Row>
-
+	
 
 
 		<Row>

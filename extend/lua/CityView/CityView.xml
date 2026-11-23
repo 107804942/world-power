@@ -294,8 +294,8 @@
 		<Stack Anchor="L,T" Offset="280,-36" Size="0,0" StackGrowth="Bottom" Padding="4">
 			<!-- Purchase Production Button -->
 			<GridButton ID="PurchaseButton" Anchor="L,C" Size="220,36" Offset="0,0" Style="SmallButton" ToolTip="TXT_KEY_CITYVIEW_PURCHASE_TT">
-				<Label Anchor="C,C" Offset="-20,-1" String="[ICON_GOLD]/[ICON_PEACE]" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow"/>
-				<Label Anchor="C,C" Offset="25,-1" String="TXT_KEY_CITYVIEW_PURCHASE_BUTTON" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow"/>
+				<Label Anchor="C,C" Offset="-20,-1" String="[ICON_GOLD]/[ICON_PEACE]/[ICON_CULTURE]" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow"/>
+				<Label Anchor="C,C" Offset="40,-1" String="TXT_KEY_CITYVIEW_PURCHASE_BUTTON" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow"/>
 			</GridButton>
 			<!-- Choose/Change/Add Production Button -->
 			<GridButton Anchor="L,C" Size="220,36" Offset="0,0" ID="ProductionButton" Style="BaseButton" ToolTip="TXT_KEY_CITYVIEW_CHANGE_PROD_TT">

@@ -386,25 +386,6 @@
 
 	<UnitPromotions>
 
-	
-
-		<Row>
-			<Type>PROMOTION_AIR_RANGE_EXTEND</Type>
-			<Description>TXT_KEY_PROMOTION_AIR_RANGE_EXTEND</Description>
-			<Help>TXT_KEY_PROMOTION_AIR_RANGE_EXTEND_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PromotionPrereqOr1>PROMOTION_STRATEGIC_BOMBER</PromotionPrereqOr1>
-			<OrderPriority>5</OrderPriority>
-			<RangeChange>10</RangeChange>
-			<PortraitIndex>34</PortraitIndex>
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<PediaType>PEDIA_AIR</PediaType>
-			<ShowInPedia>0</ShowInPedia>
-			<PediaEntry>TXT_KEY_PROMOTION_AIR_RANGE_EXTEND</PediaEntry>
-		</Row>
-
-
-
 
 		<Row>
 			<Type>PROMOTION_EVASION</Type>
@@ -449,10 +430,7 @@
 			<PromotionType>PROMOTION_EVASION</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 		</Row>
-		<Row>
-			<PromotionType>PROMOTION_AIR_RANGE_EXTEND</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-		</Row>
+
 
 	</UnitPromotions_UnitCombats>
 
@@ -557,8 +535,8 @@
 			<Description>TXT_KEY_PROMOTION_SPY_ADJACENCY_BUFF</Description>
 			<Help>TXT_KEY_PROMOTION_SPY_ADJACENCY_BUFF_HELP</Help>
 			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>SPY_PROMOTION_ATLAS</IconAtlas>
+			<PortraitIndex>39</PortraitIndex>
+			<IconAtlas>MainRobotPromo_Atlas</IconAtlas>
 			<PediaType>PEDIA_SHARED</PediaType>
 			<OrderPriority>11</OrderPriority>
 			<CannotBeChosen>true</CannotBeChosen>

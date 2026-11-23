@@ -52,7 +52,7 @@ INSERT OR IGNORE INTO Building_FeatureYieldChanges (BuildingType, FeatureType, Y
 ('BUILDING_MONASTERY_OF_METEORA', 'FEATURE_FOREST',       'YIELD_FAITH',      1),
 ('BUILDING_GEOTHERMAL_PLANT',     'FEATURE_NEW_VOLCANO',  'YIELD_PRODUCTION',20),
 ('BUILDING_GEOTHERMAL_PLANT',     'FEATURE_NEW_VOLCANO',  'YIELD_SCIENCE',   20),
-('BUILDING_MEROE',                'FEATURE_OASIS',        'YIELD_PRODUCTION', 1),
+('BUILDING_MEROE',                'FEATURE_OASIS',        'YIELD_PRODUCTION', 2),
 ('BUILDING_MEROE',                'FEATURE_OASIS',        'YIELD_GOLD',       2);
 
 -- 人造生态圈：对环礁/绿洲的金/文化加成（批量生成）

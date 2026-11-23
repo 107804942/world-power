@@ -171,21 +171,6 @@
 
 
 
-			<!--******************通信列阵********************* -->
-		<Row>
-			<Type>IMPROVEMENT_COMM_ARRAY</Type>
-			<Description>TXT_KEY_IMPROVEMENT_COMM_ARRAY</Description>
-			<Civilopedia>TXT_KEY_IMPROVEMENT_COMM_ARRAY_TEXT</Civilopedia>
-			<Help>TXT_KEY_IMPROVEMENT_COMM_ARRAY_HELP</Help>
-			<ArtDefineTag>ART_DEF_IMPROVEMENT_BE_ARRAY</ArtDefineTag>
-			<NoTwoAdjacent>true</NoTwoAdjacent>
-			<PillageGold>120</PillageGold>
-			<PortraitIndex>0</PortraitIndex>
-			<ImprovementResource>RESOURCE_ELECTRICITY</ImprovementResource>
-			<ImprovementResourceQuantity>-2</ImprovementResourceQuantity>
-			<DestroyedWhenPillaged>true</DestroyedWhenPillaged>
-			<IconAtlas>FW_IMPROVEMENTS_ATLAS</IconAtlas>
-		</Row>
 
 
 
@@ -320,17 +305,7 @@
 		</Row>
 
 	
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>5</Yield>
-		</Row>
-		
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>-3</Yield>
-		</Row>
+	
 
 	
 	</Improvement_Yields>
@@ -497,26 +472,7 @@
 
 		
 	
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TerrainType>TERRAIN_GRASS</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TerrainType>TERRAIN_PLAINS</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TerrainType>TERRAIN_DESERT</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TerrainType>TERRAIN_TUNDRA</TerrainType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TerrainType>TERRAIN_SNOW</TerrainType>
-		</Row>	
+	
 	</Improvement_ValidTerrains>
 
 
@@ -587,18 +543,7 @@
 		</Row>
 
 
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<FeatureType>FEATURE_FOREST</FeatureType>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<FeatureType>FEATURE_MARSH</FeatureType>
-		</Row>
+	
 	</Improvement_ValidFeatures>
 
 
@@ -633,18 +578,7 @@
 		
 		
 	
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TechType>TECH_PHOTON_COMPUTER</TechType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<TechType>TECH_PHOTON_COMPUTER</TechType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
+		
 
 		<Row>
 			<ImprovementType>IMPROVEMENT_INDUSTRIAL_COMPLEX</ImprovementType>
@@ -669,12 +603,7 @@
 			<Yield>1</Yield>
 		</Row>
 	
-		<Row>
-			<PolicyType>POLICY_FREE_THOUGHT</PolicyType>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
+
 		
 	</Policy_ImprovementYieldChanges>
 
@@ -814,20 +743,7 @@
 
 
 		
-		<Row>
-			<Type>BUILD_COMM_ARRAY</Type>
-			<PrereqTech>TECH_PLANETARY_NETWORKS</PrereqTech>
-			<Time>1100</Time>
-			<ImprovementType>IMPROVEMENT_COMM_ARRAY</ImprovementType>
-			<Description>TXT_KEY_BUILD_COMM_ARRAY</Description>
-			<Help>TXT_KEY_BUILD_COMM_ARRAY_HELP</Help>
-			<Recommendation>TXT_KEY_BUILD_COMM_ARRAY_REC</Recommendation>
-			<EntityEvent>ENTITY_EVENT_BUILD</EntityEvent>
-			<HotKey>KB_Z</HotKey>
-			<OrderPriority>98</OrderPriority>
-			<IconIndex>1</IconIndex>
-			<IconAtlas>FW_IMPROVEMENTS_ATLAS</IconAtlas>
-		</Row>
+		
 
 		<Row>
 			<Type>BUILD_BE_ACADEMY</Type>
@@ -1069,29 +985,7 @@
 			<Time>600</Time>
 		</Row>
 		
-		<Row>
-			<BuildType>BUILD_COMM_ARRAY</BuildType>
-			<FeatureType>FEATURE_FOREST</FeatureType>
-			<PrereqTech>TECH_MINING</PrereqTech>
-			<Time>400</Time>
-			<Production>20</Production>
-			<Remove>true</Remove>
-		</Row>
-		<Row>
-			<BuildType>BUILD_COMM_ARRAY</BuildType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-			<PrereqTech>TECH_BRONZE_WORKING</PrereqTech>
-			<Time>700</Time>
-			<Remove>true</Remove>
-		</Row>
-		<Row>
-			<BuildType>BUILD_COMM_ARRAY</BuildType>
-			<FeatureType>FEATURE_MARSH</FeatureType>
-			<PrereqTech>TECH_MASONRY</PrereqTech>
-			<Time>600</Time>
-		</Row>
-
-
+		
 
 
 
@@ -1152,10 +1046,7 @@
 			<UnitType>UNIT_BRAZILIAN_LABOR</UnitType>
 			<BuildType>BUILD_GENERATOR</BuildType>
 		</Row>
-		<Row>
-			<UnitType>UNIT_BRAZILIAN_LABOR</UnitType>
-			<BuildType>BUILD_COMM_ARRAY</BuildType>
-		</Row>
+		
 
 		<Row>
 			<UnitType>UNIT_BRAZILIAN_LABOR</UnitType>
@@ -1196,10 +1087,7 @@
 			<UnitType>UNIT_WORKER</UnitType>
 			<BuildType>BUILD_GENERATOR</BuildType>
 		</Row>
-		<Row>
-			<UnitType>UNIT_WORKER</UnitType>
-			<BuildType>BUILD_COMM_ARRAY</BuildType>
-		</Row>
+	
 
 		<Row>
 			<UnitType>UNIT_WORKER</UnitType>

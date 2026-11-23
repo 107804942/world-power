@@ -248,20 +248,7 @@
 		
 		
 
-		<Row>
-			<Type>POLICY_TRADITION_LOYALTY</Type>
-			<Description>TXT_KEY_POLICY_TRADITION_LOYALTY</Description>
-			<Civilopedia>TXT_KEY_POLICY_TRADITION_LOYALTY_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_TRADITION_LOYALTY_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
-			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
-			<GridY>1</GridY>
-			<PortraitIndex>20</PortraitIndex>
-			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
-			<IconAtlasAchieved>ROG_POLICY_ATLAS_A</IconAtlasAchieved>
-			<WonderProductionModifier>15</WonderProductionModifier>
-		</Row>
+
 
 		<Row>
 			<Type>POLICY_GRANDEUR</Type>
@@ -285,12 +272,42 @@
 			<NumFreeGreatPeople>1</NumFreeGreatPeople>
 		</Row>
 		
-		
 		<Row>
 			<Type>POLICY_GRANDEUR_1</Type>
 			<Description>TXT_KEY_GRANDEUR_1</Description>
 			<Help>TXT_KEY_GRANDEUR_1_HELP</Help>
 			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_1_TEXT</Civilopedia>
+			<GridX>1</GridX>
+			<GridY>1</GridY>
+			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<PortraitIndex>23</PortraitIndex>
+			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>ROG_POLICY_ATLAS_A</IconAtlasAchieved>
+			<GoldenAgeDurationMod>33</GoldenAgeDurationMod>
+			<GreatPeopleRateModifier>10</GreatPeopleRateModifier>
+		</Row>
+
+		<Row>
+			<Type>POLICY_GRANDEUR_2</Type>
+			<Description>TXT_KEY_POLICY_GRANDEUR_2</Description>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_2_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_GRANDEUR_2_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<GridX>3</GridX>
+			<GridY>1</GridY>
+			<PortraitIndex>20</PortraitIndex>
+			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>ROG_POLICY_ATLAS_A</IconAtlasAchieved>
+			<WonderProductionModifier>15</WonderProductionModifier>
+		</Row>
+		
+		<Row>
+			<Type>POLICY_GRANDEUR_3</Type>
+			<Description>TXT_KEY_GRANDEUR_3</Description>
+			<Help>TXT_KEY_GRANDEUR_3_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_3_TEXT</Civilopedia>
 			<GridX>5</GridX>
 			<GridY>1</GridY>
 			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
@@ -300,12 +317,11 @@
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
 		</Row>
 		
-		
 		<Row>
-			<Type>POLICY_GRANDEUR_2</Type>
-			<Description>TXT_KEY_GRANDEUR_2</Description>
-			<Help>TXT_KEY_GRANDEUR_2_HELP</Help>
-			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_2_TEXT</Civilopedia>
+			<Type>POLICY_GRANDEUR_4</Type>
+			<Description>TXT_KEY_GRANDEUR_4</Description>
+			<Help>TXT_KEY_GRANDEUR_4_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_4_TEXT</Civilopedia>
 			<GridX>1</GridX>
 			<GridY>2</GridY>
 			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
@@ -319,10 +335,10 @@
 		
 		
 		<Row>
-			<Type>POLICY_GRANDEUR_3</Type>
-			<Description>TXT_KEY_GRANDEUR_3</Description>
-			<Help>TXT_KEY_GRANDEUR_3_HELP</Help>
-			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_3_TEXT</Civilopedia>
+			<Type>POLICY_GRANDEUR_5</Type>
+			<Description>TXT_KEY_GRANDEUR_5</Description>
+			<Help>TXT_KEY_GRANDEUR_5_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_5_TEXT</Civilopedia>
 			<GridX>3</GridX>
 			<GridY>2</GridY>
 			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
@@ -334,27 +350,12 @@
 			<!--<BuildingProductionModifier>15</BuildingProductionModifier>-->
 			<!--<WorkerSpeedModifier>25</WorkerSpeedModifier>-->
 		</Row>
-		<Row>
-			<Type>POLICY_GRANDEUR_4</Type>
-			<Description>TXT_KEY_GRANDEUR_4</Description>
-			<Help>TXT_KEY_GRANDEUR_4_HELP</Help>
-			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_4_TEXT</Civilopedia>
-			<GridX>1</GridX>
-			<GridY>1</GridY>
-			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
-			<CultureCost>10</CultureCost>
-			<PortraitIndex>23</PortraitIndex>
-			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
-			<IconAtlasAchieved>ROG_POLICY_ATLAS_A</IconAtlasAchieved>
-			<GoldenAgeDurationMod>33</GoldenAgeDurationMod>
-			<GreatPeopleRateModifier>10</GreatPeopleRateModifier>
-		</Row>
 		
 		<Row>
-			<Type>POLICY_GRANDEUR_5</Type>
-			<Description>TXT_KEY_GRANDEUR_5</Description>
-			<Help>TXT_KEY_GRANDEUR_5_HELP</Help>
-			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_5_TEXT</Civilopedia>
+			<Type>POLICY_GRANDEUR_6</Type>
+			<Description>TXT_KEY_GRANDEUR_6</Description>
+			<Help>TXT_KEY_GRANDEUR_6_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_6_TEXT</Civilopedia>
 			<GridX>5</GridX>
 			<GridY>2</GridY>
 			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
@@ -364,11 +365,11 @@
 			<IconAtlasAchieved>POLYNESIA_POLICY_A_ATLAS</IconAtlasAchieved>
 		</Row>
 		<Row>
-			<Type>POLICY_GRANDEUR_6</Type>
-			<Description>TXT_KEY_GRANDEUR_6</Description>
-			<Help>TXT_KEY_GRANDEUR_6_HELP</Help>
-			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_6_TEXT</Civilopedia>
-			<GridX>2</GridX>
+			<Type>POLICY_GRANDEUR_7</Type>
+			<Description>TXT_KEY_GRANDEUR_7</Description>
+			<Help>TXT_KEY_GRANDEUR_7_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_7_TEXT</Civilopedia>
+			<GridX>1</GridX>
 			<GridY>3</GridY>
 			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
 			<CultureCost>10</CultureCost>
@@ -378,13 +379,26 @@
 			<GarrisonedCityRangeStrikeModifier>50</GarrisonedCityRangeStrikeModifier>
 			<CityStrengthMod>25</CityStrengthMod>
 		</Row>
-
 		<Row>
-			<Type>POLICY_GRANDEUR_7</Type>
-			<Description>TXT_KEY_GRANDEUR_7</Description>
-			<Help>TXT_KEY_GRANDEUR_7_HELP</Help>
-			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_7_TEXT</Civilopedia>
-			<GridX>4</GridX>
+			<Type>POLICY_GRANDEUR_8</Type>
+			<Description>TXT_KEY_GRANDEUR_8</Description>
+			<Help>TXT_KEY_GRANDEUR_8_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_8_TEXT</Civilopedia>
+			<GridX>3</GridX>
+			<GridY>3</GridY>
+			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
+			<CultureCost>10</CultureCost>
+			<PortraitIndex>30</PortraitIndex>
+			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>ROG_POLICY_ATLAS_A</IconAtlasAchieved>
+		</Row>
+		
+		<Row>
+			<Type>POLICY_GRANDEUR_9</Type>
+			<Description>TXT_KEY_GRANDEUR_9</Description>
+			<Help>TXT_KEY_GRANDEUR_9_HELP</Help>
+			<Civilopedia>TXT_KEY_POLICY_GRANDEUR_9_TEXT</Civilopedia>
+			<GridX>5</GridX>
 			<GridY>3</GridY>
 			<PolicyBranchType>POLICY_BRANCH_GRANDEUR</PolicyBranchType>
 			<CultureCost>10</CultureCost>
@@ -392,8 +406,8 @@
 			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>ROG_POLICY_ATLAS_A</IconAtlasAchieved>
 		</Row>
-		
-		
+
+	
 		
 
 		<Row>
@@ -724,34 +738,34 @@
 
 	<Policy_BuildingClassHappiness>
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_JAIL</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		
 		
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_DUNGEON</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_SHERIFF_OFFICE</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_POLICE_STATION</BuildingClassType>
 			<Happiness>1</Happiness>
 		</Row>
@@ -764,7 +778,7 @@
 	
 	<Policy_GreatWorkYieldChanges>
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -903,33 +917,33 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_CARAVANSARY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MARKET</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_FINANCE_COMPANY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>2</YieldChange>
@@ -937,21 +951,21 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
@@ -959,7 +973,7 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<YieldChange>2</YieldChange>
@@ -975,52 +989,52 @@
 
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_TITANIUM</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_TITANIUM</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_HORSE</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -1028,13 +1042,13 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_COAL</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_COAL</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -1042,13 +1056,13 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -1056,13 +1070,13 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -1070,13 +1084,13 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_LUMBER</ResourceType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<ResourceType>RESOURCE_LUMBER</ResourceType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
@@ -1134,39 +1148,39 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_PASTURE</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_SHOSHONE_TIPI</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_SHOSHONE_WILDDOME</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_POLDER</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_TERRACE_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
@@ -1175,13 +1189,13 @@
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -1194,17 +1208,17 @@
 	<Policy_YieldChangeWorldWonder>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
@@ -1213,18 +1227,18 @@
 	
 	<Policy_YieldChangesNaturalWonder>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>3</Yield>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>3</Yield>
 		</Row>
@@ -1232,7 +1246,7 @@
 		
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<YieldType>YIELD_FAITH</YieldType>
 			<Yield>3</Yield>
 		</Row>
@@ -1339,7 +1353,7 @@
 		</Row>
 	
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<SpecialistType>SPECIALIST_CITIZEN</SpecialistType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
@@ -1482,17 +1496,17 @@
 
 	<Policy_CityNumberCityYieldModifier>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>1</Yield>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>1</Yield>
 		</Row>
@@ -1505,13 +1519,7 @@
 
 	<Policy_PrereqPolicies>
 
-		
-
-		<!--<Row>
-			<PolicyType>POLICY_ASSIMILATIONISM</PolicyType>
-			<PrereqPolicy>POLICY_SCHOLASTICISM</PrereqPolicy>
-		</Row>-->
-		
+	
 		
 		<Row>
 			<PolicyType>POLICY_MILITARY_CASTE</PolicyType>
@@ -1558,6 +1566,42 @@
 
 
 		<Row>
+			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_4</PrereqPolicy>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_5</PrereqPolicy>
+		</Row>
+		
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_6</PrereqPolicy>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_5</PrereqPolicy>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_8</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_5</PrereqPolicy>
+		</Row>
+		
+
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_2</PrereqPolicy>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_1</PrereqPolicy>
+		</Row>
+		
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PrereqPolicy>POLICY_GRANDEUR_2</PrereqPolicy>
+		</Row>
+		<Row>
 			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<PrereqPolicy>POLICY_GRANDEUR_2</PrereqPolicy>
 		</Row>
@@ -1566,30 +1610,6 @@
 			<PrereqPolicy>POLICY_GRANDEUR_3</PrereqPolicy>
 		</Row>
 		
-		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
-			<PrereqPolicy>POLICY_GRANDEUR_5</PrereqPolicy>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
-			<PrereqPolicy>POLICY_GRANDEUR_3</PrereqPolicy>
-		</Row>
-		
-		
-
-		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
-			<PrereqPolicy>POLICY_TRADITION_LOYALTY</PrereqPolicy>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
-			<PrereqPolicy>POLICY_TRADITION_LOYALTY</PrereqPolicy>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
-			<PrereqPolicy>POLICY_TRADITION_LOYALTY</PrereqPolicy>
-		</Row>
-
 		<Row>
 			<PolicyType>POLICY_INDUSTRY_2</PolicyType>
 			<PrereqPolicy>POLICY_INDUSTRY_4</PrereqPolicy>
@@ -1745,136 +1765,156 @@
 		
 
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
 			<Flavor>25</Flavor>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_TRADITION_LOYALTY</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 
 	
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
 			<FlavorType>FLAVOR_SCIENCE</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
 
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
 			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
 			<FlavorType>FLAVOR_SCIENCE</FlavorType>
 			<Flavor>10</Flavor>
 		</Row>
 		
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<FlavorType>FLAVOR_GROWTH</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 	
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
 			<FlavorType>FLAVOR_SCIENCE</FlavorType>
 			<Flavor>33</Flavor>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_1</PolicyType>
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		
 		
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
 			<FlavorType>FLAVOR_RELIGION</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_6</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
 			<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 
 
-
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_8</PolicyType>
 			<FlavorType>FLAVOR_CULTURE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_8</PolicyType>
 			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_8</PolicyType>
 			<FlavorType>FLAVOR_SCIENCE</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+			<PolicyType>POLICY_GRANDEUR_8</PolicyType>
+			<FlavorType>FLAVOR_GOLD</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+			<FlavorType>FLAVOR_CULTURE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+			<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+			<FlavorType>FLAVOR_SCIENCE</FlavorType>
+			<Flavor>20</Flavor>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_GRANDEUR_9</PolicyType>
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>20</Flavor>
 		</Row>

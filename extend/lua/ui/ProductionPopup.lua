@@ -35,6 +35,7 @@ local g_PURCHASE_PROJECT_GOLD = 2;
 local g_PURCHASE_UNIT_FAITH = 3;
 local g_PURCHASE_BUILDING_FAITH = 4;
 local g_PURCHASE_PROJECT_FAITH = 5;
+local g_PURCHASE_UNIT_CULTURE = 10;
 local g_CONSTRUCT_UNIT = 6;
 local g_CONSTRUCT_BUILDING = 7;
 local g_CONSTRUCT_PROJECT = 8;
@@ -117,6 +118,10 @@ function ProductionSelected( ePurchaseEnum, iData)
 	elseif (ePurchaseEnum == g_PURCHASE_PROJECT_FAITH) then
 	   eOrder = OrderTypes.ORDER_CREATE;
 	   eYield = YieldTypes.YIELD_FAITH;
+	 elseif (ePurchaseEnum == g_PURCHASE_UNIT_CULTURE) then
+	   eOrder = OrderTypes.ORDER_TRAIN;
+	   eYield = YieldTypes.YIELD_CULTURE;
+	   
 	elseif (ePurchaseEnum == g_CONSTRUCT_UNIT) then
 	   eOrder = OrderTypes.ORDER_TRAIN;
 	elseif (ePurchaseEnum == g_CONSTRUCT_BUILDING) then
@@ -157,6 +162,9 @@ function ProductionSelected( ePurchaseEnum, iData)
                 bIsPurchase = true;
 			elseif (eYield == YieldTypes.YIELD_FAITH) then
 				Events.AudioPlay2DSound("AS2D_INTERFACE_FAITH_PURCHASE");
+                bIsPurchase = true;
+			elseif (eYield == YieldTypes.YIELD_CULTURE) then
+				Events.AudioPlay2DSound("AS2D_INTERFACE_CITY_SCREEN_PURCHASE");
                 bIsPurchase = true;
 			end
 		end
@@ -488,6 +496,26 @@ function UpdateWindow( city )
 					SortPriority = GetUnitSortPriority(unit)
 				});
 			end
+			
+			if city:IsCanPurchase(false, false, unitID, -1, -1, YieldTypes.YIELD_CULTURE) then
+				local isDisabled = false;
+				if (not city:IsCanPurchase(true, true, unitID, -1, -1, YieldTypes.YIELD_CULTURE)) then
+					isDisabled = true;
+				end
+
+				local cost = city:GetUnitCulturePurchaseCost( unitID );
+				table.insert(listUnits, {
+					ID = unitID,
+					Description = unit.Description,
+					DisplayDescription = Locale.Lookup(unit.Description),
+					OrderType = OrderTypes.ORDER_TRAIN,
+					Cost = cost,
+					Disabled = isDisabled,
+					YieldType = YieldTypes.YIELD_CULTURE,
+					SortPriority = GetUnitSortPriority(unit)
+				});
+			end
+			
  		end
 	end
 
@@ -1264,6 +1292,8 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
 				local strDisabledInfo;
 				if (ePurchaseYield == YieldTypes.YIELD_GOLD) then
 					strDisabledInfo = pCity:GetPurchaseUnitTooltip(id);
+				elseif (ePurchaseYield == YieldTypes.YIELD_CULTURE) then
+					strDisabledInfo = pCity:GetCulturePurchaseUnitTooltip(id);
 				else
 					strDisabledInfo = pCity:GetFaithPurchaseUnitTooltip(id);
 				end
@@ -1389,6 +1419,8 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
 	else
 		if (ePurchaseYield == YieldTypes.YIELD_GOLD) then
 			controlTable.NumTurns:SetText( turnsLeft.." [ICON_GOLD]" );
+		elseif (ePurchaseYield == YieldTypes.YIELD_CULTURE) then
+			controlTable.NumTurns:SetText( turnsLeft.." [ICON_CULTURE]" );
 		else
 			controlTable.NumTurns:SetText( turnsLeft.." [ICON_PEACE]" );
 		end
@@ -1411,6 +1443,8 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
 				ePurchaseEnum = g_PURCHASE_UNIT_GOLD;
 			elseif (ePurchaseYield == YieldTypes.YIELD_FAITH) then
 				ePurchaseEnum = g_PURCHASE_UNIT_FAITH;
+			elseif (ePurchaseYield == YieldTypes.YIELD_CULTURE) then
+				ePurchaseEnum = g_PURCHASE_UNIT_CULTURE;
 			end
 		elseif (orderType == OrderTypes.ORDER_CONSTRUCT) then
 			if (ePurchaseYield == YieldTypes.YIELD_GOLD) then

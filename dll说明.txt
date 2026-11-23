@@ -1712,3 +1712,18 @@ ALTER TABLE UnitPromotions ADD PlaguePriority integer DEFAULT 0;
 		<Column name="BlockedPromotionType" type="text" reference="UnitPromotions(Type)" notnull="true"/>
 	</Table>
 
+
+
+
+
+	CREATE TABLE IF NOT EXISTS Policy_EnableUnitPurchase (
+    PolicyType     TEXT    NOT NULL REFERENCES Policies(Type),
+    UnitClassType  TEXT    NOT NULL REFERENCES UnitClasses(Type),
+    CostModifier   INTEGER NOT NULL DEFAULT 100
+);
+
+-- 非海军、非飞机、非弓箭单位获得 ISHTARGATE 
+INSERT INTO Policy_EnableUnitPurchase (PolicyType, UnitClassType, CostModifier)
+SELECT 'POLICY_GRANDEUR_7', Type,100 FROM UnitClasses
+WHERE MaxPlayerInstances !=1;
+

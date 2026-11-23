@@ -297,7 +297,7 @@ UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_OFFSHORE_
 UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_BE_ACADEMY';
 UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_TERRASCAPE';
 UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_GENERATOR';
-UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_COMM_ARRAY';
+
 UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_INDUSTRIAL_COMPLEX';
 UPDATE Improvements    SET  ShowInTechTree=1   WHERE Type='IMPROVEMENT_ARCOLOGY';
 

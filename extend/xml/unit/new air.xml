@@ -36,10 +36,6 @@
 			<Where Type="UNIT_ATTACK_AIRCRAFT" />
 		</Update>
 
-		<Update>
-			<Set  UnitArtInfo="ART_DEF_UNIT_RSTEALTHBOMBER" Range="40"/>
-			<Where Type="UNIT_STEALTH_BOMBER" />
-		</Update>
 
 		<Update>
 			<Set PrereqTech="TECH_RADAR"/>
@@ -170,7 +166,7 @@
 			<Cost>8000</Cost>
 			<Moves>2</Moves>
 			<Immobile>true</Immobile>
-			<Range>50</Range>
+			<Range>65</Range>
 			<Special>SPECIALUNIT_STEALTH</Special>
 			<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
 			<Domain>DOMAIN_AIR</Domain>

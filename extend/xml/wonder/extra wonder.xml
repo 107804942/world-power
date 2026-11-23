@@ -2819,7 +2819,7 @@
 			<Quote>TXT_KEY_WONDER_HELIOS_BUILDING_QUOTE</Quote>
 			<NukeImmune>1</NukeImmune>
 			<Cost>60000</Cost>
-			<PrereqTech>TECH_EARTH</PrereqTech>
+			<PrereqTech>TECH_PLANETARY_NETWORKS</PrereqTech>
 			<NumCityCostMod>0</NumCityCostMod>
 			<HurryCostModifier>-1</HurryCostModifier>
 			<MinAreaSize>-1</MinAreaSize>

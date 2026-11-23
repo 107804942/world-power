@@ -1363,16 +1363,6 @@
 		</Row>
 
 
-		<Row Tag="PROMOTION_AIR_RANGE_EXTEND">
-			<Text>航程拓展</Text>
-		</Row>
-
-
-
-		<Row Tag="PROMOTION_AIR_RANGE_EXTEND_HELP">
-			<Text>最大航程+10。</Text>
-		</Row>
-
 
 
 		<Row Tag="TXT_KEY_PROMOTION_NAVAL_MONSTER">
@@ -2841,25 +2831,7 @@
 
 
 
-		<Row Tag="TXT_KEY_IMPROVEMENT_COMM_ARRAY">
-			<Text>通信列阵</Text>
-		</Row>
-		<Row Tag="TXT_KEY_IMPROVEMENT_COMM_ARRAY_TEXT">
-			<Text>通信阵列是一种专门用于帮助促进跨区域信息交换的装置。根据已经研究的技术，可提供额外的文化或科学。但是，通信阵列不能相邻建造，这限制了可以建造的数量。该改良设施消耗3[ICON_GOLD]金钱提供5[ICON_CULTURE]文化。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_IMPROVEMENT_COMM_ARRAY_HELP">
-			<Text>-3[ICON_GOLD]金钱，+5[ICON_CULTURE]文化，-2[ICON_RES_ELECTRICITY]电力。不能建立在其他临近的通信列阵旁边。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILD_COMM_ARRAY">
-			<Text>通信列阵</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILD_COMM_ARRAY_HELP">
-			<Text>建立一个通讯阵列，增加地块的文化产出。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILD_COMM_ARRAY_REC">
-			<Text>该改良设施可以提升地块文化产出。</Text>
-		</Row>
-
+	
 
 		<Row Tag="TXT_KEY_IMPROVEMENT_GENERATOR">
 			<Text>发电机</Text>
@@ -4561,12 +4533,6 @@
 
 
 
-		<Row Tag="TXT_KEY_PROMOTION_AIR_RANGE_EXTEND">
-			<Text>航程拓展</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_AIR_RANGE_EXTEND_HELP">
-			<Text>最大航程+10。</Text>
-		</Row>
 
 
 		<Row Tag="TXT_KEY_PROMOTION_ZHONGCHENGWS">
@@ -7318,10 +7284,10 @@
 		</Row>
 
 
-		<Row Tag="TXT_KEY_POLICY_TRADITION_LOYALTY">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_2">
 			<Text>公共执行</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_TRADITION_LOYALTY_HELP">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_2_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]公共执行[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]每座城市-2[ICON_CRIME]犯罪率。
@@ -7329,83 +7295,83 @@
 				[NEWLINE][ICON_BULLET]所有杰作+1[ICON_GOLDEN_AGE]黄金时代点数。建造奇观时+15%[ICON_PRODUCTION]产能。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_TRADITION_LOYALTY_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_2_TEXT">
 			<Text>
 				公共政策执行是一定的机构或人员，为了实现既定的政策目标而采取的各种行动，如发布命令、拨付款项、订立契约、收集资料、传递信息、委派人员、创设机构等。在诸多活动中，最重要的是组织政策执行人员，向社会解释政策方案，采取具体的行动措施实现政策目标三项内容；公共政策执行又是一定的组织行为，即政策执行人员的行为都是按照明确的组织结构和组织原则，依据一定的权力和职责分配关系，遵循系统的运行程序和方式进行的，而政策执行中，政策执行主体与社会之间的联系也都体现为整体互动；公共政策执行的组织结构与行动功能是相互联系的，不可分割的整体。
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_GRANDEUR_1">
+		<Row Tag="TXT_KEY_GRANDEUR_3">
 			<Text>市场监管</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GRANDEUR_1_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_3_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]市场监管[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]每处战略资源+1[ICON_PRODUCTION]产能、+1[ICON_GOLD]金钱。
 				[NEWLINE][ICON_BULLET]客栈、市场、银行、证交所、金融公司+2[ICON_GOLD]金钱，-3[ICON_CRIME]犯罪率。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_1_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_3_TEXT">
 			<Text>
 				市场监管是指对市场和市场规则的监管。市场监管不是对某一行业、某一具体市场、某一区域的管理，而是具有普遍性的监督管理。过去大多数工商行政管理部门只涉及一些人身安全、假冒伪劣、市场等等一些有形市场的管理而忽视一些市场本身行为和范围（即无形市场）的管理，更不用说电子商务、网上购物、邮购等交易行为的管理，一句话说，只局限于具体交易行为的管理，没有充分认识市场交易关系，从抽象行为进行监管，因此，市场监管要把监管眼光放到随经济的发展而发展。
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_GRANDEUR_2">
+		<Row Tag="TXT_KEY_GRANDEUR_4">
 			<Text>英勇伦理</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GRANDEUR_2_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_4_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]英勇伦理[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]兵营、军械所、兵工厂、军事基地+2[ICON_CULTURE]文化。
 				[NEWLINE][ICON_BULLET]新建单位+15经验值。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_2_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_4_TEXT">
 			<Text>
 				许多国王、皇帝、将军都拥有一支精英卫队，这些由他们钦点，且训练有素的士兵在他（或她）进行战斗时伴随左右。虽然这些“御用”侍卫的主要任务是使他们的指挥官生存下去，但他们也是战斗中最好的突击部队：更好的装备、更严格的纪律、战斗至死的意愿（据说）。有很多关于此类激动人心的壮举的描述——波斯长生军、奥斯曼苏丹亲兵、唐代禁军、拿破仑老近卫军，以及英国皇家军队。看来，这些作战单位不仅仅是有漂亮的制服而已。
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_GRANDEUR_3">
+		<Row Tag="TXT_KEY_GRANDEUR_5">
 			<Text>强迫劳役</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GRANDEUR_3_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_5_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]强迫劳役[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]农场、圩田、梯田、牧场、蹄皮帐篷、野兽驯养+1[ICON_FOOD]食物，矿井、采石场+1[ICON_PRODUCTION]产能。
 				[NEWLINE][ICON_BULLET]失业人口+1[ICON_PRODUCTION]产能。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_3_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_5_TEXT">
 			<Text>
 				尽管“强迫劳役”一词指中世纪通过无偿劳动来纳税的行为——通常每年需要进行一定数量时间的劳动——但该词自古埃及开始就已出现。从公元前2600年开始，古老王国使用这样的“税收”来建造金字塔、寺庙和纪念碑。帝制中国也有这样类似的系统；秦始皇和随后的皇帝利用这种制度修建了如长城和大运河这样的公共工程。到了中世纪，强迫劳役被加入封建制度之中，要求租地主地的农民在他们领主的土地上进行工作。因此，纵观历史，贵族们都有漂亮的房子和坟墓，而其他人只有一些茅舍。
 			</Text>
 		</Row>
 
 
-		<Row Tag="TXT_KEY_GRANDEUR_4">
+		<Row Tag="TXT_KEY_GRANDEUR_1">
 			<Text>国家纪念日</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_GRANDEUR_4_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_1_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]国家纪念日[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]黄金时代长度+33%，伟人诞生速率+10%。
 				[NEWLINE][ICON_BULLET]每个处于我们爱领袖日的城市-25%[ICON_CRIME]犯罪率、+25%[ICON_GOLD]金钱、[ICON_RESEARCH]科研、[ICON_PEACE]信仰、[ICON_CULTURE]文化、[ICON_PRODUCTION]产能。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_4_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_1_TEXT">
 			<Text>
 				国家纪念日是一个国家为纪念曾经发生过的重大民族灾难而设立的国家纪念活动，由国家权力机关决定。
 			</Text>
 		</Row>
 
 
-		<Row Tag="TXT_KEY_GRANDEUR_5">
+		<Row Tag="TXT_KEY_GRANDEUR_6">
 			<Text>碑铭主义</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GRANDEUR_5_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_6_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]碑铭主义[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]每个世界奇观与自然奇观+3[ICON_CULTURE]文化、+3[ICON_PEACE]信仰、+3[ICON_GOLDEN_AGE]黄金时代点数。所有自然奇观+3[ICON_HEALTH]健康度。
@@ -7413,7 +7379,7 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_5_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_6_TEXT">
 			<Text>
 				1.展现文艺复兴时期,追求雄伟不朽艺术的企图。
 				[NEWLINE]2.在画风上展现雄伟之气,并藉以表显或寓意当时政权,教权之伟大。
@@ -7421,30 +7387,30 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_GRANDEUR_6">
+		<Row Tag="TXT_KEY_GRANDEUR_7">
 			<Text>边防军</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GRANDEUR_6_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_7_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]边防军[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]拥有驻军的城市+50%[ICON_RANGE_STRENGTH]远程攻击力，城市防御效率+25%。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_6_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_7_TEXT">
 			<Text>边防军（Limitanei）是西罗马帝国末期和拜占庭帝国早期的边界驻军，其得名于描述军事边界区的英文单词“limes”。随着时间推移，这些军队逐渐演变为隶属于罗马帝国的本地民兵组织，名望和专业性也逐渐逊于帝国的其他部队。</Text>
 		</Row>
 
 
-		<Row Tag="TXT_KEY_GRANDEUR_7">
+		<Row Tag="TXT_KEY_GRANDEUR_9">
 			<Text>文明扩张</Text>
 		</Row>
-		<Row Tag="TXT_KEY_GRANDEUR_7_HELP">
+		<Row Tag="TXT_KEY_GRANDEUR_9_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]文明扩张[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]你拥有的城市数量将增益全局[ICON_RESEARCH]科研、[ICON_GOLD]金钱、[ICON_PRODUCTION]产能产出（每有一座城市则+1%）。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_GRANDEUR_7_TEXT">
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_9_TEXT">
 			<Text>
 				工业革命之前，人类能够利用的力量，除了自己的体力外，就是自然力，如水力、风力和畜力，生产力的水平仍然有限，不仅农业和手工业劳动非常辛苦，而且生产的产品，除供应自己日常所需外，剩余量并不多。如果仅仅依靠和平手段，则积累财富将是一个非常漫长的过程。在这种情况下，剥削或抢劫他人成为最便捷的致富途径。因而，生产力的发展和私有制的产生，是古代文明扩张的根本原因。
 				[NEWLINE]古代文明扩张的另一原因，与农耕文明的特点有关。无论是从事农业等生产活动，还是统治阶级进行统治，都需要控制足够的资源。农耕社会的理想是自给自足，但正如古人早已意识到的，任何一个地区或国家总会缺乏这样或那样的资源，尤其是土地和一些重要的战略资源，如金属、马匹、某些特定的物品等。为了获得新的土地，控制战略资源，侵略拥有这些资源但实力又不足以自卫的地区，是最为直接和经济的手段。
@@ -7452,6 +7418,20 @@
 			</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_GRANDEUR_8">
+			<Text>兵役文化</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GRANDEUR_8_HELP">
+			<Text>
+				[COLOR_POSITIVE_TEXT]兵役文化[ENDCOLOR]
+				[NEWLINE][ICON_BULLET]允许在城市中使用[ICON_CULTURE]文化购买可建造的军事单位。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_GRANDEUR_8_TEXT">
+			<Text>
+				兵役文化是围绕征兵工作形成的整套价值理念、仪式传统、传播载体与社会共识，核心就是塑造“参军光荣、依法服兵役、崇军尚武”的社会氛围，属于国防文化的重要组成部分。
+			</Text>
+		</Row>
 
 
 		<Row Tag="TXT_KEY_POLICY_BRANCH_KNOWLEDGE_CAP">
@@ -10000,8 +9980,9 @@
 		<Row Tag="TXT_KEY_PROMOTION_BOAT_3_HELP">
 			<Text>+20%生命值上限。</Text>
 		</Row>
+
 	</Language_zh_Hant_HK>
 
 
-
+	
 </GameData>
