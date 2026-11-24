@@ -1,6 +1,50 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- CQB_COMBAT_2：已存在，用 UPDATE -->
 
+<Policy_TourismOnUnitCreation>
+
+	<Row>
+		<PolicyType>POLICY_GUNBOAT_DIPLOMACY</PolicyType>
+		<UnitClassType>UNITCLASS_GHOST</UnitClassType>
+		<Tourism>500</Tourism>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GUNBOAT_DIPLOMACY</PolicyType>
+		<UnitClassType>UNITCLASS_LEVDESTROYER</UnitClassType>
+		<Tourism>1000</Tourism>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GUNBOAT_DIPLOMACY</PolicyType>
+		<UnitClassType>UNITCLASS_SIEGE04H</UnitClassType>
+		<Tourism>1000</Tourism>
+	</Row>
+
+</Policy_TourismOnUnitCreation>
+
+INSERT  INTO Policy_ResourceYieldChanges(PolicyType,ResourceType,YieldType,Yield)
+SELECT 'POLICY_KNOWLEDGE_1' ,Type, 'YIELD_GOLD',1 FROM Resources WHERE ResourceClassType='RESOURCECLASS_LUXURY';
+
+
+<Row>
+	<PolicyType>POLICY_KNOWLEDGE_7</PolicyType>
+	<PrereqPolicy>POLICY_KNOWLEDGE_5</PrereqPolicy>
+</Row>
+
+
+<Row>
+	<PolicyType>POLICY_KNOWLEDGE_7</PolicyType>
+	<PrereqPolicy>POLICY_KNOWLEDGE_3</PrereqPolicy>
+</Row>
+<Row>
+	<PolicyType>POLICY_KNOWLEDGE_7</PolicyType>
+	<PrereqPolicy>POLICY_KNOWLEDGE_4</PrereqPolicy>
+</Row>
+
+
 
 <Update>
 	<Set IconAtlas="promoVP_atlas_00" PortraitIndex="24" PediaType="PEDIA_ATTRIBUTES"/>

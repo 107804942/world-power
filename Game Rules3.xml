@@ -1,0 +1,350 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 2026/11/24 20:25:47 -->
+
+
+
+
+
+
+
+
+
+<Policy_Flavors>
+
+
+
+	<!--智慧政策-->
+
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_1</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>33</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_2</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>28</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_3</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>50</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_4</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>35</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_5</PolicyType>
+		<FlavorType>FLAVOR_ESPIONAGE</FlavorType>
+		<Flavor>27</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_5</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>30</Flavor>
+	</Row>
+
+
+
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_6</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>29</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_KNOWLEDGE_7</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>40</Flavor>
+	</Row>
+
+	<!--宏伟政策-->
+
+
+	<Row>
+		<PolicyType>POLICY_SLAVE_RAIDING</PolicyType>
+		<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_WONDER</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_CULTURE</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR</PolicyType>
+		<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+		<FlavorType>FLAVOR_HAPPINESS</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_2</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+		<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+		<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_3</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+		<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_4</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+		<FlavorType>FLAVOR_GROWTH</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_5</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>33</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+		<FlavorType>FLAVOR_CULTURE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_1</PolicyType>
+		<FlavorType>FLAVOR_RELIGION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_6</PolicyType>
+		<FlavorType>FLAVOR_CULTURE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_6</PolicyType>
+		<FlavorType>FLAVOR_RELIGION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+		<FlavorType>FLAVOR_OFFENSE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_7</PolicyType>
+		<FlavorType>FLAVOR_CITY_DEFENSE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_8</PolicyType>
+		<FlavorType>FLAVOR_CULTURE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_8</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_8</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_8</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+		<FlavorType>FLAVOR_CULTURE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+		<FlavorType>FLAVOR_SCIENCE</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_GRANDEUR_9</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<!--工业政策-->
+	<Row>
+		<PolicyType>POLICY_INDUSTRY</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>25</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_1</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>15</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_1</PolicyType>
+		<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+		<Flavor>5</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_2</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_2</PolicyType>
+		<FlavorType>FLAVOR_TILE_IMPROVEMENT</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_3</PolicyType>
+		<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType>
+		<Flavor>15</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_3</PolicyType>
+		<FlavorType>FLAVOR_PRODUCTION</FlavorType>
+		<Flavor>5</Flavor>
+	</Row>
+
+
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_4</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_5</PolicyType>
+		<FlavorType>FLAVOR_GOLD</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_5</PolicyType>
+		<FlavorType>FLAVOR_GROWTH</FlavorType>
+		<Flavor>10</Flavor>
+	</Row>
+
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_6</PolicyType>
+		<FlavorType>FLAVOR_EXPANSION</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+	<Row>
+		<PolicyType>POLICY_INDUSTRY_7</PolicyType>
+		<FlavorType>FLAVOR_GROWTH</FlavorType>
+		<Flavor>20</Flavor>
+	</Row>
+
+</Policy_Flavors>
+
+
+</GameData>

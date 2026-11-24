@@ -7114,7 +7114,7 @@
 		<Row Tag="TXT_KEY_POLICY_BRANCH_INDUSTRY_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]工业[ENDCOLOR]适用于希望快速提高城市生产力的文明。
-				[NEWLINE][NEWLINE]启用工业政策：
+				[NEWLINE]启用工业政策：
 				[NEWLINE][ICON_BULLET]首都[ICON_PRODUCTION]产能提高20%。
 				[NEWLINE][ICON_BULLET]每5[ICON_CITIZEN]人口-1[ICON_CRIME]犯罪率。
 				[NEWLINE][NEWLINE]推行所有工业政策：
@@ -7131,63 +7131,16 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_INDUSTRY_1">
-			<Text>手工产业</Text>
-		</Row>
-		<Row Tag="TXT_KEY_INDUSTRY_1_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]手工产业[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]专家+1[ICON_PRODUCTION]产能。
-				[NEWLINE][ICON_BULLET]木工坊、家具厂+1[ICON_PRODUCTION]产能。
-			</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_INDUSTRY_1_TEXT">
-			<Text>手工业是指使用简单工具，依靠手工劳动，从事小规模生产的工业。它最初与农业融为一体，属于农民副业性质的家庭手工业。农民把自己生产的农副产品作为原料进行加工，或者制造某些劳动工具和日用器皿。其产品除满足自己的需要外，多余的予以出卖。随着第二次社会大分工，手工业从农业中分离出来，形成了独立的个体手工业。个体手工业的特点是以一家一户为单位，使用私有的生产资料分散经营，一般不雇用工人或只雇用做辅助性工作的助手和学徒，并以本人的手工劳动为生活的主要来源。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_INDUSTRY_2">
-			<Text>劳工帮派</Text>
-		</Row>
-		<Row Tag="TXT_KEY_INDUSTRY_2_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]劳工帮派[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]制造厂、工业综合体+5[ICON_PRODUCTION]产能，矿井和采石场+1[ICON_PRODUCTION]产能。
-			</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_INDUSTRY_2_TEXT">
-			<Text>
-				当工人自身的正式组织力量缺乏时，工厂内外各种非正式力量与群体便成为其组织化的重要力量。底层工人在日常的工作生活中向城市帮派寻求庇护，在宏大的集体抗争浪潮中也总是很自然地被帮派组织起来。
-			</Text>
-		</Row>
-
-
-		<Row Tag="TXT_KEY_INDUSTRY_3">
-			<Text>建筑工会</Text>
-		</Row>
-		<Row Tag="TXT_KEY_INDUSTRY_3_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]建筑工会[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]大工程师获取速率+50%。
-				[NEWLINE][ICON_BULLET]使用大工程师加速建造时，额外获得50%[ICON_PRODUCTION]产能。
-			</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_INDUSTRY_3_TEXT">
-			<Text>
-				工会，或称劳工总会、工人联合会。工会原意是指基于共同利益而自发组织的社会团体。这个共同利益团体诸如为同一雇主工作的员工，在某一产业领域的个人。工会组织成立的主要意图，可以与雇主谈判工资薪水、工作时限和工作条件等等。
-			</Text>
-		</Row>
-
-
-		<Row Tag="TXT_KEY_INDUSTRY_4">
 			<Text>工业主义</Text>
 		</Row>
-		<Row Tag="TXT_KEY_INDUSTRY_4_HELP">
+		<Row Tag="TXT_KEY_INDUSTRY_1_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]工业主义[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]建筑维护成本-33%。
 				[NEWLINE][ICON_BULLET]布厂、家具厂、炸药厂+3[ICON_PRODUCTION]产能。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_INDUSTRY_4_TEXT">
+		<Row Tag="TXT_KEY_POLICY_INDUSTRY_1_TEXT">
 			<Text>
 				工业资本主义是商业资本主义发展到一定阶段才出现的。通俗来说，在商业资本主义阶段，大多数资本家都在经商，而在工业资本主义阶段大多数资本家都在发展工业。
 				[NEWLINE]资本主义商业是以生产资料的资本主义私有制为基础，专门从事商品流通的独立经济部门。其目的是为了获取剩余价值，追求最大限度的利润。其主要功能是为产业资本家采购原料，推销产品。
@@ -7195,22 +7148,64 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_INDUSTRY_5">
+		<Row Tag="TXT_KEY_INDUSTRY_2">
 			<Text>都市主义</Text>
 		</Row>
-		<Row Tag="TXT_KEY_INDUSTRY_5_HELP">
+		<Row Tag="TXT_KEY_INDUSTRY_2_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]都市主义[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]购买建筑的所需[ICON_GOLD]金钱-25%。
 				[NEWLINE][ICON_BULLET]每城+7[ICON_HEALTH]健康度，-2[ICON_CRIME]犯罪率。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_INDUSTRY_5_TEXT">
+		<Row Tag="TXT_KEY_POLICY_INDUSTRY_2_TEXT">
 			<Text>
 				现在至少有3种自成体系的当代城市主义学派，分别为：新城市主义3）、日常都市主义与后都市主义（除此之外，还有景观城市主义，但这个学派的发展动力更多地来源于对环境学的关注，而且其发展趋势还具有以上3种学派的相关特征）。这3种城市主义学派不仅代表了目前西方建筑学和城市研究专业领域的前沿理论和活动实践，还代表了城市发展的必经阶段和固有的存在类型--正统的／经典的、非正统的／具有地方特色的、前卫的／革新的（我们甚至可以将这3种城市主义类型比作经典的剧院三部曲，悲剧、喜剧以及讽刺剧）。
 			</Text>
 		</Row>
+		<Row Tag="TXT_KEY_INDUSTRY_3">
+			<Text>劳工帮派</Text>
+		</Row>
+		<Row Tag="TXT_KEY_INDUSTRY_3_HELP">
+			<Text>
+				[COLOR_POSITIVE_TEXT]劳工帮派[ENDCOLOR]
+				[NEWLINE][ICON_BULLET]制造厂、工业综合体+5[ICON_PRODUCTION]产能，矿井和采石场+1[ICON_PRODUCTION]产能。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_INDUSTRY_3_TEXT">
+			<Text>
+				当工人自身的正式组织力量缺乏时，工厂内外各种非正式力量与群体便成为其组织化的重要力量。底层工人在日常的工作生活中向城市帮派寻求庇护，在宏大的集体抗争浪潮中也总是很自然地被帮派组织起来。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_INDUSTRY_4">
+			<Text>手工产业</Text>
+		</Row>
+		<Row Tag="TXT_KEY_INDUSTRY_4_HELP">
+			<Text>
+				[COLOR_POSITIVE_TEXT]手工产业[ENDCOLOR]
+				[NEWLINE][ICON_BULLET]专家+1[ICON_PRODUCTION]产能。
+				[NEWLINE][ICON_BULLET]木工坊、家具厂+1[ICON_PRODUCTION]产能。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_INDUSTRY_4_TEXT">
+			<Text>手工业是指使用简单工具，依靠手工劳动，从事小规模生产的工业。它最初与农业融为一体，属于农民副业性质的家庭手工业。农民把自己生产的农副产品作为原料进行加工，或者制造某些劳动工具和日用器皿。其产品除满足自己的需要外，多余的予以出卖。随着第二次社会大分工，手工业从农业中分离出来，形成了独立的个体手工业。个体手工业的特点是以一家一户为单位，使用私有的生产资料分散经营，一般不雇用工人或只雇用做辅助性工作的助手和学徒，并以本人的手工劳动为生活的主要来源。</Text>
+		</Row>
 
+		<Row Tag="TXT_KEY_INDUSTRY_5">
+			<Text>建筑工会</Text>
+		</Row>
+		<Row Tag="TXT_KEY_INDUSTRY_5_HELP">
+			<Text>
+				[COLOR_POSITIVE_TEXT]建筑工会[ENDCOLOR]
+				[NEWLINE][ICON_BULLET]大工程师获取速率+50%。
+				[NEWLINE][ICON_BULLET]使用大工程师加速建造时，额外获得50%[ICON_PRODUCTION]产能。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_INDUSTRY_5_TEXT">
+			<Text>
+				工会，或称劳工总会、工人联合会。工会原意是指基于共同利益而自发组织的社会团体。这个共同利益团体诸如为同一雇主工作的员工，在某一产业领域的个人。工会组织成立的主要意图，可以与雇主谈判工资薪水、工作时限和工作条件等等。
+			</Text>
+		</Row>
 
 		<Row Tag="TXT_KEY_INDUSTRY_6">
 			<Text>产业扩张</Text>
@@ -7530,11 +7525,11 @@
 
 
 
-		<Row Tag="TXT_KEY_KNOWLEDGE_5">
+		<Row Tag="TXT_KEY_KNOWLEDGE_7">
 			<Text>情报网络</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_POLICY_KNOWLEDGE_5_TEXT">
+		<Row Tag="TXT_KEY_POLICY_KNOWLEDGE_7_TEXT">
 			<Text>
 				很多国家事务需要谨慎处理，而其中有些事务的实际解决方法也可能有悖于国家及其领导层的公开形象。因此，统治者需要一小群人士来处理这些事务。他们都是经受严格培训的专业人士，能够谨慎妥善地处理国家机密事务。
 				[NEWLINE]历史上的著名间谍案例不胜枚举。圣经旧约中便有间谍的传说，古典时期的中国和印度也出现过刺探、欺骗、误导等用间之术的专著。举世闻名的《孙子兵法》第十三篇便是《用间篇》；《政事论》中也包含刺探、反间谍以及信息战的相关内容。格鲁吉亚国王大卫四世曾建立严密的间谍组织，负责刺探王国中的诸多情报，让国王洞悉一切。
@@ -7542,7 +7537,7 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_KNOWLEDGE_5_HELP">
+		<Row Tag="TXT_KEY_KNOWLEDGE_7_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]情报网络[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]获得一个[ICON_SPY]间谍，间谍偷科技速度+50%。每个活跃的[ICON_SPY]间谍可为城市+4%[ICON_RESEARCH]科研,-4%[ICON_CRIME]犯罪率。
@@ -7550,33 +7545,33 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_KNOWLEDGE_6">
+		<Row Tag="TXT_KEY_KNOWLEDGE_5">
 			<Text>自然哲学</Text>
 		</Row>
-		<Row Tag="TXT_KEY_KNOWLEDGE_6_HELP">
+		<Row Tag="TXT_KEY_KNOWLEDGE_5_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]自然哲学[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]所有自然奇观+2[ICON_RESEARCH]科研、+2[ICON_HEALTH]健康度。
 				[NEWLINE][ICON_BULLET]每处种植园+2[ICON_RESEARCH]科研、+2[ICON_HEALTH]健康度。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_KNOWLEDGE_6_TEXT">
+		<Row Tag="TXT_KEY_POLICY_KNOWLEDGE_5_TEXT">
 			<Text>
 				自然哲学是现代自然科学的前身，主要是思考人面对的自然界的哲学问题。包括自然界和人的关系。人造自然和原生自然的关系。自然界的最基本规律等。这当中不少理论，都奠下了今时今日物理学的基石。不少近代的名人，如英国科学家牛顿、德国哲学家黑格尔都曾为自然哲学编写过著作。
 				[NEWLINE]自然哲学(philosophy of nature，nature- philosophy)指多少含有形而上学观点的对自然的解释。在古希腊的自然哲学中与生物学关系最密切的是亚里士多德(Aristoteles)的各种概念。但是单称为自然哲学的生物学时代的自然哲学是指从十八世纪后半叶到十九世纪以德国古典哲学为基础而诞生的哲学观点(也称为浪漫主义自然哲学)，它是以谢林(F.von Schelling)的哲学为代表的。在谢林的哲学出现之前，歌德(J.W.von Goethe)、K.F.Kielmeyer、奥肯(L.Oken)都已是自然哲学的生物学家。歌德型(原型)的概念和他与奥肯的脊椎脑颅说就是以该哲学为背景所产生的。这种在自然哲学的生物学中采用对重演论预见的平行法则和自然梯级等的连续性法则，它是否与进化的观点有直接联系，一般还是问题，否定的意见很多。再有"natural philosophy"也是自然哲学，但它只不过是物理学的同义词而已。
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_KNOWLEDGE_7">
+		<Row Tag="TXT_KEY_KNOWLEDGE_6">
 			<Text>科学基金会</Text>
 		</Row>
-		<Row Tag="TXT_KEY_KNOWLEDGE_7_HELP">
+		<Row Tag="TXT_KEY_KNOWLEDGE_6_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]科学基金会[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]大学、公立学校+8%[ICON_RESEARCH]科研、+2[ICON_HEALTH]健康度。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_KNOWLEDGE_7_TEXT">
+		<Row Tag="TXT_KEY_POLICY_KNOWLEDGE_6_TEXT">
 			<Text>
 				对科学家进行国家层面上的支持拥有诸多好处。汇集众多智囊除了能促进人类知识进步，还能提升国家威望。另外，在危急时刻时抽象理论的益处也能转化为武器方面的应用。国家科学委员会按学科建立各种委员会，另外根据研究某种特殊问题的需要，建立一些特别委员会。
 			</Text>

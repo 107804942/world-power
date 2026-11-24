@@ -240,14 +240,3 @@ INSERT INTO Audio_2DSounds
 VALUES	('AS2D_SOUND_DOCTOR',				'SND_SOUND_DOCTOR', 			'GAME_SFX', 			-1.0,					100, 		100, 		0, 		 0);
 --==========================================================================================================================
 
-
-
-
------------------------------------------------------------------------------------------------------
--- Trait_SpecialistYieldChanges
------------------------------------------------------------------------------------------------------
---INSERT INTO Trait_SpecialistYieldChanges 
-		--(TraitType,		SpecialistType, 			YieldType, 	Yield)
---SELECT	TraitType,		'SPECIALIST_DOCTOR',	YieldType, 	Yield
---FROM Trait_SpecialistYieldChanges WHERE SpecialistType = 'SPECIALIST_SCIENTIST';
---==========================================================================================================================	

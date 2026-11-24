@@ -6,10 +6,10 @@
 
 
 INSERT INTO Policy_ImprovementYieldChanges (PolicyType,	ImprovementType,YieldType,			Yield)
-SELECT 'POLICY_KNOWLEDGE_6','IMPROVEMENT_PLANTATION',	'YIELD_HEALTH',		2 ;
+SELECT 'POLICY_KNOWLEDGE_5','IMPROVEMENT_PLANTATION',	'YIELD_HEALTH',		2 ;
 
 INSERT INTO Policy_YieldChangesNaturalWonder(PolicyType,YieldType,			Yield)
-SELECT 'POLICY_KNOWLEDGE_6','YIELD_HEALTH',		2 ;
+SELECT 'POLICY_KNOWLEDGE_5','YIELD_HEALTH',		2 ;
 
 
 INSERT INTO Policy_CityYieldChanges (PolicyType,	YieldType,			Yield)
