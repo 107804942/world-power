@@ -1727,3 +1727,47 @@ INSERT INTO Policy_EnableUnitPurchase (PolicyType, UnitClassType, CostModifier)
 SELECT 'POLICY_GRANDEUR_7', Type,100 FROM UnitClasses
 WHERE MaxPlayerInstances !=1;
 
+
+ALTER TABLE UnitPromotions ADD COLUMN PenetrationDamage INTEGER DEFAULT 0;
+ALTER TABLE UnitPromotions ADD COLUMN PenetrationRange INTEGER DEFAULT 0;
+
+PROMOTION_INFANTRY_COMBAT
+
+UPDATE UnitPromotions SET PenetrationDamage = 100 , PenetrationRange=4 WHERE Type='PROMOTION_INFANTRY_COMBAT'; 
+
+<Row>
+  <Type>PROMOTION_PENETRATE</Type>
+  <Description>TXT_KEY_PROMOTION_PENETRATE</Description>
+  <Help>TXT_KEY_PROMOTION_PENETRATE_HELP</Help>
+  <PenetrationDamage>50</PenetrationDamage>
+  <PenetrationRange>2</PenetrationRange>
+  <PromotionPrereqOr1>PROMOTION_SHOCK_2</PromotionPrereqOr1>
+  <PortraitIndex>0</PortraitIndex>
+  <IconAtlas>...</IconAtlas>
+</Row>
+
+
+
+
+<Row Tag="TXT_KEY_PROMOTION_PENETRATE"><Text>破阵穿透</Text></Row>
+<Row Tag="TXT_KEY_PROMOTION_PENETRATE_HELP">
+  <Text>近战攻击时，对被攻击地块后方 2 格内的所有敌方单位造成相当于本次伤害 50% 的穿透伤害。</Text>
+</Row>
+
+
+
+<Row Tag="TXT_KEY_NOTIFICATION_PENETRATION_DAMAGE">
+      <Text>穿透伤害：{1_Str} 对 {2_Str} 造成 {3_Num} 点伤害。</Text>
+</Row>
+<Row Tag="TXT_KEY_NOTIFICATION_PENETRATION_DAMAGE_DEATH">
+      <Text>穿透伤害：{1_Str} 击杀了 {2_Str}。</Text>
+</Row>
+<Row Tag="TXT_KEY_NOTIFICATION_PENETRATION_DAMAGE_ENEMY">
+      <Text>你的 {1_Str} 穿透命中了 {2_Str}，造成 {3_Num} 点伤害。</Text>
+</Row>
+<Row Tag="TXT_KEY_NOTIFICATION_PENETRATION_DAMAGE_ENEMY_DEATH">
+       <Text>你的 {1_Str} 穿透击杀了 {2_Str}。</Text>
+</Row>
+<Row Tag="TXT_KEY_NOTIFICATION_PENETRATION_CITY_DAMAGE">
+       <Text>{1_Str} 的穿透攻击对 {2_Str} 造成了 {3_Num} 点伤害。</Text>
+</Row>

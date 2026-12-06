@@ -536,7 +536,6 @@
     <Folder Include="extend\art\nature\dallol" />
     <Folder Include="extend\art\nature\causeway" />
     <Folder Include="extend\art\nature\lumibay" />
-    <Folder Include="extend\art\nature\DelicateArch" />
     <Folder Include="extend\art\nature\galapagos" />
     <Folder Include="extend\art\nature\HaLongBay" />
     <Folder Include="extend\art\nature\MountPaektu" />
@@ -4061,22 +4060,6 @@
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="extend\art\nature\danxia Mountain\sv_Dan Xia.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="extend\art\nature\DelicateArch\DelicateArch.dds">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="extend\art\nature\DelicateArch\DelicateArch.fxsxml">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="extend\art\nature\DelicateArch\DelicateArch.gr2">
-      <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
-    </Content>
-    <Content Include="extend\art\nature\DelicateArch\sv_DelicateArch.dds">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

@@ -1065,10 +1065,6 @@ INSERT INTO Feature_YieldChanges (FeatureType,			YieldType,				Yield)VALUES
 		('FEATURE_RETBA',		'YIELD_CULTURE',		2),
 		('FEATURE_RETBA',		'YIELD_TOURISM',		1),
 
-		('FEATURE_DELICATE_ARCH',		'YIELD_PRODUCTION',		2),
-		('FEATURE_DELICATE_ARCH',		'YIELD_FAITH',		2),
-		('FEATURE_DELICATE_ARCH',		'YIELD_CULTURE',		3),
-		('FEATURE_DELICATE_ARCH',		'YIELD_TOURISM',		1),
 
 		('FEATURE_LUMI_BAY',	'YIELD_GOLD',			5),
 		('FEATURE_LUMI_BAY',	'YIELD_SCIENCE',		4),
@@ -1247,14 +1243,6 @@ INSERT INTO Plot_AdjacentFeatureYieldChanges (FeatureType,	PlotType,	YieldType,	
 		('FEATURE_DALLOL',			'PLOT_MOUNTAIN',	'YIELD_PRODUCTION',		2,		0),
 		('FEATURE_DALLOL',			'PLOT_LAND',		'YIELD_SCIENCE',		2,		0),
 
-		('FEATURE_DELICATE_ARCH',			'PLOT_HILLS',		'YIELD_FAITH',		2,		0),
-		('FEATURE_DELICATE_ARCH',			'PLOT_MOUNTAIN',	'YIELD_FAITH',		2,		0),
-		('FEATURE_DELICATE_ARCH',			'PLOT_LAND',		'YIELD_FAITH',		2,		0),
-
-		('FEATURE_DELICATE_ARCH',			'PLOT_HILLS',		'YIELD_GOLD',		2,		0),
-		('FEATURE_DELICATE_ARCH',			'PLOT_MOUNTAIN',	'YIELD_GOLD',		2,		0),
-		('FEATURE_DELICATE_ARCH',			'PLOT_LAND',		'YIELD_GOLD',		2,		0),
-
 
 		('FEATURE_BERMUDA_A',		'PLOT_OCEAN', 'YIELD_SCIENCE',		3,		0),
 		----('FEATURE_BERMUDA_B',		'PLOT_OCEAN', 'YIELD_SCIENCE',		1,		0),
@@ -1303,7 +1291,6 @@ INSERT INTO ArtDefine_LandmarkTypes (Type,	LandmarkType,	FriendlyName)VALUES
         ('ART_DEF_FEATURE_HA_LONG_A',		'Resource',		'Ha Long Bay A'),
 		('ART_DEF_FEATURE_HA_LONG_B',		'Resource',		'Ha Long Bay B'),
 		('ART_DEF_FEATURE_MT_PAEKTU',       'Resource',		'Mt. Paektu'),
-        ('ART_DEF_FEATURE_DELICATE_ARCH',    'Resource',		'Arch'),
         ('ART_DEF_FEATURE_MT_EVEREST',	'Resource',		'Mt. Everest'),
 		('ART_DEF_FEATURE_SALAR_A',		'Resource',		'Salar de Uyuni A'),
 		('ART_DEF_FEATURE_SALAR_B',		'Resource',		'Salar de Uyuni B'),
@@ -1364,8 +1351,6 @@ INSERT INTO ArtDefine_Landmarks (Era,		State,	Scale,	ImprovementType,	LayoutHand
 
 ('Any',		'Any',	0.85,	'ART_DEF_IMPROVEMENT_NONE',			'SNAPSHOT',		'ART_DEF_FEATURE_MT_PAEKTU',	'MT_PAEKTU_GRASS.fxsxml',	1),      --important!
 
-('Any',		'Any',	1.0,	'ART_DEF_IMPROVEMENT_NONE',			'SNAPSHOT',		'ART_DEF_FEATURE_DELICATE_ARCH',	'DelicateArch.fxsxml',	1),      --important!
-
 ('Any',		'Any',	1.3,	'ART_DEF_IMPROVEMENT_NONE',			'SNAPSHOT',		'ART_DEF_FEATURE_GIANTS_CAUSEWAY_A',	'causeway_land.fxsxml',1),       --important!
 ('Any',		'Any',	1.3,	'ART_DEF_IMPROVEMENT_NONE',			'SNAPSHOT',		'ART_DEF_FEATURE_GIANTS_CAUSEWAY_B',	'causeway_sea.fxsxml',	0),      --important!
 
@@ -1397,7 +1382,6 @@ INSERT OR REPLACE INTO ArtDefine_StrategicView(StrategicViewType,				TileType,		
 		('ART_DEF_FEATURE_BLUE_HOLE',	'Feature',	'sv_Blue_Hole.dds'),
         ('ART_DEF_FEATURE_GIANTS_CAUSEWAY_A',	'Feature',	'sv_Causeway_T.dds'),
         ('ART_DEF_FEATURE_GIANTS_CAUSEWAY_B',	'Feature',	'sv_Causeway_C.dds'),
-        ('ART_DEF_FEATURE_DELICATE_ARCH',	'Feature',	'sv_DelicateArch.dds'),
         ('ART_DEF_FEATURE_MT_EVEREST',	'Feature',	    'sv_Mt_Everest.dds'),
 		('ART_DEF_FEATURE_SALAR_A',		'Feature',		'sv_Salar_S.dds'),
 		('ART_DEF_FEATURE_SALAR_B',		'Feature',		'sv_Salar_B.dds'),

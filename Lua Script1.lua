@@ -2,6 +2,89 @@
 -- Author: 11585
 -- DateCreated: 2023/7/26 0:13:52
 --------------------------------------------------------------\
+-- 重置铁浮屠冲锋数据
+local IronPagodaChargeArray, IronPagodaChargeArrayDirection = {}, {}
+local function ResetIronPagodaCharge()
+    IronPagodaChargeArray = {}
+    IronPagodaChargeArrayDirection = {}
+    for i = 0, 5 do IronPagodaChargeArrayDirection[i] = {} end
+end
+ResetIronPagodaCharge()
+
+local function HandleIronPagodaCharge(pPlot, pSUnit, pPlayer)
+    if not HasPromoID(pSUnit, GameInfoTypes.PROMOTION_ANTI_ANTI_MOUNTED_BONUS) then return end
+    if not isInArray(IronPagodaChargeArray, GetPlotKey(pPlot)) then return end
+
+    for i = 0, 5 do
+        if isInArray(IronPagodaChargeArrayDirection[i], GetPlotKey(pPlot)) then
+            for _, key in pairs(IronPagodaChargeArrayDirection[i]) do
+                local plot = GetPlotFromKey(key)
+                for j = 0, plot:GetNumUnits() - 1 do
+                    local u = plot:GetUnit(j)
+                    if u and pPlayer:IsAtWarWith(u:GetOwner()) then
+                        local att = pSUnit:GetMaxAttackStrength(pSUnit:GetPlot(), plot, u)
+                        local def = u:GetMaxDefenseStrength(plot, pSUnit)
+                        local dmg = math.floor(3 * pSUnit:GetCombatDamage(att, def, pSUnit:GetDamage(), false, false, false))
+                        u:ChangeDamage(dmg)
+                    end
+                end
+            end
+            pSUnit:SetXY(pPlot:GetX(), pPlot:GetY())
+            pSUnit:SetMoves(0)
+            pSUnit:ChangeDamage(99)
+            local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()))
+            Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("TXT_KEY_TITLE_IRON_BUDDHA_CHARGE"))
+            Events.GameplayFX(hex.x, hex.y, -1)
+            break
+        end
+    end
+    ResetIronPagodaCharge()
+end
+
+
+       -- elseif SpaceBattleCruiserSkill == 3 then
+            HandleIronPagodaCharge(pPlot, pUnit, pPlayer)
+            Events.ClearHexHighlights()
+            SpaceBattleCruiserSkill = 0
+
+
+-- 铁浮屠：冲锋
+LuaEvents.UnitPanelActionAddin({
+    Name = "IRON PAGODA",
+    Title = "TXT_KEY_TITLE_IRON_BUDDHA_CHARGE",
+    OrderPriority = 200,
+    IconAtlas = "ROBOT_ICON_ATLAS4",
+    PortraitIndex = 59,
+    ToolTip = function() return Locale.ConvertTextKey("TXT_KEY_COND_IRON_BUDDHA_CHARGE") end,
+    Condition = function(_, unit)
+        return unit:GetMoves() > 0 and unit:CanMove()
+            and HasPromoID(unit, GameInfoTypes.PROMOTION_ANTI_ANTI_MOUNTED_BONUS)
+            and unit:GetCurrHitPoints() > 99
+    end,
+    Disabled = function() return false end,
+    Action = function(_, unit, eClick)
+        if eClick == Mouse.eRClick then return end
+        for i = 0, 5 do
+            local range, x, y = 5, unit:GetX(), unit:GetY()
+            while range > 0 do
+                local plot = Map.PlotDirection(x, y, i)
+                if plot and not plot:IsMountain() and not plot:IsWater() and not plot:IsCity() then
+                    Events.SerialEventHexHighlight(ToHexFromGrid(Vector2(plot:GetX(), plot:GetY())), true, Vector4(0.847, 0.611, 0.192, 1))
+                    range = range - 1
+                    x, y = plot:GetX(), plot:GetY()
+                    table.insert(IronPagodaChargeArray, GetPlotKey(plot))
+                    table.insert(IronPagodaChargeArrayDirection[i], GetPlotKey(plot))
+                else
+                    break
+                end
+            end
+        end
+        SpaceBattleCruiserSkill = 3
+    end
+})
+
+
+
 function UpdateUnitPortrait( unit )
 	if not unit then return end
 	

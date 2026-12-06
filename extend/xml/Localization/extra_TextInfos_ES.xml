@@ -4660,7 +4660,7 @@
 			<Text>强击群</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_STURMTIGER_HELP">
-			<Text>[ICON_STRENGTH]防御力+25%,对堡垒+100%[ICON_STRENGTH]战斗力、100%[ICON_STRENGTH]攻击力，临近一格内的陆军单位进行攻击且被攻击单位未被消灭时，该单位会对相同地块进行一次远程攻击（射程内方可触发）。</Text>
+			<Text>[ICON_STRENGTH]防御力+25%,对堡垒+200%[ICON_STRENGTH]战斗力，临近一格内的陆军单位进行攻击且被攻击单位未被消灭时，该单位会对相同地块进行一次远程攻击（射程内方可触发）。</Text>
 		</Row>
 
 
@@ -5008,7 +5008,7 @@
 			<Text>[COLOR_LEGENDARY]变异蠕虫(巨型生物)[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ALIEN_SIEGE_WORM_HELP">
-			<Text>脱离了研究所管控范围的巨型蠕虫，具有可怕的破坏力，可以直接攻击单位和城市，移动时会摧毁路径上的地表设施。</Text>
+			<Text>脱离了研究所管控范围的巨型蠕虫，具有可怕的破坏力，可以直接攻击单位和城市。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_ALIEN_SIEGE_WORM_PEDIA">
 			<Text>
@@ -7849,14 +7849,14 @@
 
 
 		<Row Tag="TXT_KEY_PROMOTION_ANTI_ANTI_MOUNTED_BONUS">
-			<Text>步马协同</Text>
+			<Text>崩山铁骑</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ANTI_ANTI_MOUNTED_BONUS_HELP">
 			<Text>
 				对反骑兵、反装甲单位+33%[ICON_STRENGTH]战斗力,对陆作战时+15%[ICON_STRENGTH]战斗力，攻城时不会一次性损失所有移动力且对城市+50%[ICON_STRENGTH]战斗力，无攻击次数限制。
 				[NEWLINE]5格范围内每死亡一个战斗单位，则该单位+1[ICON_MOVES]移动力(仅当本单位剩余移动力不超过5时可触发移动力增加效果)。
 				[NEWLINE]临近一格内每存在一个步兵系单位则增加8%[ICON_STRENGTH]战斗力。
-				[NEWLINE]当剩余生命值超过150移动力不为0时，可使用特殊冲锋技能。
+				[NEWLINE]近战攻击时，沿着直线方向对被攻击地块的后方5格内的所有敌方单位或城市造成100%的穿透伤害。
 				[NEWLINE]本回合每次攻击后[ICON_STRENGTH]攻击力+5%。
 			</Text>
 		</Row>
@@ -9122,26 +9122,7 @@
 		</Row>
 		
 		
-		<!-- DELICATE -->
-		<Row Tag="TXT_KEY_FEATURE_DELICATE_ARCH">
-			<Text>精致拱门</Text>
-			<Gender>neuter:no_article</Gender>
-		</Row>
-		<Row Tag="TXT_KEY_CIV5_FEATURES_DELICATE_ARCH_TEXT">
-			<Text>
-				一处历史悠久而造型独特的岩石吸引着美国西南地区民众的眼球。高耸的外形酷似弓形腿人的腰腿部。弗兰克·贝克威茨在1934年将其命名为“精致拱门”，报纸编辑却将它称作“巨大的窗口”、“皮套裤”和“女教师的灯笼裤”。
-				[NEWLINE]这扇看似摇摇欲坠的砂岩拱门有六层楼高。地心引力和犹他州无情的风吹注定了它终将坍塌崩坏的命运。然而大自然还并非是它唯一的敌人，一些头脑发热的攀岩者也对精致拱门的宏伟结构产生了破坏。
-			</Text>
-		</Row>
-		<Row Tag="TXT_KEY_CIV5_FEATURES_DELICATE_ARCH_HELP">
-			<Text>
-				+2[ICON_PEACE]信仰，+2[ICON_PRODUCTION]产能，+1[ICON_TOURISM]魅力，+3[ICON_CULTURE]文化。
-				[NEWLINE]临近一格内每处丘陵地块+2[ICON_GOLD]金钱，+2[ICON_PEACE]信仰。
-				[NEWLINE]临近一格内每处山脉地块+2[ICON_GOLD]金钱，+2[ICON_PEACE]信仰。
-				[NEWLINE]临近一格内每处平地地块+2[ICON_GOLD]金钱，+2[ICON_PEACE]信仰。
-			</Text>
-		</Row>
-		
+
 		
 		
 		
