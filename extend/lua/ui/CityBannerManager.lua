@@ -288,6 +288,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_ALWAYS_AT_WAR_WITH_CITY");
 		elseif (player:IsMinorCiv()) then
 			local strStatusTT = GetCityStateStatusToolTip(iActivePlayer, cityBanner.playerID, false);
+			-- SP Ô®½¨µãÊý£º³Ç°îÌõÐüÍ£Ê±Ò»²¢ÏÔÊ¾£¨Íâ½»ÍþÍûÒÑÔÚ³Ç°î×´Ì¬ tooltip ÄÚ£©
 			if (player.GetEconomicAidPoints ~= nil) then
 				local iAidPoints = player:GetEconomicAidPoints(iActivePlayer);
 				if (iAidPoints > 0) then
@@ -403,7 +404,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 
 
 
-		-------------------------------------------- ï¿½ï¿½ï¿½ï¿½-----------------------------------------
+		-------------------------------------------- ÐÂÔö-----------------------------------------
 		if  city:HasPlague()  then  
 		    local plagueID = city:GetPlagueType()
 			local plague = GameInfo.Plagues[plagueID]
@@ -772,7 +773,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			controls.ProductionBarShadow:SetPercent( fProductionProgressPlusThisTurnPercent );
 		end
 
-            -------------------------------------------------------------ï¿½ï¿½ï¿½ï¿½ Update Production Meter   2------------------------------------------------------------------------------- 
+            -------------------------------------------------------------ÐÂÔö Update Production Meter   2------------------------------------------------------------------------------- 
 	if ( controls.CultureBar ) then
 			local iCultureStored = city:GetJONSCultureStored();
 			local iCultureNeeded = city:GetJONSCultureThreshold();
@@ -795,7 +796,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		end
 
 
-        -------------------------------------------------ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-------------------------------------------------------------
+        -------------------------------------------------ÐÂÔö³ÇÊÐ½¨ÔìÃæ°å-------------------------------------------------------------
 		-- Update Production Name
 		local cityProductionName = city:GetProductionNameKey();
 		if cityProductionName == nil or string.len(cityProductionName) == 0 then
@@ -806,7 +807,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			controls.CityProductionName:SetText(convertedKey);
 
 			if (controls.CityBannerLeftBackground) then
-				-- ï¿½Ã±Õ°ï¿½ï¿½ï¿½ï¿½ï¿½ city ï¿½ï¿½ï¿½ó£¬±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Image ï¿½Ø¼ï¿½ï¿½ï¿½Ö§ï¿½Öµï¿½ GetVoid1/GetVoid2
+				-- ÓÃ±Õ°ü²¶»ñ city ¶ÔÏó£¬±ÜÃâÒÀÀµ Image ¿Ø¼þ²»Ö§³ÖµÄ GetVoid1/GetVoid2
 				local thisCity = city
 				controls.CityBannerLeftBackground:SetToolTipCallback( function()
 					if not thisCity then return "" end
@@ -819,7 +820,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					if unitProduction ~= -1 then
 						local index, atlas = UI.GetUnitPortraitIcon( unitProduction, thisCity:GetOwner() )
 						local tip = GetHelpTextForUnit( unitProduction, true )
-						-- Í¨ï¿½ï¿½ LuaEvent ï¿½ï¿½ï¿½ï¿½ EUI_ItemTooltip ï¿½ï¿½ handler
+						-- Í¨¹ý LuaEvent ´¥·¢ EUI_ItemTooltip µÄ handler
 						LuaEvents.EUI_ItemTooltip.Call( tip, index, atlas, unitProduction )
 						return ""
 					elseif buildingProduction ~= -1 then

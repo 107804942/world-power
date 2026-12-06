@@ -419,7 +419,7 @@ function GetUnitsString(plot)
 
 
 
-	 -------------------------------- ï¿½ï¿½ï¿½ï¿½----------------------------------------
+	 -------------------------------- ÐÂÔö----------------------------------------
                  elseif unitPromotion.IconAtlas == "MainRobotPromo_Atlas" then
                     atlas = 5;
                  elseif unitPromotion.IconAtlas == "robotPromo_Atlas" then
@@ -446,7 +446,7 @@ function GetUnitsString(plot)
 
 				elseif unitPromotion.IconAtlas == "CIV_COLOR_ATLAS_FW_PROMOTIONS" then
 					    atlas = 16;	
-				-------------------------------- ï¿½ï¿½ï¿½ï¿½----------------------------------------		
+				-------------------------------- ÐÂÔö----------------------------------------		
 						
 				elseif unitPromotion.IconAtlas ~= "PROMOTION_ATLAS"
 					and    unitPromotion.IconAtlas ~= "ABILITY_ATLAS"
