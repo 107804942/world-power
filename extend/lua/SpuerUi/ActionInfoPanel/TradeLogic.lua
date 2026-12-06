@@ -253,8 +253,8 @@ local g_pocketControls = {
 	Controls.ThemPocketMarriage,
 	Controls.UsPocketDualEmpire,
 	Controls.ThemPocketDualEmpire,
---	Controls.UsPocketTradeAgreement, --Trade agreement disabled for now
---	Controls.ThemPocketTradeAgreement, --Trade agreement disabled for now
+	Controls.UsPocketTradeAgreement,
+	Controls.ThemPocketTradeAgreement,
 	Controls.UsPocketAllowEmbassy,
 	Controls.ThemPocketAllowEmbassy,
 	Controls.UsPocketDoF,
@@ -1092,13 +1092,23 @@ function ResetDisplay( diploMessage )
 		toolTip = L"TXT_KEY_DIPLO_TRADE_AGREEMENT_TT"
 		if ourTeam:IsHasTradeAgreement( theirTeamID ) then
 			toolTip = toolTip .. "[COLOR_POSITIVE_TEXT]" .. L"TXT_KEY_DIPLO_TRADE_AGREEMENT_EXISTS" .. "[ENDCOLOR]"
-		elseif not ourTeam:IsTradeAgreementTradingAllowed() and not theirTeam:IsTradeAgreementTradingAllowed() then
-			toolTip = toolTip .. "[COLOR_WARNING_TEXT]" .. L"TXT_KEY_DIPLO_TRADE_AGREEMENT_NO_TECH" .. "[ENDCOLOR]"
-	--	else
-	--		toolTip = L"TXT_KEY_DIPLO_TRADE_AGREEMENT_NO_AGREEMENT"
+		else
+			if not ourTeam:IsTradeAgreementTradingAllowed() and not theirTeam:IsTradeAgreementTradingAllowed() then
+				toolTip = toolTip .. "[COLOR_WARNING_TEXT]" .. L"TXT_KEY_DIPLO_TRADE_AGREEMENT_NO_TECH" .. "[ENDCOLOR]"
+			end
+			if IsCiv5notVanilla then
+				if not ourTeam:HasEmbassyAtTeam( theirTeamID ) or not theirTeam:HasEmbassyAtTeam( ourTeamID ) then
+					toolTip = toolTip .. "[COLOR_WARNING_TEXT]" .. L"TXT_KEY_DIPLO_BOTH_NEED_EMBASSY_TT" .. "[ENDCOLOR]"
+				end
+				if not ourPlayer:IsDoF(theirPlayerID) or not theirPlayer:IsDoF(ourPlayerID) then
+					toolTip = toolTip .. "[COLOR_WARNING_TEXT]" .. L"TXT_KEY_DIPLO_NEED_DOF_TT" .. "[ENDCOLOR]"
+				end
+			end
 		end
 		SetEnabledAndToolTip( Controls.UsPocketTradeAgreement, deal:IsPossibleToTradeItem( ourPlayerID, theirPlayerID, TradeableItems.TRADE_ITEM_TRADE_AGREEMENT, g_iDealDuration ), toolTip )
 		SetEnabledAndToolTip( Controls.ThemPocketTradeAgreement, deal:IsPossibleToTradeItem( theirPlayerID, ourPlayerID, TradeableItems.TRADE_ITEM_TRADE_AGREEMENT, g_iDealDuration ), toolTip )
+		Controls.UsPocketTradeAgreement:SetHide( isSameTeam or ourTeam:IsHasTradeAgreement( theirTeamID ) )
+		Controls.ThemPocketTradeAgreement:SetHide( isSameTeam or theirTeam:IsHasTradeAgreement( ourTeamID ) )
 
 		----------------------------------------------------------------------------------
 		-- Pocket Declaration of Friendship
@@ -1230,13 +1240,24 @@ function DisplayDeal(...)
 
 			local itemControls = g_itemControls[ itemType ]
 			if itemControls then
-				local pocketControl = itemControls[ isFromUs and 1 or 3 ]
-				local tableControl = itemControls[ isFromUs and 2 or 4 ]
-				if pocketControl then
-					pocketControl:SetHide( true )
-				end
-				if tableControl then
-					tableControl:SetHide( false )
+				if itemType == TradeableItems.TRADE_ITEM_NON_AGGRESSION_PACT then
+					-- SP: a Non-Aggression Pact is a mutual pact even though only the
+					-- initiator puts the item on the table. Draw it on both halves so the
+					-- recipient also sees what he is asked to accept (previously only the
+					-- initiator's trade panel showed the proposal).
+					if Controls.UsPocketNonAggressionPact then Controls.UsPocketNonAggressionPact:SetHide( true ) end
+					if Controls.ThemPocketNonAggressionPact then Controls.ThemPocketNonAggressionPact:SetHide( true ) end
+					if Controls.UsTableNonAggressionPact then Controls.UsTableNonAggressionPact:SetHide( false ) end
+					if Controls.ThemTableNonAggressionPact then Controls.ThemTableNonAggressionPact:SetHide( false ) end
+				else
+					local pocketControl = itemControls[ isFromUs and 1 or 3 ]
+					local tableControl = itemControls[ isFromUs and 2 or 4 ]
+					if pocketControl then
+						pocketControl:SetHide( true )
+					end
+					if tableControl then
+						tableControl:SetHide( false )
+					end
 				end
 
 			elseif TradeableItems.TRADE_ITEM_GOLD == itemType then

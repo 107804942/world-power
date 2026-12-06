@@ -288,6 +288,12 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_ALWAYS_AT_WAR_WITH_CITY");
 		elseif (player:IsMinorCiv()) then
 			local strStatusTT = GetCityStateStatusToolTip(iActivePlayer, cityBanner.playerID, false);
+			if (player.GetEconomicAidPoints ~= nil) then
+				local iAidPoints = player:GetEconomicAidPoints(iActivePlayer);
+				if (iAidPoints > 0) then
+					strStatusTT = strStatusTT .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_AID_SPEND", iAidPoints);
+				end
+			end
 			strToolTip = strToolTip .. strStatusTT;	
 			controls.StatusIconBG:SetToolTipString(strStatusTT);
 			controls.StatusIcon:SetToolTipString(strStatusTT);

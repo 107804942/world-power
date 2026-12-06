@@ -1177,7 +1177,7 @@ local function SortMinorStack( control1, control2 )
 	return SortStack( g_minorControlTable[ control1:GetVoid1() ], g_minorControlTable[ control2:GetVoid1() ] )
 end
 
-local MINOR_CIV_QUEST_KILL_CAMP = MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP
+local MINOR_CIV_QUEST_KILL_CAMP = GameInfoTypes.MINOR_CIV_QUEST_KILL_CAMP
 local isQuestKillCamp
 if bnw_mode then
 	function isQuestKillCamp( minorPlayer )

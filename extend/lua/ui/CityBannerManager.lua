@@ -288,6 +288,13 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_ALWAYS_AT_WAR_WITH_CITY");
 		elseif (player:IsMinorCiv()) then
 			local strStatusTT = GetCityStateStatusToolTip(iActivePlayer, cityBanner.playerID, false);
+			-- SP 援建点数：城邦条悬停时一并显示（外交威望已在城邦状态 tooltip 内）
+			if (player.GetEconomicAidPoints ~= nil) then
+				local iAidPoints = player:GetEconomicAidPoints(iActivePlayer);
+				if (iAidPoints > 0) then
+					strStatusTT = strStatusTT .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_AID_SPEND", iAidPoints);
+				end
+			end
 			strToolTip = strToolTip .. strStatusTT;	
 			controls.StatusIconBG:SetToolTipString(strStatusTT);
 			controls.StatusIcon:SetToolTipString(strStatusTT);
