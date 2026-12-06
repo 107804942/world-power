@@ -16,14 +16,6 @@
 		
 
 
-		<Update>
-			<Where Type="UNIT_GUIDED_MISSILE"/>
-			<Set RangedCombat="180" Range="8"/>
-		</Update>
-
-
-
-	
 		<!-- 蠕虫 -->
 		<Row>
 			<Class>UNITCLASS_ZOMBIE</Class>

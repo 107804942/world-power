@@ -11,10 +11,6 @@
 			<Where Type="UNIT_SS_ENGINE" />
 		</Update>
 
-		<Update>
-			<Set  RangedCombat="220"/>
-			<Where Type="UNIT_GUIDED_MISSILE" />
-		</Update>
 
 		<Update>
 			<Set  Cost="2800"/>
@@ -247,41 +243,7 @@
 			<ExtraMaintenanceCost>100</ExtraMaintenanceCost>
 		</Row>
 		
-		
-		<Row>
-			<Class>UNITCLASS_SUPER_MISSILE</Class>
-			<Type>UNIT_SUPER_MISSILE</Type>
-			<PrereqTech>TECH_SPACE_TECHNOLOGY</PrereqTech>
-			<RangedCombat>420</RangedCombat>
-			<Cost>-1</Cost>
-			<Moves>2</Moves>
-			<Immobile>true</Immobile>
-			<Range>18</Range>
-			<Special>SPECIALUNIT_MISSILE</Special>
-			<Domain>DOMAIN_AIR</Domain>
-			<DefaultUnitAI>UNITAI_MISSILE_AIR</DefaultUnitAI>
-			<Description>TXT_KEY_UNIT_SUPER_MISSILE</Description>
-			<Civilopedia>TXT_KEY_CIVILOPEDIA_UNITS_SUPER_MISSILE_TEXT</Civilopedia>
-			<Strategy>TXT_KEY_UNIT_SUPER_MISSILE_STRATEGY</Strategy>
-			<Help>TXT_KEY_UNIT_HELP_GUIDED_MISSILE</Help>
-			<MilitarySupport>true</MilitarySupport>
-			<MilitaryProduction>true</MilitaryProduction>
-			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
-			<Mechanized>true</Mechanized>
-			<Suicide>true</Suicide>
-			<AdvancedStartCost>40</AdvancedStartCost>
-			<AirUnitCap>1</AirUnitCap>
-			<RangedCombatLimit>100</RangedCombatLimit>
-			<CombatLimit>0</CombatLimit>
-			<XPValueDefense>2</XPValueDefense>
-			<UnitFlagAtlas>RFEMOD_FLAG_ATLAS</UnitFlagAtlas>
-			<UnitArtInfo>ART_DEF_UNIT_GUIDED_MISSILE</UnitArtInfo>
-			<UnitFlagIconOffset>5</UnitFlagIconOffset>
-			<IconAtlas>ROBOT_ICON_ATLAS3</IconAtlas>
-			<PortraitIndex>206</PortraitIndex>
-			<MoveRate>AIR_REBASE</MoveRate>
-			<ExtraMaintenanceCost>18</ExtraMaintenanceCost>
-		</Row>
+	
 
 	</Units>
 
@@ -334,10 +296,7 @@
 		</Row>
 
 
-		<Row>
-			<UnitType>UNIT_SUPER_MISSILE</UnitType>
-			<PromotionType>PROMOTION_NO_CASUALTIES</PromotionType>
-		</Row>
+
 
 
 	</Unit_FreePromotions>
@@ -454,18 +413,6 @@
 	
 	<Unit_AITypes>
 
-
-
-		
-		
-
-		<Row>
-			<UnitType>UNIT_SUPER_MISSILE</UnitType>
-			<UnitAIType>UNITAI_MISSILE_AIR</UnitAIType>
-		</Row>
-		
-		
-		
 		<Row>
 			<UnitType>UNIT_CARRIER_FIGHTER_FUTURE</UnitType>
 			<UnitAIType>UNITAI_DEFENSE_AIR</UnitAIType>

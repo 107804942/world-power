@@ -1258,9 +1258,9 @@ INSERT OR IGNORE INTO Building_DomainFreeExperiencesGlobal(BuildingType,DomainTy
 
 INSERT OR IGNORE INTO Building_DomainFreeExperiences(BuildingType,DomainType,Experience) VALUES
 ('BUILDING_NAVAL_BASE','DOMAIN_SEA',15),
-('BUILDING_VR_TRAINING','DOMAIN_LAND',15),
-('BUILDING_VR_TRAINING','DOMAIN_SEA',15),
-('BUILDING_VR_TRAINING','DOMAIN_AIR',15);
+('BUILDING_VR_TRAINING','DOMAIN_LAND',30),
+('BUILDING_VR_TRAINING','DOMAIN_SEA',30),
+('BUILDING_VR_TRAINING','DOMAIN_AIR',30);
 
 
 -- ============================================================

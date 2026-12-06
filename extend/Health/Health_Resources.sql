@@ -4,7 +4,6 @@
 --Resources
 --------------------------------------------------------------------------------------------------
 INSERT INTO Resource_YieldChanges (ResourceType,	YieldType,			Yield)
-SELECT 'RESOURCE_FISH',								'YIELD_HEALTH',		0 UNION ALL	
 SELECT 'RESOURCE_INCENSE',							'YIELD_HEALTH',		1 UNION ALL
 SELECT 'RESOURCE_SULFUR',							'YIELD_HEALTH',		2 UNION ALL	
 SELECT 'RESOURCE_SAFFRON',							'YIELD_HEALTH',		2 UNION ALL		

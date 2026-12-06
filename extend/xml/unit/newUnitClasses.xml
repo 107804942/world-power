@@ -422,12 +422,7 @@
 			<DefaultUnit>UNIT_CARRIER_FIGHTER_FUTURE</DefaultUnit>
 		</Row>
 		
-		
-		<Row>
-		<Type>UNITCLASS_SUPER_MISSILE</Type>
-		<Description>TXT_KEY_UNIT_SUPER_MISSILE</Description>
-		<DefaultUnit>UNIT_SUPER_MISSILE</DefaultUnit>
-	</Row>
+	
 	<Row>
 		<Type>UNITCLASS_AIRFIGHTER04P</Type>
 		<Description>TXT_KEY_UNIT_AIRFIGHTER04P</Description>

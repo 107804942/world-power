@@ -957,19 +957,7 @@
 
 
 
-		<!--SUPER_MISSILE-->
-		<Row>
-			<UnitType>UNIT_SUPER_MISSILE</UnitType>
-			<SelectionSound>AS2D_SELECT_GUIDED_MISSILE</SelectionSound>
-			<FirstSelectionSound>AS2D_BIRTH_GUIDED_MISSILE</FirstSelectionSound>
-		</Row>
-
-
-
-
-
-
-
+	
 		<Row>
 			<UnitType>UNIT_SUPER_ROCKET</UnitType>
 			<SelectionSound>AS2D_SELECT_SIEGE01</SelectionSound>

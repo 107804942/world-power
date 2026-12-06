@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- CQB_COMBAT_2：已存在，用 UPDATE -->
-
+SPACE_TECHNOLOGY
 <Policy_TourismOnUnitCreation>
 
 	<Row>

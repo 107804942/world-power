@@ -44,8 +44,6 @@ WHERE Class IN (
 UPDATE Units SET ObsoleteTech = 'TECH_MECHANICAL_ENGINEERING'
 WHERE Type = 'UNIT_AMERICAN_NIMITZ'; -- 尼米兹
 
-UPDATE Units SET ObsoleteTech = 'TECH_SPACE_TECHNOLOGY'
-WHERE Class = 'UNITCLASS_GUIDED_MISSILE'; -- 导弹
 
 UPDATE Units SET PrereqTech = 'TECH_EARTH'
 WHERE Type = 'UNIT_SATELLITE_ORBITAL_STRIKE'; -- 上帝之杖
@@ -266,11 +264,6 @@ INSERT INTO Unit_ClassUpgrades (UnitType, UnitClassType)
 SELECT Type, 'UNITCLASS_DRONE_FIGHTER'
 FROM Units WHERE Class = 'UNITCLASS_STEALTH_BOMBER';
 
--- 导弹
-INSERT INTO Unit_ClassUpgrades (UnitType, UnitClassType)
-SELECT Type, 'UNITCLASS_SUPER_MISSILE'
-FROM Units WHERE Class = 'UNITCLASS_GUIDED_MISSILE';
-
 -------------------------------------------------------------------------
 -- 科技提升战斗力
 -------------------------------------------------------------------------
@@ -279,6 +272,7 @@ INSERT INTO Unit_TechCombatStrength (UnitType, TechType, CombatStrength) VALUES
 ('UNIT_MECH', 'TECH_CYBERNETICS', 1500);
 
 INSERT INTO Unit_TechRangedCombatStrength (UnitType, TechType, RangedCombatStrength) VALUES
+('UNIT_GUIDED_MISSILE', 'TECH_SPACE_TECHNOLOGY', 420),
 ('UNIT_MECH', 'TECH_CYBERNETICS', 1500);
 
 -------------------------------------------------------------------------
