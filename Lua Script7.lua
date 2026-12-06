@@ -1,4 +1,4 @@
-﻿
+
 --==========================================================
 -- EUI tooltip server
 -- Include for EUI context
@@ -108,7 +108,7 @@ local MOVE_DENOMINATOR = GameDefines.MOVE_DENOMINATOR
 local MAX_CIV_PLAYERS_minus1 = GameDefines.MAX_CIV_PLAYERS - 1
 local MAX_MAJOR_CIVS = GameDefines.MAX_MAJOR_CIVS
 local DOF_EXPIRATION_TIME = GameDefines.DOF_EXPIRATION_TIME or 50
-local MINOR_CIV_QUEST_CONNECT_RESOURCE = MinorCivQuestTypes.MINOR_CIV_QUEST_CONNECT_RESOURCE
+local MINOR_CIV_QUEST_CONNECT_RESOURCE = GameInfoTypes.MINOR_CIV_QUEST_CONNECT_RESOURCE
 
 local ORDER_TRAIN = OrderTypes.ORDER_TRAIN
 local ORDER_CONSTRUCT = OrderTypes.ORDER_CONSTRUCT
@@ -541,7 +541,14 @@ local CivilizationToolTips = {
 	Button = function( playerID )
 		local player = Players[ playerID ]
 		if player:IsMinorCiv() then
-			return GetCityStateStatusToolTip( GetActivePlayer(), playerID, true )
+			local tip = GetCityStateStatusToolTip( GetActivePlayer(), playerID, true )
+			if (player.GetEconomicAidPoints ~= nil) then
+				local iAidPoints = player:GetEconomicAidPoints( GetActivePlayer() )
+				if (iAidPoints > 0) then
+					tip = tip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_POP_CSTATE_AID_SPEND", iAidPoints )
+				end
+			end
+			return tip
 		else
 			return GetMoodInfo( playerID, true )
 		end
