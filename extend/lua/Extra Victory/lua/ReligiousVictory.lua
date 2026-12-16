@@ -10,20 +10,26 @@ g_EVCMaxFollowers = 0;
 g_EVCMaxHolyCities = 0;
 g_EVCReligiousVictoryWon = false;
 
--- Persistent Data
-local db = Modding.OpenSaveData();
+-- EVC Start
+include( "EVCSettings" );
 
 -- Check to see if the victory is enabled
 local religiousVictory = GameInfo.Victories["VICTORY_RELIGIOUS"];
-local bVictoryEnabled = true;
-if db.GetValue("EVC_VICTORY_"..religiousVictory.ID) == 0 then
-	bVictoryEnabled = false;
+
+-- Re-evaluated on every check (this used to be a constant computed once at
+-- file load). The toggle comes from a pregame game option, with a fallback
+-- to the old EVC_VICTORY_* save-data key for games started before the patch.
+function IsReligiousVictoryEnabled()
+	if religiousVictory == nil then
+		return false;
+	end
+	return EVC.IsVictoryEnabled(religiousVictory.ID);
 end
--- bVictoryEnabled is true by default, to make it compatible with previous version saves
+-- EVC End
 
 -- Populates the global variables when the game starts or is reloaded
 function InitializeReligiousVictoryProgress()
-	if bVictoryEnabled then
+	if IsReligiousVictoryEnabled() then
 		GetReligionSpread();
 		GetReligionFollowers();
 		GetReligionHolyCities();
@@ -39,7 +45,7 @@ Events.SequenceGameInitComplete.Add(InitializeReligiousVictoryProgress);
 
 -- Calculates Religious Victory progress at the start of each players' turn
 function CalculateReligiousVictoryProgress(iPlayer)
-	if bVictoryEnabled then
+	if IsReligiousVictoryEnabled() then
 		GetReligionSpread();
 		GetReligionFollowers();
 		GetReligionHolyCities();

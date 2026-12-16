@@ -55,7 +55,7 @@ local g_EconomicList = {};
 
 MAX_ECONOMIC_ICONS_PER_ROW = 12;
 
-local db = Modding.OpenSaveData(); -- Persisting data will be used to get new victory selection settings
+include( "EVCSettings" ); -- shared victory toggle state (pregame option + old save-data fallback)
 -- EVC End
 
 -- Score Details Variables
@@ -742,12 +742,7 @@ end
 function PopulateReligious()
 	--print("Religious Victory screen setup");
 	local religiousVictory = GameInfo.Victories["VICTORY_RELIGIOUS"];
-	local bVictoryEnabled = true;
-	if db.GetValue("EVC_VICTORY_"..religiousVictory.ID) == 0 then
-		bVictoryEnabled = false;
-	end
-	print("Religious Victory: "..tostring(db.GetValue("EVC_VICTORY_"..religiousVictory.ID)));
-	--if(religiousVictory ~= nil and PreGame.IsVictory(religiousVictory.ID))then
+	local bVictoryEnabled = (religiousVictory ~= nil) and EVC.IsVictoryEnabled(religiousVictory.ID);
 	if(religiousVictory ~= nil and bVictoryEnabled) then
 		print("Religious Victory enabled");
 		for i, v in pairs(g_ReligiousItemIMList) do
@@ -900,11 +895,7 @@ end
 function PopulateEconomic()
 	--print("Economic Victory screen setup");
 	local economicVictory = GameInfo.Victories["VICTORY_ECONOMIC"];
-	local bVictoryEnabled = true;
-	if db.GetValue("EVC_VICTORY_"..economicVictory.ID) == 0 then
-		bVictoryEnabled = false;
-	end
-	--if(economicVictory ~= nil and PreGame.IsVictory(economicVictory.ID))then
+	local bVictoryEnabled = (economicVictory ~= nil) and EVC.IsVictoryEnabled(economicVictory.ID);
 	if(economicVictory ~= nil and bVictoryEnabled) then
 		print("Economic Victory enabled");
 

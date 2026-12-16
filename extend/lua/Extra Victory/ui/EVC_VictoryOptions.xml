@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	EVC_VictoryOptions.xml
+	
+	宣告两个"开局选项"，用来保存经济/宗教胜利的开关状态。
+
+	这两个选项属于 PreGame 的开局配置（和原生胜利的 PreGame.SetVictory 同一条
+	通道），因此游戏内"重新开始游戏"时会随开局配置一起被复用，不会再被重置。
+
+	必须同时加进 .modinfo：
+		<Files>
+			<File>...本文件路径...</File>
+		</Files>
+		<UpdateDatabase>
+			...本文件路径...
+		</UpdateDatabase>
+-->
+<GameData>
+	<GameOptions>
+		<Row Type="GAMEOPTION_EVC_NO_RELIGIOUS_VICTORY"
+		     Description="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY"
+		     Help="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY_HELP"/>
+		<Row Type="GAMEOPTION_EVC_NO_ECONOMIC_VICTORY"
+		     Description="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY"
+		     Help="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP"/>
+	</GameOptions>
+
+
+
+	<Language_en_US>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY">
+			<Text>Disable Religious Victory</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY_HELP">
+			<Text>Same switch as the Religious Victory entry in the Victory Conditions list. Kept in the game setup configuration so that "Restart Game" keeps it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY">
+			<Text>Disable Economic Victory</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP">
+			<Text>Same switch as the Economic Victory entry in the Victory Conditions list. Kept in the game setup configuration so that "Restart Game" keeps it.</Text>
+		</Row>
+	</Language_en_US>
+
+
+	<Language_zh_Hans_CN>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY">
+			<Text>禁用宗教胜利</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY_HELP">
+			<Text>与"胜利条件"列表中的宗教胜利是同一个开关，保存在开局设置里，因此"重新开始游戏"后会保留。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY">
+			<Text>禁用经济胜利</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP">
+			<Text>与"胜利条件"列表中的经济胜利是同一个开关，保存在开局设置里，因此"重新开始游戏"后会保留。</Text>
+		</Row>
+	</Language_zh_Hans_CN>
+
+	<Language_zh_Hant_HZ>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY">
+			<Text>停用宗教勝利</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY_HELP">
+			<Text>與「勝利條件」清單中的宗教勝利是同一個開關，保存在開局設定裡，因此「重新開始遊戲」後會保留。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY">
+			<Text>停用經濟勝利</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP">
+			<Text>與「勝利條件」清單中的經濟勝利是同一個開關，保存在開局設定裡，因此「重新開始遊戲」後會保留。</Text>
+		</Row>
+	</Language_zh_Hant_HZ>
+</GameData>

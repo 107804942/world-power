@@ -16,20 +16,29 @@ local iStreakTarget = 15;
 local tPlayerLuxResources = {};
 local iTargetLuxResources = 0;
 
--- Persistent Data
+-- EVC Start
+include( "EVCSettings" );
+
+-- Persistent Data (still used for the GPT streak counters)
 local db = Modding.OpenSaveData();
 
 -- Check to see if the victory is enabled
 local economicVictory = GameInfo.Victories["VICTORY_ECONOMIC"];
-local bVictoryEnabled = true;
-if db.GetValue("EVC_VICTORY_"..economicVictory.ID) == 0 then
-	bVictoryEnabled = false;
+
+-- Re-evaluated on every check (this used to be a constant computed once at
+-- file load). The toggle comes from a pregame game option, with a fallback
+-- to the old EVC_VICTORY_* save-data key for games started before the patch.
+function IsEconomicVictoryEnabled()
+	if economicVictory == nil then
+		return false;
+	end
+	return EVC.IsVictoryEnabled(economicVictory.ID);
 end
--- bVictoryEnabled is true by default, to make it compatible with previous version saves
+-- EVC End
 
 -- Populates the global variables when the game starts or is reloaded
 function InitializeEconomicVictoryProgress()
-	if bVictoryEnabled then
+	if IsEconomicVictoryEnabled() then
 		GetAmassedGold();
 		GetGPTStreakData();
 		GetMapResources();
@@ -48,7 +57,7 @@ Events.SequenceGameInitComplete.Add(InitializeEconomicVictoryProgress);
 
 -- Calculates Economic Victory progress at the start of each players' turn
 function CalculateEconomicVictoryProgress(iPlayer)
-	if bVictoryEnabled then
+	if IsEconomicVictoryEnabled() then
 		GetAmassedGold();
 		GetGPTStreak(iPlayer);
 		GetPlayerResources();
@@ -154,11 +163,11 @@ function GetMapResources()
 		if (iResourceCount > 0) then
 			if (pResource.ResourceClassType == "RESOURCECLASS_LUXURY") then
 
-			 if  pResource.Type ~= "RESOURCE_PORCELAIN"  --´ÉÆ÷
-			 and pResource.Type ~= "RESOURCE_FOIEGRAS"   --¶ì¸Î
-			 and pResource.Type ~= "RESOURCE_GLASS"      --²£Á§
-			 and pResource.Type ~= "RESOURCE_JEWELRY"    --Öé±¦
-			 and pResource.Type ~= "RESOURCE_PEPPER"     --ºú½·
+			 if  pResource.Type ~= "RESOURCE_PORCELAIN"  --
+			 and pResource.Type ~= "RESOURCE_FOIEGRAS"   --
+			 and pResource.Type ~= "RESOURCE_GLASS"      --
+			 and pResource.Type ~= "RESOURCE_JEWELRY"    --
+			 and pResource.Type ~= "RESOURCE_PEPPER"     --
 			 then
 				g_EVCMapNumLuxResources[iResource] = iResourceCount;
 				iTargetLuxResources = iTargetLuxResources + 1;
