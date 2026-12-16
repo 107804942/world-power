@@ -36,7 +36,7 @@ g_VictoryCondtionsManager = InstanceManager:new("GameOptionInstance", "GameOptio
 
 
 -- EVC Start
-local db = Modding.OpenSaveData(); -- Persisting data will be used to record selection of new victories
+include( "EVCSettings" ); -- shared read/write of the mod victory toggles
 -- EVC End
 
 
@@ -1241,31 +1241,22 @@ ScreenOptions = {
 
 
 				-- EVC Start
-			--victoryCondition.GameOptionRoot:SetCheck(PreGame.IsVictory(row.ID));
-			if row.ID <= 4 then
-				victoryCondition.GameOptionRoot:SetCheck(PreGame.IsVictory(row.ID));
-			else
-				if db.GetValue("EVC_VICTORY_"..row.ID) == 0 then
-					victoryCondition.GameOptionRoot:SetCheck(false);
+				local bIsModVictory = EVC.IsModVictory(row.Type);
+				if bIsModVictory then
+				-- Mod victory: the toggle lives in a pregame option, so it survives "Restart Game"
+				victoryCondition.GameOptionRoot:SetCheck(EVC.IsVictoryEnabled(row.ID));
 				else
-					victoryCondition.GameOptionRoot:SetCheck(true);
-				end
+					-- Vanilla victory: engine-side PreGame.SetVictory
+				victoryCondition.GameOptionRoot:SetCheck(PreGame.IsVictory(row.ID));
 			end
-			
-			--[[victoryCondition.GameOptionRoot:RegisterCheckHandler( function(bCheck)
-				PreGame.SetVictory(row.ID, bCheck);
-			end);]]--			
-			if row.ID <= 4 then
-				victoryCondition.GameOptionRoot:RegisterCheckHandler( function(bCheck)
+
+			victoryCondition.GameOptionRoot:RegisterCheckHandler( function(bCheck)
+				if bIsModVictory then
+					EVC.SetVictoryEnabled(row.ID, bCheck);
+				else
 					PreGame.SetVictory(row.ID, bCheck);
-				end);
-			else
-				victoryCondition.GameOptionRoot:RegisterCheckHandler( function(bCheck)
-					db.SetValue("EVC_VICTORY_"..row.ID, bCheck);
-					--print("bCheck: "..tostring(bCheck));
-					--print("Saved Value: "..tostring(db.GetValue("EVC_VICTORY_"..row.ID)));
-				end);
-			end
+				end
+			end);
 			-- EVC End
 		end
 		
