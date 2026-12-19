@@ -8894,7 +8894,22 @@
 
 
 		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_FOUND_PROMOTE_OWNED">
-			<Text>[NEWLINE]Free unit promotion:[NEWLINE]{1_PromoteString}</Text>
+			<Text>[NEWLINE]Free unit promotion: {1_PromoteString}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_YIELD">
+			<Text>[NEWLINE]Adjacent tile yield bonus:</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_LAND">
+			<Text>Flat land</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_HILLS">
+			<Text>Hills</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_MOUNTAIN">
+			<Text>Mountains</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_OCEAN">
+			<Text>Ocean</Text>
 		</Row>
 
 

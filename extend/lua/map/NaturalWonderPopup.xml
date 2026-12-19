@@ -3,7 +3,7 @@
 
   <Box Style="BGBlock_ClearTopBar" />
 
-  <Grid Size="450,410" Anchor="C,C" Offset="0,0"  Style="Grid9DetailFive140" >
+  <Grid Size="450,410" Anchor="C,C" Offset="0,0"  Style="Grid9DetailFive140" ID="MainGrid" >
 
     <Image Anchor="C,T" AnchorSide="I.O"  Offset="0,-20" Texture="Assets/UI/Art/Controls/NaturalWonderPopupTop300.dds" Size="300.150" >
       <Image ID="Icon" Anchor="C,C" Offset="0,20" TextureOffset="128.0" Texture="NaturalWonders512.dds" Size="128.128" />
@@ -16,7 +16,7 @@
     <Label Anchor="C,T" Offset="0,20" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_POP_NATURAL_WONDER_FOUND" ID="WonderLabel"/>
     <Label Anchor="C,T" Offset="0,60" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_POP_NATURAL_WONDER_FOUND" ID="TitleLabel"/>
 
-    <Box Size="400,330" Anchor="C,T" Offset="0,90"  Color="255,255,255,0" >
+    <Box Size="400,330" Anchor="C,T" Offset="0,90"  Color="255,255,255,0" ID="DescriptionBox" >
       <Label Anchor="L,T" Offset="10,10" WrapWidth="340" LeadingOffset="-4"  Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="" ID="DescriptionLabel" />
     </Box>
 

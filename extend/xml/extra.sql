@@ -977,7 +977,7 @@ VALUES	('FEATURE_LAKE_VICTORIA',	'PLOT_LAND',		'YIELD_FOOD',			1,		0),
 --=======================================================================================================================
 
 INSERT INTO Feature_YieldChanges (FeatureType,			YieldType,				Yield)VALUES
- ('FEATURE_TORRESDEL',	'YIELD_FOOD',5),
+        ('FEATURE_TORRESDEL',	'YIELD_FOOD',5),
 		('FEATURE_TORRESDEL',	'YIELD_PRODUCTION',5),
 		('FEATURE_TORRESDEL',	'YIELD_SCIENCE',6),
 
@@ -1104,7 +1104,7 @@ INSERT INTO Feature_YieldChanges (FeatureType,			YieldType,				Yield)VALUES
 		
 
 INSERT INTO Plot_AdjacentFeatureYieldChanges (FeatureType,	PlotType,	YieldType,	Yield,	IgnoreNaturalWonderPlots)VALUES	
- ('FEATURE_TORRESDEL',			'PLOT_HILLS',		'YIELD_SCIENCE',		    1,		0),
+        ('FEATURE_TORRESDEL',			'PLOT_HILLS',		'YIELD_SCIENCE',		    1,		0),
 		('FEATURE_TORRESDEL',			'PLOT_MOUNTAIN',	'YIELD_SCIENCE',		    1,		0),
 		('FEATURE_TORRESDEL',			'PLOT_LAND',		'YIELD_SCIENCE',		    1,		0),
 

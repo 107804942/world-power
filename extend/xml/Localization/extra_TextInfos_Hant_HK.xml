@@ -9400,6 +9400,17 @@
 		</Row>
 
 
+		<Row Tag="TXT_KEY_PROMOTION_MATO_TIPILA">
+			<Text>魔鬼塔</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_PROMOTION_MATO_TIPILA_HELP">
+			<Text>
+				自身所處[COLOR_POSITIVE_TEXT]高度[ENDCOLOR]大於敵方單位時，每點高度+25%[ICON_STRENGTH]戰鬥力，上限50%
+			</Text>
+		</Row>
+		
+		
 		<Row Tag="TXT_KEY_PROMOTION_BERMUDA">
 			<Text>謎之暗流</Text>
 		</Row>
@@ -9451,7 +9462,22 @@
 
 
 		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_FOUND_PROMOTE_OWNED">
-			<Text>[NEWLINE]單位免費晉升:[NEWLINE]{1_PromoteString}</Text>
+			<Text>[NEWLINE]單位免費晉升:{1_PromoteString}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_YIELD">
+			<Text>[NEWLINE]臨近地塊加成：</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_LAND">
+			<Text>平地</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_HILLS">
+			<Text>丘陵</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_MOUNTAIN">
+			<Text>山脈</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POP_NATURAL_WONDER_ADJACENT_PLOT_OCEAN">
+			<Text>海洋</Text>
 		</Row>
 
 
