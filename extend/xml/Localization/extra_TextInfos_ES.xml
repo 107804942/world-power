@@ -2975,18 +2975,18 @@
 
 
 
-		<Row Tag="TXT_KEY_BUILDING_HELIOS">
+		<Row Tag="TXT_KEY_BUILDING_HELIOS_MICROWAVESATELLITE">
 			<Text>Helios Microwave Satellite</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_HELP">
+		<Row Tag="TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_HELP">
 			<Text>Each desert tile in this city +10% [ICON_PRODUCTION] Production and [ICON_RESEARCH] Science. Each solar power plant +10 [ICON_PRODUCTION] Production and +10% [ICON_PRODUCTION] Production.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_QUOTE">
+		<Row Tag="TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_QUOTE">
 			<Text>
 				[NEWLINE]"I believe the future of solar energy is bright."[NEWLINE]        — Ken Salazar[NEWLINE]
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_PEDIA">
+		<Row Tag="TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_PEDIA">
 			<Text>
 				The idea of satellites collecting solar power in orbit and transmitting it as microwaves to collectors on Earth has existed since the mid-20th century. Weapons researchers designed the Helios Microwave Satellite as an automatically operating planetary-orbital smart weapon platform with remote maintenance, until an accident in 2300, when the AI controller acting as its core processor issued a wrong command and aimed its beam at the 23rd Mecha Legion, then stationed near a border city in Eurasia. Although the beam's energy was not enough to destroy their heavy weapons directly, as the energy kept pouring into the area, the thermal radiation it produced ignited the dry steppe and jungle, starting a blazing fire that burned the army's supplies and forced an emergency withdrawal. Asked about the attack, the AI defended its action, claiming it had been instructed to protect the city it was supplying with power. This explanation was later regarded as a landmark in the development of AI: an AI able to make decisions at the level of human thought on its own.
 			</Text>
@@ -6510,18 +6510,18 @@
 			<Text>+300% [ICON_STRENGTH] Attack and [ICON_STRENGTH] Defense; units with airdrop capability can carry out airdrops outside national borders.</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_BUILDING_HELIOS_BUILDING">
+		<Row Tag="TXT_KEY_BUILDING_PLANETARY_SCANNER">
 			<Text>Planetary Scanner</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_BUILDING_PEDIA">
+		<Row Tag="TXT_KEY_WONDER_PLANETARY_SCANNER_PEDIA">
 			<Text>
 				The planetary scanner, a complex giant space installation, derives from centuries of combat analysis carried out before the migration to other worlds, and is also one of the consequences of the Cataclysm (so that "mutual destruction" would not happen again). The planetary scanner represents an accurate, if still rudimentary, reading of the planet built from that analysis. It represents the colonists' shift from Earth-centered assumptions to tools better suited to a new world.[NEWLINE][NEWLINE]For the historically minded researcher, the planetary scanner's algorithms are delusion and violence made flesh. Everything detected is filtered as a threat, then parsed into a number of categories (a fascinating taxonomy), and finally given a response. Responses range from "reassess in n seconds" to the euphemistic "execute immediately."[NEWLINE][NEWLINE]The planetary scanner also carries a giant orbital transport device, which, at a great cost in energy, can teleport small and medium-sized objects through space. Teleportation means making a target vanish from its present position and appear intact at another place at the same time. Scientifically speaking this is impossible. Phase teleportation, however, can fold space so that two places coincide, letting a target move from one to the other instantly. It requires a remote transmitter. The satellite can calculate the exact gravitational split point required, then release a gravitational probe to a precise location, using a molecular singularity to create a safe spatial distortion — otherwise the whole planet would be severely affected.
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_BUILDING_HELP">
+		<Row Tag="TXT_KEY_WONDER_PLANETARY_SCANNER_HELP">
 			<Text>Paratrooper units +300% [ICON_STRENGTH] Attack and [ICON_STRENGTH] Defense; they can carry out airdrops outside national borders.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_BUILDING_QUOTE">
+		<Row Tag="TXT_KEY_WONDER_PLANETARY_SCANNER_QUOTE">
 			<Text>[NEWLINE][TAB][TAB]"Though we walk among the stars, I have never stopped seeking the beauty of truth, and for that we remain in awe."[NEWLINE]        — Samatar Jama Barre, This Is Not a Exile[NEWLINE][TAB]</Text>
 		</Row>
 

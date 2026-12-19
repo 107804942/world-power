@@ -287,11 +287,11 @@
 		</Row>
 		
 		
-		<!-- 太阳神空间站-->
+		<!-- 行星扫描仪-->
 		<Row>
-			<Type>BUILDINGCLASS_HELIOS_BUILDING</Type>
-			<DefaultBuilding>BUILDING_HELIOS_BUILDING</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_HELIOS_BUILDING</Description>
+			<Type>BUILDINGCLASS_PLANETARY_SCANNER</Type>
+			<DefaultBuilding>BUILDING_PLANETARY_SCANNER</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_PLANETARY_SCANNER</Description>
 			<MaxGlobalInstances>1</MaxGlobalInstances>
 		</Row>
 
@@ -359,12 +359,12 @@
 
 
 
-		<!-- 太阳神 -->
+		<!-- 太阳神微波卫星 -->
 
 		<Row>
-			<Type>BUILDINGCLASS_HELIOS</Type>
-			<DefaultBuilding>BUILDING_HELIOS</DefaultBuilding>
-			<Description>TXT_KEY_BUILDING_HELIOS</Description>
+			<Type>BUILDINGCLASS_HELIOS_MICROWAVESATELLITE</Type>
+			<DefaultBuilding>BUILDING_HELIOS_MICROWAVESATELLITE</DefaultBuilding>
+			<Description>TXT_KEY_BUILDING_HELIOS_MICROWAVESATELLITE</Description>
 			<MaxGlobalInstances>1</MaxGlobalInstances>
 		</Row>
 
@@ -2617,12 +2617,12 @@
 
 
 		<Row>
-			<Type>BUILDING_HELIOS</Type>
-			<BuildingClass>BUILDINGCLASS_HELIOS</BuildingClass>
-			<Description>TXT_KEY_BUILDING_HELIOS</Description>
-			<Help>TXT_KEY_WONDER_HELIOS_HELP</Help>
-			<Civilopedia>TXT_KEY_WONDER_HELIOS_PEDIA</Civilopedia>
-			<Quote>TXT_KEY_WONDER_HELIOS_QUOTE</Quote>
+			<Type>BUILDING_HELIOS_MICROWAVESATELLITE</Type>
+			<BuildingClass>BUILDINGCLASS_HELIOS_MICROWAVESATELLITE</BuildingClass>
+			<Description>TXT_KEY_BUILDING_HELIOS_MICROWAVESATELLITE</Description>
+			<Help>TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_HELP</Help>
+			<Civilopedia>TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_PEDIA</Civilopedia>
+			<Quote>TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_QUOTE</Quote>
 			<Cost>26000</Cost>
 			<PrereqTech>TECH_WAVEMECHANICS</PrereqTech>
 			<NearbyTerrainRequired>TERRAIN_DESERT</NearbyTerrainRequired>
@@ -2633,7 +2633,7 @@
 			<MinAreaSize>-1</MinAreaSize>
 			<ConquestProb>100</ConquestProb>
 			<IconAtlas>ROBOT_ICON_ATLAS5</IconAtlas>
-			<PortraitIndex>217</PortraitIndex>
+			<PortraitIndex>131</PortraitIndex>
 			<WonderSplashImage>death_laser.dds</WonderSplashImage>
 			<WonderSplashAnchor>L,T</WonderSplashAnchor>
 		</Row>
@@ -2811,12 +2811,12 @@
 		<!--*****行星扫描仪*****-->
 
 		<Row>
-			<BuildingClass>BUILDINGCLASS_HELIOS_BUILDING</BuildingClass>
-			<Type>BUILDING_HELIOS_BUILDING</Type>
-			<Description>TXT_KEY_BUILDING_HELIOS_BUILDING</Description>
-			<Civilopedia>TXT_KEY_WONDER_HELIOS_BUILDING_PEDIA</Civilopedia>
-			<Help>TXT_KEY_WONDER_HELIOS_BUILDING_HELP</Help>
-			<Quote>TXT_KEY_WONDER_HELIOS_BUILDING_QUOTE</Quote>
+			<BuildingClass>BUILDINGCLASS_PLANETARY_SCANNER</BuildingClass>
+			<Type>BUILDING_PLANETARY_SCANNER</Type>
+			<Description>TXT_KEY_BUILDING_PLANETARY_SCANNER</Description>
+			<Civilopedia>TXT_KEY_WONDER_PLANETARY_SCANNER_PEDIA</Civilopedia>
+			<Help>TXT_KEY_WONDER_PLANETARY_SCANNER_HELP</Help>
+			<Quote>TXT_KEY_WONDER_PLANETARY_SCANNER_QUOTE</Quote>
 			<NukeImmune>1</NukeImmune>
 			<Cost>60000</Cost>
 			<PrereqTech>TECH_PLANETARY_NETWORKS</PrereqTech>

@@ -3081,18 +3081,18 @@
 			<Text>在生态哲学占据主导地位的社区里，人们深切地感到需要一种方式，来感受与周围残存的野生自然环境之间的联系。虽然自然保护区提供了最令人愉快的环境，但不是每个人都能抽出时间和资源来享用当地的环境资源。后来，人造生态圈开始发展，生态区规模逐渐扩大。虽然在某种程度上是人造的，但作为一种必需品，它们比显然比城市更加有趣和自然，能够让民众感受到与自然世界更大的联系。这些保护区往往最终成为文化中心，激发了各种各样的艺术、音乐和文学作品。</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_BUILDING_HELIOS">
+		<Row Tag="TXT_KEY_BUILDING_HELIOS_MICROWAVESATELLITE">
 			<Text>太阳神微波卫星</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_HELP">
+		<Row Tag="TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_HELP">
 			<Text>本城每处沙漠地块+10%[ICON_PRODUCTION]产能、[ICON_RESEARCH]科研。每处太阳能发电站+10[ICON_PRODUCTION]产能，+10%[ICON_PRODUCTION]产能。</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_QUOTE">
+		<Row Tag="TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_QUOTE">
 			<Text>
 				[NEWLINE]"我认为太阳能的未来是光明的。"[NEWLINE]        ——肯・萨拉查[NEWLINE]
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_PEDIA">
+		<Row Tag="TXT_KEY_WONDER_HELIOS_MICROWAVESATELLITE_PEDIA">
 			<Text>
 				卫星可以在轨道上收集太阳能，然后以微波的形式传送到地球上的收集器，这个概念从20世纪中期就已经存在了。武器研究人员将太阳神微波卫星设计成自动运行，并进行远程维修的行星轨道智能武器平台，直到2300年发生事故，当时作为核心处理器的人工智能控制器，发布了错误的命令，将光束对准了当时正在欧亚大陆一座边境城市附近驻扎的第23机甲军团。虽然光束的能量不足以直接杀伤他们的重型兵器，但随着源源不断的能量传输到这片区域。其产生的热辐射强度点燃了干燥的草原及丛林，引起了熊熊大火，烧毁了军队的补给，迫使他们紧急撤退。当被问及此次攻击时，人工智能为自己的行为辩护，声称其受到了指令要求它保护其为之提供能量的城市。后来这种解释被认为是人工智能发展的标志，人工智能能够自行做出人类思维水平的决定。
 			</Text>
@@ -6808,19 +6808,19 @@
 		</Row>
 
 
-		<Row Tag="TXT_KEY_BUILDING_HELIOS_BUILDING">
+		<Row Tag="TXT_KEY_BUILDING_PLANETARY_SCANNER">
 			<Text>行星扫描仪</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_BUILDING_PEDIA">
+		<Row Tag="TXT_KEY_WONDER_PLANETARY_SCANNER_PEDIA">
 			<Text>
 				行星扫描仪这种复杂的巨型太空设施源自于外星移民之前就进行了数个世纪的战斗分析，而且也是大灾变的后果之一（为了不再次发生“同归于尽”这样的事情）。行星扫描仪所代表的是利用这些分析对这个星球做出的准确的、即便是仍然很基础的解读。它代表了殖民者们将手中的工具从以地球为中心的设想转换为更适用于新世界的东西。[NEWLINE][NEWLINE]对于有兴趣的历史研究者来说，行星扫描仪的算法乃是妄想和暴力的化身。每一件检测到的东西都被当作威胁进行了过滤，然后被解析为若干个类别（这种分类十分迷人），并在最后给出一个回应。回应包括“n秒后重新评估”到委婉的“立即执行”。[NEWLINE][NEWLINE]行星扫描仪还安装了巨型的轨道传送装置，以消耗大量能量为前提可以对中小体型的物体进行空间转移。
 				空间传送，意指让一个目标在当前位置消失，并同时完好无损的出现在另一个地点。这放在科学的层面上来讲是不可能实现的。然而相位传送能将空间进行折叠，使两个地点重合，从而使得目标可以从一个地点瞬间到达另一个。相位传送需要通过远程传输器来达到。该卫星可以分毫不差地计算出要求的最准确的引力分裂点。随后向一个精确的地点放出一个引力探测器，运用一个分子奇点来创造安全的空间扭曲，否则整个星球都会受到剧烈的影响。
 			</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_BUILDING_HELP">
+		<Row Tag="TXT_KEY_WONDER_PLANETARY_SCANNER_HELP">
 			<Text>伞兵系单位+300%[ICON_STRENGTH]攻击力和[ICON_STRENGTH]防御力，可在境外执行空降任务。</Text>
 		</Row>
-		<Row Tag="TXT_KEY_WONDER_HELIOS_BUILDING_QUOTE">
+		<Row Tag="TXT_KEY_WONDER_PLANETARY_SCANNER_QUOTE">
 			<Text>[NEWLINE][TAB][TAB]"虽然我们行走于群星之间，但我从未停止对真相之美的探索，对此我们仍心怀敬畏。"[NEWLINE]        ——萨玛塔·贾玛·巴雷，《此非放逐》[NEWLINE][TAB]</Text>
 		</Row>
 

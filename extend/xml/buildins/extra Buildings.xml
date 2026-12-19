@@ -1742,9 +1742,9 @@
 				<ConquestProb>100</ConquestProb>
 				<Defense>5000</Defense>
 				<HurryCostModifier>140</HurryCostModifier>
-				<IconAtlas>ROBOT_ICON_ATLAS3</IconAtlas>
+				<IconAtlas>ROBOT_ICON_ATLAS5</IconAtlas>
 				<NeverCapture>true</NeverCapture>
-				<PortraitIndex>140</PortraitIndex>
+				<PortraitIndex>217</PortraitIndex>
 				<RangedStrikeModifier>20</RangedStrikeModifier> 
 			</Row>
 
