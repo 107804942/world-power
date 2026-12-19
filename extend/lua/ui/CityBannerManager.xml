@@ -148,6 +148,7 @@
 				<Label ID="CityIcon_XL" Anchor="C,C" Offset="0,0" String="[ICON_CITYBANNER_CITY_XL]" Hidden="1" />
 				<Label ID="CityIcon_XXL" Anchor="C,C" Offset="0,0" String="[ICON_CITYBANNER_CITY_XXL]" Hidden="1" />
 				<Label ID="CityIcon_GLOBAL" Anchor="C,C" Offset="0,0" String="[ICON_CITYBANNER_CITY_GLOBAL]" Hidden="1" />
+				<Label ID="HappinessIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<!--SP City Levels & Size Icon End-->
 
 
