@@ -25,6 +25,26 @@ include("NaturalWondersCustomMethods");
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
 AssignStartingPlots = {};
+
+-- MOD: Returns true if the supplied Feature ID is a Natural Wonder, including
+-- the mod's "Pseudo" Natural Wonders. This mod defines its custom natural
+-- wonders with NaturalWonder=false and PseudoNaturalWonder=1 so they do not
+-- fire the vanilla discovery popup, but the vanilla resource placement code
+-- only checks the NaturalWonder flag and therefore wrongly placed resources
+-- on these plots. Every resource placement check now uses this helper.
+local function IsNaturalWonderFeature(featureType)
+	local feature = GameInfo.Features[featureType];
+	if feature == nil then
+		return false;
+	end
+	if feature.NaturalWonder == true then
+		return true;
+	end
+	if feature.PseudoNaturalWonder ~= nil and feature.PseudoNaturalWonder == 1 then
+		return true;
+	end
+	return false;
+end
 ------------------------------------------------------------------------------
 
 -- WARNING: There must not be any recalculation of AreaIDs at any time during
@@ -8025,7 +8045,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
 						if res_plot:GetResourceType(-1) == -1
-						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
+						and not IsNaturalWonderFeature(res_plot:GetFeatureType())
 						then -- Placing this strategic resource in this plot.
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
@@ -8047,7 +8067,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
 						if res_plot:GetResourceType(-1) == -1
-						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
+						and not IsNaturalWonderFeature(res_plot:GetFeatureType())
 						then -- Placing this luxury resource in this plot.
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
@@ -8066,7 +8086,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
 						if res_plot:GetResourceType(-1) == -1
-						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
+						and not IsNaturalWonderFeature(res_plot:GetFeatureType())
 						then -- Placing this bonus resource in this plot.
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
@@ -8126,7 +8146,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 				if res_range[use_this_res_index] ~= -1 then
 					res_addition = Map.Rand(res_range[use_this_res_index], "Resource Radius - Place Resource LUA");
 				end
-				if (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder) then
+				if not IsNaturalWonderFeature(res_plot:GetFeatureType()) then
 					--print("ProcessResourceList backup, Resource: " .. res_ID[use_this_res_index] .. ", Quantity: " .. res_quantity[use_this_res_index]);
 					res_plot:SetResourceType(res_ID[use_this_res_index], res_quantity[use_this_res_index]);
 					self:PlaceResourceImpact(x, y, impact_table_number, res_min[use_this_res_index] + res_addition);
@@ -8197,7 +8217,7 @@ function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantit
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
 						if res_plot:GetResourceType(-1) == -1
-						and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
+						and not IsNaturalWonderFeature(res_plot:GetFeatureType())
 						then -- Placing this resource in this plot.
 							res_plot:SetResourceType(resource_ID, quantity);
 							self.amounts_of_resources_placed[resource_ID + 1] = self.amounts_of_resources_placed[resource_ID + 1] + quantity;
@@ -8222,7 +8242,7 @@ function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantit
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
 					if res_plot:GetResourceType(-1) == -1
-					and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
+					and not IsNaturalWonderFeature(res_plot:GetFeatureType())
 					then -- Placing this resource in this plot.
 						res_plot:SetResourceType(resource_ID, quantity);
 						self.amounts_of_resources_placed[resource_ID + 1] = self.amounts_of_resources_placed[resource_ID + 1] + quantity;
@@ -10006,7 +10026,7 @@ function AssignStartingPlots:PlaceMarble()
 				local y = (plotIndex - x - 1) / iW;
 				local res_plot = Map.GetPlot(x, y)
 				if res_plot:GetResourceType(-1) == -1
-				and (GameInfo.Features[res_plot:GetFeatureType()] == nil or not GameInfo.Features[res_plot:GetFeatureType()].NaturalWonder)
+				and not IsNaturalWonderFeature(res_plot:GetFeatureType())
 				then -- Placing this resource in this plot.
 					res_plot:SetResourceType(self.marble_ID, 1);
 					self.amounts_of_resources_placed[self.marble_ID + 1] = self.amounts_of_resources_placed[self.marble_ID + 1] + 1;
@@ -10055,7 +10075,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 					local x = (plotIndex - 1) % iW;
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
-					if res_plot:GetResourceType(-1) == -1 then
+					if res_plot:GetResourceType(-1) == -1 and not IsNaturalWonderFeature(res_plot:GetFeatureType()) then
 						-- Placing a small strategic resource here. Need to determine what type to place.
 						local selected_ID = -1;
 						local selected_quantity = 2;
@@ -10223,7 +10243,7 @@ function AssignStartingPlots:PlaceFish(frequency, plot_list)
 					local x = (plotIndex - 1) % iW;
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
-					if res_plot:GetResourceType(-1) == -1 then
+					if res_plot:GetResourceType(-1) == -1 and not IsNaturalWonderFeature(res_plot:GetFeatureType()) then
 						-- Placing fish here. First decide impact radius of this fish.
 						local fish_radius = Map.Rand(7, "Fish Radius - Place Fish LUA");
 						if fish_radius > 5 then

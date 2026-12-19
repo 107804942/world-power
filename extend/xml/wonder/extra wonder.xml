@@ -2634,7 +2634,7 @@
 			<ConquestProb>100</ConquestProb>
 			<IconAtlas>ROBOT_ICON_ATLAS5</IconAtlas>
 			<PortraitIndex>131</PortraitIndex>
-			<WonderSplashImage>death_laser.dds</WonderSplashImage>
+			<WonderSplashImage>MICROWAVESATELLITE.dds</WonderSplashImage>
 			<WonderSplashAnchor>L,T</WonderSplashAnchor>
 		</Row>
 

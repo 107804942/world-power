@@ -466,18 +466,8 @@ SPY_RESULT_KILLED     = 3
 SPY_RESULT_ELIMINATED = 4
 
 -- ============================================================
--- 资源 / 难度 / AI 相关
+-- 难度 / AI 相关
 -- ============================================================
-function RemoveErrorResources()
-    for i = 0, Map.GetNumPlots() - 1 do
-        local plot = Map.GetPlotByIndex(i)
-        if plot:IsNaturalWonder() or plot:HasAnyNaturalWonder() then
-            plot:SetResourceType(-1)
-        end
-    end
-end
-Events.LoadScreenClose.Add(RemoveErrorResources)
-
 local Difficult9Active = PreGame.GetHandicap(0) == GameInfoTypes.HANDICAP_IMPOSSIBLE
 local Difficult10Active = PreGame.GetHandicap(0) == GameInfoTypes.HANDICAP_IMPOSSIBLE_EXTREM
 

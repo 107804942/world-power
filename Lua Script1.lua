@@ -2,6 +2,18 @@
 -- Author: 11585
 -- DateCreated: 2023/7/26 0:13:52
 --------------------------------------------------------------\
+
+function RemoveErrorResources()
+    for i = 0, Map.GetNumPlots() - 1 do
+        local plot = Map.GetPlotByIndex(i)
+        if plot:IsNaturalWonder() or plot:HasAnyNaturalWonder() then
+            plot:SetResourceType(-1)
+        end
+    end
+end
+
+
+Events.LoadScreenClose.Add(RemoveErrorResources)
 -- 重置铁浮屠冲锋数据
 local IronPagodaChargeArray, IronPagodaChargeArrayDirection = {}, {}
 local function ResetIronPagodaCharge()
