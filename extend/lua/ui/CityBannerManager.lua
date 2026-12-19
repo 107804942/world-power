@@ -699,7 +699,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					controls.HappinessIcon:SetText("[ICON_HAPPINESS_1]" .. strHappinessColor .. tostring(iLocalHappiness) .. "[/COLOR]")
 					controls.HappinessIcon:SetToolTipString(GetLocalHappinessTooltip(pCity))
 				end
-				if cityBanner.bLocalHappinessMouseEnter == nil then
+				if controls.HappinessIcon.RegisterCallback ~= nil and cityBanner.bLocalHappinessMouseEnter == nil then
 					cityBanner.bLocalHappinessMouseEnter = true
 					controls.HappinessIcon:RegisterCallback(Mouse.eMouseEnter, UpdateLocalHappinessDisplay)
 				end

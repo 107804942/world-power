@@ -90,9 +90,11 @@ function GetAllowedPlotTypes(iRes_Type , ExecludesTable)
 	end
 
 	-- Other Conditions:
-	Only_Hills = GameInfo.Resources[iRes_Type].Hills;
-	Flat_Land = GameInfo.Resources[iRes_Type].Flatlands;
-	Max_Latitude = GameInfo.Resources[iRes_Type].MaxLatitude;
+	local resInfo = GameInfo.Resources[iRes_Type];
+	Only_Hills = IsTrueValue(resInfo.Hills);
+	Flat_Land = IsTrueValue(resInfo.Flatlands);
+	Max_Latitude = tonumber(resInfo.MaxLatitude);
+	if Max_Latitude == nil then Max_Latitude = 90; end
 	--- Terrain And Feature Execludes:
 	if ExecludesTable ~= nil then
 		if type(ExecludesTable) == "table" then
@@ -139,10 +141,18 @@ end
 
 --===================================================================
 
+function IsTrueValue(v)
+	return v == true or v == 1 or v == "1" or v == "true";
+end
+
 function isSuitable_Plot_Check( pPlot)
 
+	if pPlot == nil then
+		return false;
+	end
+
 	--First Check Max Latitude:
-	if pPlot:GetLatitude() > Max_Latitude then
+	if Max_Latitude ~= nil and Max_Latitude >= 0 and pPlot:GetLatitude() > Max_Latitude then
 		return false;
 	end
 

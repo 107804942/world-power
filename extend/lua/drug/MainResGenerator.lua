@@ -144,6 +144,10 @@ function OnMapResourceGenerator(New_ResourceType , ExecludesTable )
 	end
 	-- Grid and Map area
 	local Xmax, Ymax = Map.GetGridSize();
+	if (not Xmax or not Ymax or Xmax <= 0 or Ymax <= 0) then
+		print("Map is not ready, resource generation skipped: " .. New_ResourceType);
+		return;
+	end
 	local iMapArea = Xmax*Ymax;
 
 	------------------------ Resource Quantity ---------------------------------
@@ -186,13 +190,16 @@ function OnMapResourceGenerator(New_ResourceType , ExecludesTable )
 	--]]
 	--Note: These values are taken from in game statistics
 
-	local resource_option =5
+	local resource_option = 5;
 
 	if not Game.IsTNLActive() then
-	local resource_option = PreGame.GetMapOption(5); --PreGame.GetMapOption(option.ID) , option.ID for resources option = 5
-	end  
+		local ok, mapOption = pcall(function() return PreGame.GetMapOption(5); end);
+		if ok and mapOption ~= nil and mapOption >= 1 and mapOption <= 6 then
+			resource_option = mapOption;
+		end
+	end
 
-	local option_modifier= 1;
+	local option_modifier = 1;
 
 	if resource_option == 6 then
 		resource_option = math.random(5);
@@ -335,7 +342,9 @@ function OnMapResourceGenerator(New_ResourceType , ExecludesTable )
 				for y= 1,(y2-y1+1) do
 					iPlot = Map.GetPlot(Rx[x], Ry[y]);
 					--check terrains,feautures ,,, etc then set the resource:
-					is_Done = isSuitable_Plot_Check( iPlot);
+					if iPlot ~= nil then
+						is_Done = isSuitable_Plot_Check( iPlot);
+					end
 					if is_Done then
 						if New_Resource_Class == "RESOURCECLASS_RUSH" or New_Resource_Class == "RESOURCECLASS_MODERN" then
 							N = Strategic_Distribution[i];   -- if strategic then get quantity to place
