@@ -17,12 +17,16 @@
 -->
 <GameData>
 	<GameOptions>
-		<Row Type="GAMEOPTION_EVC_NO_RELIGIOUS_VICTORY"
-		     Description="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY"
-		     Help="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY_HELP"/>
-		<Row Type="GAMEOPTION_EVC_NO_ECONOMIC_VICTORY"
-		     Description="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY"
-		     Help="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP"/>
+		<Row>
+			<Type>GAMEOPTION_EVC_NO_RELIGIOUS_VICTORY</Type>
+			<Description>TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY</Description>
+			<Help>TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY_HELP</Help>
+		</Row>
+		<Row>
+			<Type>GAMEOPTION_EVC_NO_ECONOMIC_VICTORY</Type>
+			<Description>TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY</Description>
+			<Help>TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP</Help>
+		</Row>
 	</GameOptions>
 
 
@@ -43,7 +47,7 @@
 	</Language_en_US>
 
 
-	<Language_zh_Hans_CN>
+	<Language_zh_CN>
 		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY">
 			<Text>禁用宗教胜利</Text>
 		</Row>
@@ -56,9 +60,9 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP">
 			<Text>与"胜利条件"列表中的经济胜利是同一个开关，保存在开局设置里，因此"重新开始游戏"后会保留。</Text>
 		</Row>
-	</Language_zh_Hans_CN>
+	</Language_zh_CN>
 
-	<Language_zh_Hant_HZ>
+	<Language_zh_Hant_HK>
 		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_RELIGIOUS_VICTORY">
 			<Text>停用宗教勝利</Text>
 		</Row>
@@ -71,5 +75,5 @@
 		<Row Tag="TXT_KEY_GAME_OPTION_EVC_NO_ECONOMIC_VICTORY_HELP">
 			<Text>與「勝利條件」清單中的經濟勝利是同一個開關，保存在開局設定裡，因此「重新開始遊戲」後會保留。</Text>
 		</Row>
-	</Language_zh_Hant_HZ>
+	</Language_zh_Hant_HK>
 </GameData>

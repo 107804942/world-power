@@ -266,7 +266,9 @@ function ShortUnitTip( unit )
 			end
 		end
 
-		unitTip = unitTip .."[NEWLINE]"..unitClassText
+		if unitClassText ~= "" then
+			unitTip = unitTip .."[NEWLINE]"..unitClassText
+		end
 
 	return unitTip
 end

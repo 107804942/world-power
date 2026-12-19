@@ -378,14 +378,27 @@ function ShowItemTooltip( tip, index, atlas, unitID )
 		local unit = GameInfo.Units[ unitID ]
 		if unit then
 			local thisUnitType = { UnitType = unit.Type }
+			local freePromotions = {}
 			for row in GameInfo.Unit_FreePromotions( thisUnitType ) do
 				local unitPromotion = GameInfo.UnitPromotions[ row.PromotionType ]
 				if unitPromotion and unitPromotion.ShowInUnitPanel ~= 0 and unitPromotion.ShowInTooltip ~= 0 then
-					local instance = g_PromotionRowIM:GetInstance( controls.PromotionList2 )
-					IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, instance.Icon )
-					instance.Name:SetText( Locale.ConvertTextKey(unitPromotion.Description))
-					promotionCount = promotionCount + 1
+					table.insert( freePromotions, unitPromotion )
 				end
+			end
+			-- 晋升排序：PediaType 为 PEDIA_UNIT_CATEGORY 的晋升优先排在前面（依次占据第 1、2、3... 位），其余按原顺序（ID）排列
+			table.sort(freePromotions, function(a, b)
+				local aCategory = (a.PediaType == "PEDIA_UNIT_CATEGORY")
+				local bCategory = (b.PediaType == "PEDIA_UNIT_CATEGORY")
+				if aCategory ~= bCategory then
+					return aCategory
+				end
+				return a.ID < b.ID
+			end)
+			for _, unitPromotion in ipairs(freePromotions) do
+				local instance = g_PromotionRowIM:GetInstance( controls.PromotionList2 )
+				IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, instance.Icon )
+				instance.Name:SetText( Locale.ConvertTextKey(unitPromotion.Description))
+				promotionCount = promotionCount + 1
 			end
 		end
 	end
@@ -1119,13 +1132,22 @@ function UnitToolTip( unit )
 				if (unit:IsHasPromotion(unitPromotionID) and unitPromotion.ShowInUnitPanel ~= 0 and unitPromotion.ShowInTooltip ~= 0) then
 					table.insert(promotionList, {
 						id = unitPromotionID,
-						name = unitPromotion._Name
+						name = unitPromotion._Name,
+						pediaType = unitPromotion.PediaType
 					})
 				end
 			end
 		end
 
-		table.sort(promotionList, function(a, b) return a.id < b.id end)
+		-- 晋升排序：PediaType 为 PEDIA_UNIT_CATEGORY 的晋升优先排在前面（依次占据第 1、2、3... 位），其余按原顺序（ID）排列
+		table.sort(promotionList, function(a, b)
+			local aCategory = (a.pediaType == "PEDIA_UNIT_CATEGORY")
+			local bCategory = (b.pediaType == "PEDIA_UNIT_CATEGORY")
+			if aCategory ~= bCategory then
+				return aCategory
+			end
+			return a.id < b.id
+		end)
 
 		local promotionText = {}
 		g_PromotionIconIM:ResetInstances()

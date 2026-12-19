@@ -168,24 +168,36 @@ function UpdateUnitPromotions(pUnit)
 	end
 	
 	if pUnit then
-		--For each avail promotion, display the icon
+		-- Collect promotions; PEDIA_UNIT_CATEGORY promotions first
+		local promotionList = {};
 		for unitPromotion in GameInfo.UnitPromotions() do
 			local unitPromotionID = unitPromotion.ID;
 			if(pUnit:IsHasPromotion(unitPromotionID)  and unitPromotion.ShowInUnitPanel ~= 0 ) then
+				table.insert( promotionList, unitPromotion );
+			end
+		end
+		table.sort( promotionList, function(a, b)
+			local aCategory = (a.PediaType == "PEDIA_UNIT_CATEGORY");
+			local bCategory = (b.PediaType == "PEDIA_UNIT_CATEGORY");
+			if aCategory ~= bCategory then
+				return aCategory;
+			end
+			return a.ID < b.ID;
+		end );
+		--For each avail promotion, display the icon
+		for _, unitPromotion in ipairs( promotionList ) do
+			-- Get next available promotion button
+			local idx = 1;
+			local promotionIcon;
+			repeat
+				promotionIcon = Controls[UnitPromotionKey..idx];
+				idx = idx + 1;
 				
-				-- Get next available promotion button
-				local idx = 1;
-				local promotionIcon;
-				repeat
-					promotionIcon = Controls[UnitPromotionKey..idx];
-					idx = idx + 1;
-					
-				until(promotionIcon == nil or promotionIcon:IsHidden() == true);
-				
-				if promotionIcon ~= nil then
-					IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, promotionIcon );
-					promotionIcon:SetHide(false);
-				end
+			until(promotionIcon == nil or promotionIcon:IsHidden() == true);
+			
+			if promotionIcon ~= nil then
+				IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, promotionIcon );
+				promotionIcon:SetHide(false);
 			end
 		end
 	end

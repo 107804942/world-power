@@ -744,7 +744,7 @@ function UpdateUnitPortrait( unit )
 		Controls.UnitName:SetFontByName("TwCenMT14");
 	end
 	
-	-- Tool tip£¨XP ÏÔÊ¾£©
+	-- Tool tipï¿½ï¿½XP ï¿½ï¿½Ê¾ï¿½ï¿½
 	local strToolTip = Locale.ConvertTextKey("TXT_KEY_CURRENTLY_SELECTED_UNIT");
 	if unit:IsCombatUnit() or unit:GetDomainType() == DomainTypes.DOMAIN_AIR then
 		local iExperience = unit:GetExperience();
@@ -758,7 +758,7 @@ function UpdateUnitPortrait( unit )
 		Controls.XPFrame:SetHide( true );
 	end
 
-	-- Á¢»æ£¨ÏÈÇå¿Õ£¬ÔÙÓÃ IconLookup ´¦ÀíÏñËØÆ«ÒÆºÍÎÆÀíÃû£©
+	-- ï¿½ï¿½ï¿½æ£¨ï¿½ï¿½ï¿½ï¿½Õ£ï¿½ï¿½ï¿½ï¿½ï¿½ IconLookup ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ«ï¿½Æºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	Controls.UnitPortrait:SetTexture( "" );
 	local portraitOffset, portraitAtlas = UI.GetUnitPortraitIcon(unit);
 	
@@ -823,8 +823,8 @@ Controls.UnitPortrait:SetTexture( "" );
     Controls.CycleRight:SetHide(true);
     Controls.XPFrame:SetHide( true );
     Controls.SecondaryButton:SetHide(true);
-	Controls.UnitStatBox:SetHide(true);  ----ÐÂÔö
-    Controls.UnitStatBox2:SetHide(true);  ----ÐÂÔö
+	Controls.UnitStatBox:SetHide(true);  ----ï¿½ï¿½ï¿½ï¿½
+    Controls.UnitStatBox2:SetHide(true);  ----ï¿½ï¿½ï¿½ï¿½
     --Controls.UnitStrengthBox:SetHide(true);
     --Controls.UnitRangedAttackBox:SetHide(true);
     Controls.WorkerActionPanel:SetHide(true);
@@ -859,15 +859,27 @@ function UpdateUnitPromotions(unit)
 
 	local controlTable;
 
-	--For each avail promotion, display the icon
+	-- Collect promotions; PEDIA_UNIT_CATEGORY promotions come first
+	local promotionList = {};
 	for unitPromotion in GameInfo.UnitPromotions() do
+		local unitPromotionID = unitPromotion.ID;
+		if (unit:IsHasPromotion(unitPromotionID) and not unit:IsTrade()  and unitPromotion.ShowInUnitPanel ~= 0  ) then
+			table.insert( promotionList, unitPromotion );
+		end
+	end
+	table.sort( promotionList, function(a, b)
+		local aCategory = (a.PediaType == "PEDIA_UNIT_CATEGORY");
+		local bCategory = (b.PediaType == "PEDIA_UNIT_CATEGORY");
+		if aCategory ~= bCategory then
+			return aCategory;
+		end
+		return a.ID < b.ID;
+	end );
 
-			local unitPromotionID = unitPromotion.ID;
-
-			if (unit:IsHasPromotion(unitPromotionID) and not unit:IsTrade()  and unitPromotion.ShowInUnitPanel ~= 0  ) then
-
+	--For each avail promotion, display the icon
+	for _, unitPromotion in ipairs( promotionList ) do
 			-------------------------SP Two Rows of Promotions-----------------------------------------------
-				if unitPromotion.PediaType == "PEDIA_ATTRIBUTES" or unitPromotion.PediaType == "PEDIA_SHARED"
+				if unitPromotion.PediaType == "PEDIA_ATTRIBUTES" or unitPromotion.PediaType == "PEDIA_SHARED" or unitPromotion.PediaType == "PEDIA_UNIT_CATEGORY"
 
 
 				then
@@ -883,7 +895,6 @@ function UpdateUnitPromotions(unit)
 				strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(unitPromotion.Help)
 				controlTable.UnitPromotionImage:SetToolTipString(strToolTip);
 				--	         index = index + 1;
-		end
 	end
 end
 
@@ -911,7 +922,7 @@ function UpdateUnitPromotionsCondensed(unit)
                 end
                 
                 promotions[tonumber(rank:sub(2))] = unitPromotion;
-            elseif unitPromotion.OrderPriority == 11 then --ÓÅÏÈ¶¨Òå
+            elseif unitPromotion.OrderPriority == 11 then --ï¿½ï¿½ï¿½È¶ï¿½ï¿½ï¿½
                 
                 -- Assumes promotion icons are in an 8x8 grid
                 local group = 100 - unitPromotion.PortraitIndex;
@@ -933,7 +944,7 @@ function UpdateUnitPromotionsCondensed(unit)
                     atlas = 3;
                 elseif unitPromotion.IconAtlas == "SP_PROMOTION_ATLAS" then
                     atlas = 4;
-    -------------------------------- ÐÂÔö----------------------------------------
+    -------------------------------- ï¿½ï¿½ï¿½ï¿½----------------------------------------
                  elseif unitPromotion.IconAtlas == "MainRobotPromo_Atlas" then
                     atlas = 5;
                  elseif unitPromotion.IconAtlas == "robotPromo_Atlas" then
@@ -960,7 +971,7 @@ function UpdateUnitPromotionsCondensed(unit)
 
 				elseif unitPromotion.IconAtlas == "CIV_COLOR_ATLAS_FW_PROMOTIONS" then
 					    atlas = 16;				
--------------------------------- ÐÂÔö----------------------------------------
+-------------------------------- ï¿½ï¿½ï¿½ï¿½----------------------------------------
                 elseif unitPromotion.IconAtlas ~= "PROMOTION_ATLAS"
                 and    unitPromotion.IconAtlas ~= "ABILITY_ATLAS"
                 then
@@ -1135,7 +1146,7 @@ function UpdateUnitStats(unit)
     
     -- Strength
 
-	 --------------------------------------------------------½üÕ½Õ½¶·Á¦-----------------------------------------------------
+	 --------------------------------------------------------ï¿½ï¿½Õ½Õ½ï¿½ï¿½ï¿½ï¿½-----------------------------------------------------
     local strength = 0;
     local range    = 0;
     if(unit:GetDomainType() == DomainTypes.DOMAIN_AIR) then
@@ -1176,7 +1187,7 @@ function UpdateUnitStats(unit)
     
     -- Ranged Strength
 
-	--------------------------------------------------Ô¶³Ì¹¥»÷Ãæ°å ---------------------------------------
+	--------------------------------------------------Ô¶ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ---------------------------------------
     local iRangedStrength = 0;
     if(unit:GetDomainType() ~= DomainTypes.DOMAIN_AIR) then
         iRangedStrength = unit:GetBaseRangedCombatStrength();
@@ -1223,7 +1234,7 @@ function UpdateUnitStats(unit)
         Controls.UnitStatRangedAttack:SetText()
     end  
 	
-	----------------------------ÔËÔØÒÔ¼°HP------------------------
+	----------------------------ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½HP------------------------
    local iMAXHP = 0;
 		local Currenthp = 0;
 		if unit~=nil then
@@ -1343,8 +1354,8 @@ function OnUnitRClicked()
 end
 Controls.UnitPortraitButton:RegisterCallback( Mouse.eRClick, OnUnitRClicked );
 --==========================================================
--- µ¥Î»Í·ÏñµÄ tooltip£º×ß EUI_UnitTooltip Ä£°å
--- Ö»ÉèÖÃÒ»´Î£¬±ÜÃâÃ¿´ÎÇÐ»»µ¥Î»ÖØ¸´ÉèÖÃµ¼ÖÂ C stack overflow
+-- ï¿½ï¿½Î»Í·ï¿½ï¿½ï¿½ tooltipï¿½ï¿½ï¿½ï¿½ EUI_UnitTooltip Ä£ï¿½ï¿½
+-- Ö»ï¿½ï¿½ï¿½ï¿½Ò»ï¿½Î£ï¿½ï¿½ï¿½ï¿½ï¿½Ã¿ï¿½ï¿½ï¿½Ð»ï¿½ï¿½ï¿½Î»ï¿½Ø¸ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½ï¿½ C stack overflow
 --==========================================================
 Controls.UnitPortraitButton:SetToolTipType( "EUI_UnitTooltip" )
 Controls.UnitPortraitButton:SetToolTipCallback( function()
@@ -1410,7 +1421,7 @@ function OnInfoPaneDirty()
 			UpdateCityPortrait(city);
 		    ContextPtr:SetHide( false );
     	else
-			-- Ã»ÓÐÑ¡ÖÐÈÎºÎµ¥Î»»ò³ÇÊÐ£¬Çå¿ÕÁ¢»æºÍÃû×Ö£¬±ÜÃâ²ÐÁô
+			-- Ã»ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½ÎºÎµï¿½Î»ï¿½ï¿½ï¿½ï¿½Ð£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			Controls.UnitPortrait:SetTexture( "" );
 			Controls.UnitPortrait:SetTextureOffsetVal( 0, 0 );
 			Controls.UnitName:SetText( "" );
@@ -1819,7 +1830,7 @@ function TipHandler( control )
 		
 		strToolTip = strToolTip .. "[NEWLINE]" .. Locale.Lookup("TXT_KEY_MISSION_GIVE_POLICIES_HELP");
 
-		----------------------------------------½Ü×÷¼Ó³É----------------------------------------
+		----------------------------------------ï¿½ï¿½ï¿½ï¿½ï¿½Ó³ï¿½----------------------------------------
 		local GWBouns = unit:GetGreatPersonOutputModifierFromGWs();
 		if GWBouns > 0 then
 			strToolTip = strToolTip .. "[NEWLINE]" .. Locale.Lookup("TXT_KEY_GREAT_WRITER_GW_BOUNS", GWBouns);
@@ -2201,8 +2212,8 @@ function TipHandler( control )
 		
 		-- Extra Yield from this build
 		
-		------------------------------------------------ÐÂÔö------------------------------------------------
-			--×ÊÔ´
+		------------------------------------------------ï¿½ï¿½ï¿½ï¿½------------------------------------------------
+			--ï¿½ï¿½Ô´
 			for row in GameInfo.Improvements("ImprovementResourceQuantity != '0'") do
 			if  row.Type==GameInfo.Builds[iBuildID].ImprovementType then
 			   local item = GameInfo.Resources[row.ImprovementResource]
@@ -2215,7 +2226,7 @@ function TipHandler( control )
 		   end
 
 
-		   --HEALTH ÐÂÔö
+		   --HEALTH ï¿½ï¿½ï¿½ï¿½
 			--for row in GameInfo.Improvement_Yields("YieldType = 'YIELD_HEALTH'") do
 			--if row.ImprovementType==GameInfo.Builds[iBuildID].ImprovementType then
 				--iYieldHealth = row.Yield
@@ -2275,26 +2286,26 @@ function TipHandler( control )
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_TOURISM_STRING", iYieldChange);
 				elseif (iYield == YieldTypes.YIELD_GOLDEN_AGE_POINTS) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_GOLDEN_AGE_POINTS_STRING", iYieldChange);
-				 --´ó¾üµãÊý
+				 --ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 				elseif (iYield == YieldTypes.YIELD_GREAT_GENERAL_POINTS) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_GREAT_GENERAL_POINTS_STRING", iYieldChange);
 	
-				--º£¾üÉÏ½«
+				--ï¿½ï¿½ï¿½ï¿½ï¿½Ï½ï¿½
 				elseif (iYield == YieldTypes.YIELD_GREAT_ADMIRAL_POINTS) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_GREAT_ADMIRAL_POINTS_STRING", iYieldChange);
-				--½¡¿µ¶ÈÐÂÔö
+				--ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 				elseif (iYield == YieldTypes.YIELD_HEALTH) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_HEALTH_STRING", iYieldChange);
-				--¼²²¡ÐÂÔö
+				--ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 				elseif (iYield == YieldTypes.YIELD_DISEASE) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_DISEASE_STRING", iYieldChange);
-				 --·¸×ïÂÊ
+				 --ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 				elseif (iYield == YieldTypes.YIELD_CRIME) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_CRIME_STRING", iYieldChange);
-				--ÖÒ³Ï¶È
+				--ï¿½Ò³Ï¶ï¿½
 				elseif (iYield == YieldTypes.YIELD_LOYALTY) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_LOYALTY_STRING", iYieldChange);
-				--¼¯È¨
+				--ï¿½ï¿½È¨
 				elseif (iYield == YieldTypes.YIELD_SOVEREIGNTY) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_SOVEREIGNTY_STRING", iYieldChange);
 				end
