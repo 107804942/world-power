@@ -8,15 +8,8 @@ print( "Loading EUI tooltip server..." )
 local UserInterfaceSettings = UserInterfaceSettings
 local GameInfo = GameInfoCache
 
-local IsCiv5 = InStrategicView ~= nil
-local IsCivBE = not IsCiv5
-local IsCiv5notVanilla = Game.GetReligionName ~= nil
-local IsCiv5BNW = IsCiv5 and Game.GetActiveLeague ~= nil
-local IsCiv5BNW_BE = IsCiv5BNW or IsCivBE
-
-if IsCiv5BNW then
-	include "GreatPeopleIcons"
-end
+-- 世界强权固定运行在文明5 BNW 环境，直接加载 BNW 所需内容
+include "GreatPeopleIcons"
 local GreatPeopleIcons = GreatPeopleIcons
 
 include "StackInstanceManager"
@@ -44,7 +37,7 @@ local GetHelpTextForProject = GetHelpTextForProject
 local GetHelpTextForProcess = GetHelpTextForProcess
 local GetHelpTextForImprovement = GetHelpTextForImprovement
 local GetFoodTooltip = GetFoodTooltip
-local GetGoldTooltip = IsCiv5 and GetGoldTooltip or GetEnergyTooltip
+local GetGoldTooltip = GetGoldTooltip
 local GetScienceTooltip = GetScienceTooltip
 local GetProductionTooltip = GetProductionTooltip
 local GetCultureTooltip = GetCultureTooltip
@@ -114,11 +107,11 @@ local ORDER_CONSTRUCT = OrderTypes.ORDER_CONSTRUCT
 local ORDER_CREATE = OrderTypes.ORDER_CREATE
 local ORDER_MAINTAIN = OrderTypes.ORDER_MAINTAIN
 
-local g_scienceTextColor = IsCiv5 and "[COLOR:33:190:247:255]" or "[COLOR_MENU_BLUE]"
-local g_currencyIcon = IsCiv5 and "[ICON_GOLD]" or "[ICON_ENERGY]"
-local g_currencyString = IsCiv5 and "GOLD" or "ENERGY"
-local g_yieldCurrency = IsCiv5 and YieldTypes.YIELD_GOLD or YieldTypes.YIELD_ENERGY
-local g_happinessString = IsCiv5 and "HAPPINESS" or "HEALTH"
+local g_scienceTextColor = "[COLOR:33:190:247:255]"
+local g_currencyIcon = "[ICON_GOLD]"
+local g_currencyString = "GOLD"
+local g_yieldCurrency = YieldTypes.YIELD_GOLD
+local g_happinessString = "HAPPINESS"
 
 local g_UnitTooltipControls = {}
 TTManager:GetTypeControlTable( "EUI_UnitTooltip", g_UnitTooltipControls )
@@ -144,7 +137,7 @@ TTManager:GetTypeControlTable( "EUI_ItemTooltip", g_ItemTooltipControls )
 --local g_PromotionIconIM2 = StackInstanceManager( "PromotionIcon2", "Image2", g_ItemTooltipControls.IconStack2 )
 
 local g_isCityStateLeaders, g_isBasicHelp, g_isScienceEnabled, g_isReligionEnabled
-local g_isHappinessEnabled, g_isPoliciesEnabled, g_isHealthEnabled, g_isEspionageDisabled
+local g_isHappinessEnabled, g_isPoliciesEnabled, g_isEspionageDisabled
 local g_isAlwaysWar, g_isOneCityChallenge
 
 local g_UnitTooltipTimer = Controls.UnitTooltipTimer
@@ -167,19 +160,16 @@ do
 		end
 		return false
 	end
-	local WpModActive = IsUsingWP()
-
 	local GetTooltip2Seconds = OptionsManager.GetTooltip2Seconds
 	local function UpdateOptions()
 		g_isScienceEnabled = not Game.IsOption(GameOptionTypes.GAMEOPTION_NO_SCIENCE)
 		g_isPoliciesEnabled = not Game.IsOption(GameOptionTypes.GAMEOPTION_NO_POLICIES)
-		g_isHappinessEnabled = IsCiv5 and not Game.IsOption(GameOptionTypes.GAMEOPTION_NO_HAPPINESS)
-		g_isReligionEnabled = IsCiv5notVanilla and not Game.IsOption(GameOptionTypes.GAMEOPTION_NO_RELIGION)
-		g_isHealthEnabled = WpModActive
+		g_isHappinessEnabled = not Game.IsOption(GameOptionTypes.GAMEOPTION_NO_HAPPINESS)
+		g_isReligionEnabled = not Game.IsOption(GameOptionTypes.GAMEOPTION_NO_RELIGION)
 		g_isEspionageDisabled = Game.IsOption(GameOptionTypes.GAMEOPTION_NO_ESPIONAGE)
 		g_isAlwaysWar = Game.IsOption( GameOptionTypes.GAMEOPTION_ALWAYS_WAR )
 		g_isOneCityChallenge = Game.IsOption( GameOptionTypes.GAMEOPTION_ONE_CITY_CHALLENGE )
-		g_isBasicHelp = IsCivBE or not OptionsManager.IsNoBasicHelp()
+		g_isBasicHelp = not OptionsManager.IsNoBasicHelp()
 		g_UnitTooltipTimer:SetToBeginning()
 		g_UnitTooltipTimer:SetPauseTime( GetTooltip2Seconds() / 100 )
 		g_isCityStateLeaders = UserInterfaceSettings.CityStateLeaders ~= 0
@@ -318,10 +308,6 @@ local function GetItemPortraitIcon( GameInfoItems, itemID )
 end
 
 local function UnitColor( s ) return "[COLOR_UNIT_TEXT]"..s.."[ENDCOLOR]" end
-local function BuildingColor( s ) return "[COLOR_YIELD_FOOD]"..s.."[ENDCOLOR]" end
-local function PolicyColor( s ) return "[COLOR_MAGENTA]"..s.."[ENDCOLOR]" end
-local function TechColor( s ) return "[COLOR_CYAN]"..s.."[ENDCOLOR]" end
-local function ReligionColor( s ) return "[COLOR_WHITE]"..s.."[ENDCOLOR]" end
 
 local function TooltipSelect( tooltipTable, control, ... )
 	local tooltip = tooltipTable[ control:GetID() ]
@@ -340,6 +326,16 @@ end
 --==========================================================
 include "StackInstanceManager"
 local g_PromotionRowIM = StackInstanceManager( "PromotionRow", "Row", g_ItemTooltipControls.PromotionList2 )
+
+-- 晋升排序：PediaType 为 PEDIA_UNIT_CATEGORY 的晋升优先排在前面，其余按 ID 升序。
+local function ComparePromotions( a, b )
+	local aIsCategory = a.PediaType == "PEDIA_UNIT_CATEGORY"
+	local bIsCategory = b.PediaType == "PEDIA_UNIT_CATEGORY"
+	if aIsCategory ~= bIsCategory then
+		return aIsCategory
+	end
+	return a.ID < b.ID
+end
 
 function ShowItemTooltip( tip, index, atlas, unitID )
 	local controls = g_ItemTooltipControls
@@ -385,15 +381,7 @@ function ShowItemTooltip( tip, index, atlas, unitID )
 					table.insert( freePromotions, unitPromotion )
 				end
 			end
-			-- 晋升排序：PediaType 为 PEDIA_UNIT_CATEGORY 的晋升优先排在前面（依次占据第 1、2、3... 位），其余按原顺序（ID）排列
-			table.sort(freePromotions, function(a, b)
-				local aCategory = (a.PediaType == "PEDIA_UNIT_CATEGORY")
-				local bCategory = (b.PediaType == "PEDIA_UNIT_CATEGORY")
-				if aCategory ~= bCategory then
-					return aCategory
-				end
-				return a.ID < b.ID
-			end)
+			table.sort(freePromotions, ComparePromotions)
 			for _, unitPromotion in ipairs(freePromotions) do
 				local instance = g_PromotionRowIM:GetInstance( controls.PromotionList2 )
 				IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, instance.Icon )
@@ -403,32 +391,20 @@ function ShowItemTooltip( tip, index, atlas, unitID )
 		end
 	end
 
-		local showPromotions = unitID and promotionCount > 0
-	
+	local showPromotions = unitID and promotionCount > 0
 	if showPromotions then
 		-- 优先渲染图标列表
 		controls.PromotionStack2:SetHide( false )
 		g_PromotionRowIM:Commit()
-	elseif promotionsText and promotionsText ~= "" then
-		-- 如果没有传 unitID 但是有文本，降级为纯文本显示
-		local lowerParts = { "[ICON_BULLET]" .. promotionsText }
-		if help and help ~= "" then
-			lowerParts[#lowerParts+1] = help
-		end
-		if limited and limited ~= "" then
-			lowerParts[#lowerParts+1] = limited
-		end
-		controls.Text3:SetText( concat( lowerParts, "[NEWLINE]" ) )
-		controls.PromotionStack2:SetHide( true )
-		-- 既然已经在文本里输出了，就清空后续的 help 以防重复渲染
-		help = nil
-		limited = nil
 	else
 		controls.PromotionStack2:SetHide( true )
 	end
 
-	-- === 下半部分文本：help + limited ===
+	-- 下半部分文本：没有图标列表时用文本显示晋升，再附 help + limited
 	local lowerParts = {}
+	if not showPromotions and promotionsText and promotionsText ~= "" then
+		lowerParts[#lowerParts+1] = "[ICON_BULLET]" .. promotionsText
+	end
 	if help and help ~= "" then
 		lowerParts[#lowerParts+1] = help
 	end
@@ -509,7 +485,6 @@ local function ShowResourceToolTip( resourceID, tips )
 
 		insert( tips, "" )
 		insert( tips, (numResourceUsed~=0 and (Colorize(-numResourceUsed) .. " " .. L"TXT_KEY_PEDIA_USED_RESRC_LABEL") or"") )
-		local tipIndex = #tips
 
 		local resourceHappiness = resource.Happiness or 0
 		if resourceHappiness > 0 then
@@ -1130,34 +1105,19 @@ function UnitToolTip( unit )
 			for unitPromotion in GameInfo.UnitPromotions() do
 				local unitPromotionID = unitPromotion.ID
 				if (unit:IsHasPromotion(unitPromotionID) and unitPromotion.ShowInUnitPanel ~= 0 and unitPromotion.ShowInTooltip ~= 0) then
-					table.insert(promotionList, {
-						id = unitPromotionID,
-						name = unitPromotion._Name,
-						pediaType = unitPromotion.PediaType
-					})
+					table.insert(promotionList, unitPromotion)
 				end
 			end
 		end
 
-		-- 晋升排序：PediaType 为 PEDIA_UNIT_CATEGORY 的晋升优先排在前面（依次占据第 1、2、3... 位），其余按原顺序（ID）排列
-		table.sort(promotionList, function(a, b)
-			local aCategory = (a.pediaType == "PEDIA_UNIT_CATEGORY")
-			local bCategory = (b.pediaType == "PEDIA_UNIT_CATEGORY")
-			if aCategory ~= bCategory then
-				return aCategory
-			end
-			return a.id < b.id
-		end)
+		table.sort(promotionList, ComparePromotions)
 
 		local promotionText = {}
 		g_PromotionIconIM:ResetInstances()
 		for _, promo in ipairs(promotionList) do
 			local promotionIcon = g_PromotionIconIM:GetInstance()
-			local promoRow = GameInfo.UnitPromotions[promo.id]
-			if promoRow then
-				IconHookup(promoRow.PortraitIndex, 32, promoRow.IconAtlas, promotionIcon.Image)
-				table.insert(promotionText, promo.name)
-			end
+			IconHookup(promo.PortraitIndex, 32, promo.IconAtlas, promotionIcon.Image)
+			table.insert(promotionText, promo._Name)
 		end
 
 		controls.PortraitFrame:SetAnchor( GetMousePos() > 300 and "L,T" or "R,T" )
@@ -1837,7 +1797,7 @@ local function ScienceTooltip()
 		local techID = activePlayer:GetCurrentResearch()
 		local recentTechID = activeTeamTechs:GetLastTechAcquired()
 
-		if IsCiv5BNW and activePlayer:IsAnarchy() then
+		if activePlayer:IsAnarchy() then
 			insert( tips, L( "TXT_KEY_TP_ANARCHY", activePlayer:GetAnarchyNumTurns() ) )
 			insert( tips, "" )
 		end
@@ -1881,59 +1841,53 @@ local function ScienceTooltip()
 		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_ITR", ( activePlayer:GetScienceFromCitiesTimes100(false) - activePlayer:GetScienceFromCitiesTimes100(true) ) / 100 )
 		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_MINORS", activePlayer:GetScienceFromOtherPlayersTimes100() / 100 )
 
-		if IsCiv5 then
-			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_RELIGION", activePlayer:GetScienceFromReligion())
-			insertLocalizedIfNonZero( tips, "TXT_KEY_SP_UI_SCIENCE_BY_HAPPINESS_NEW", activePlayer:GetYieldModifierFromHappinessPolicy(GameInfoTypes["YIELD_SCIENCE"]) )
-			insertLocalizedIfNonZero( tips, "TXT_KEY_PRODMOD_YIELD_RESOURCE_BUFF", activePlayer:GetGlobalYieldModifierFromResource(GameInfoTypes["YIELD_SCIENCE"]))
-			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_HAPPINESS", activePlayer:GetScienceFromHappinessTimes100() / 100 )
-			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_RESEARCH_AGREEMENTS", activePlayer:GetScienceFromResearchAgreementsTimes100() / 100 )
+		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_RELIGION", activePlayer:GetScienceFromReligion())
+		insertLocalizedIfNonZero( tips, "TXT_KEY_SP_UI_SCIENCE_BY_HAPPINESS_NEW", activePlayer:GetYieldModifierFromHappinessPolicy(GameInfoTypes["YIELD_SCIENCE"]) )
+		insertLocalizedIfNonZero( tips, "TXT_KEY_PRODMOD_YIELD_RESOURCE_BUFF", activePlayer:GetGlobalYieldModifierFromResource(GameInfoTypes["YIELD_SCIENCE"]))
+		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_HAPPINESS", activePlayer:GetScienceFromHappinessTimes100() / 100 )
+		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_RESEARCH_AGREEMENTS", activePlayer:GetScienceFromResearchAgreementsTimes100() / 100 )
 
-			local itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayerID
-			local gameTurn = Game.GetGameTurn() - 1
-			local researchAgreementCounters = {}
+		local itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayerID
+		local gameTurn = Game.GetGameTurn() - 1
+		local researchAgreementCounters = {}
 
-			PushScratchDeal()
-			for i = 0, UI.GetNumCurrentDeals( activePlayerID ) - 1 do
-				UI.LoadCurrentDeal( activePlayerID, i )
-				ScratchDeal:ResetIterator()
-				repeat
-					if IsCiv5BNW_BE then
-						itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayerID = ScratchDeal:GetNextItem()
-					else
-						itemType, duration, finalTurn, data1, data2, fromPlayerID = ScratchDeal:GetNextItem()
-					end
-					if itemType == TradeableItems.TRADE_ITEM_RESEARCH_AGREEMENT and fromPlayerID ~= activePlayerID then
-						researchAgreementCounters[fromPlayerID] = finalTurn - gameTurn
-						break
-					end
-				until not itemType
-			end
-			PopScratchDeal()
+		PushScratchDeal()
+		for i = 0, UI.GetNumCurrentDeals( activePlayerID ) - 1 do
+			UI.LoadCurrentDeal( activePlayerID, i )
+			ScratchDeal:ResetIterator()
+			repeat
+				itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayerID = ScratchDeal:GetNextItem()
+				if itemType == TradeableItems.TRADE_ITEM_RESEARCH_AGREEMENT and fromPlayerID ~= activePlayerID then
+					researchAgreementCounters[fromPlayerID] = finalTurn - gameTurn
+					break
+				end
+			until not itemType
+		end
+		PopScratchDeal()
 
-			local tipIndex = #tips
-			for playerID = 0, MAX_MAJOR_CIVS-1 do
-				local player = Players[playerID]
-				local teamID = player:GetTeam()
-				if playerID ~= activePlayerID and player:IsAlive() and activeTeam:IsHasMet(teamID) then
-					if activeTeam:IsHasResearchAgreement(teamID) then
-						insert( tips, "[ICON_BULLET][COLOR_POSITIVE_TEXT]" .. player:GetName() .. "[ENDCOLOR]" )
-						if researchAgreementCounters[playerID] then
-							append( tips, " " .. g_scienceTextColor .. Locale.ToUpper( L( "TXT_KEY_STR_TURNS", researchAgreementCounters[playerID] ) ) .. "[ENDCOLOR]" )
-						end
-					else
-						insert( tips, "[ICON_BULLET][COLOR_WARNING_TEXT]" .. player:GetName() .. "[ENDCOLOR]" )
+		local tipIndex = #tips
+		for playerID = 0, MAX_MAJOR_CIVS-1 do
+			local player = Players[playerID]
+			local teamID = player:GetTeam()
+			if playerID ~= activePlayerID and player:IsAlive() and activeTeam:IsHasMet(teamID) then
+				if activeTeam:IsHasResearchAgreement(teamID) then
+					insert( tips, "[ICON_BULLET][COLOR_POSITIVE_TEXT]" .. player:GetName() .. "[ENDCOLOR]" )
+					if researchAgreementCounters[playerID] then
+						append( tips, " " .. g_scienceTextColor .. Locale.ToUpper( L( "TXT_KEY_STR_TURNS", researchAgreementCounters[playerID] ) ) .. "[ENDCOLOR]" )
 					end
+				else
+					insert( tips, "[ICON_BULLET][COLOR_WARNING_TEXT]" .. player:GetName() .. "[ENDCOLOR]" )
 				end
 			end
-			if #tips > tipIndex then
-				insert( tips, tipIndex+1, "" )
-				insert( tips, tipIndex+2, L"TXT_KEY_DO_RESEARCH_AGREEMENT" )
-			end
+		end
+		if #tips > tipIndex then
+			insert( tips, tipIndex+1, "" )
+			insert( tips, tipIndex+2, L"TXT_KEY_DO_RESEARCH_AGREEMENT" )
 		end
 
-		if IsCiv5BNW_BE and g_isBasicHelp then
+		if g_isBasicHelp then
 			insert( tips, "" )
-			insert( tips, L( "TXT_KEY_TP_TECH_CITY_COST", Game.GetNumCitiesTechCostMod() * ( 100 + ( IsCivBE and activePlayer:GetNumCitiesResearchCostDiscount() or 0 ) ) / 100 ) )
+			insert( tips, L( "TXT_KEY_TP_TECH_CITY_COST", Game.GetNumCitiesTechCostMod() ) )
 		end
 	else
 		insert( tips, L"TXT_KEY_TOP_PANEL_SCIENCE_OFF" .. ": " .. L"TXT_KEY_TOP_PANEL_SCIENCE_OFF_TOOLTIP" )
@@ -1955,7 +1909,7 @@ local function FaithTooltip()
 		local tips = {}
 		local faithPerTurn = activePlayer:GetTotalFaithPerTurn()
 
-		if IsCiv5BNW_BE and activePlayer:IsAnarchy() then
+		if activePlayer:IsAnarchy() then
 			insert( tips, L( "TXT_KEY_TP_ANARCHY", activePlayer:GetAnarchyNumTurns() ) )
 			insert( tips, "" )
 		end
@@ -1966,7 +1920,6 @@ local function FaithTooltip()
 			.. L"TXT_KEY_YIELD_FAITH" .. "[ICON_PEACE] " .. L"TXT_KEY_GOLD_PERTURN_HEADING4_TITLE" )
 
 		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_FAITH_FROM_CITIES", activePlayer:GetFaithPerTurnFromCities() )
-		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_FAITH_FROM_OUTPOSTS", IsCivBE and activePlayer:GetFaithPerTurnFromOutposts() or 0 )
 		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_FAITH_FROM_MINORS", activePlayer:GetFaithPerTurnFromMinorCivs() )
 		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_FAITH_FROM_RELIGION", activePlayer:GetFaithPerTurnFromReligion() )
 
@@ -2033,46 +1986,30 @@ local TopPanelTooltips = {
 		local goldPerTurnFromOtherPlayers = max(0,goldPerTurnFromDiplomacy) * 100
 		local goldPerTurnToOtherPlayers = -min(0,goldPerTurnFromDiplomacy)
 
-		local goldPerTurnFromReligion = IsCiv5notVanilla and activePlayer:GetGoldPerTurnFromReligion() * 100 or 0
+		local goldPerTurnFromReligion = activePlayer:GetGoldPerTurnFromReligion() * 100
 		local goldPerTurnFromCities = activePlayer:GetGoldFromCitiesTimes100()
 		local cityConnectionGold = activePlayer:GetCityConnectionGoldTimes100()
 		local playerTraitGold = 0
 		local tradeRouteGold = 0
-		local goldPerTurnFromPolicies = 0
 
 		local unitCost = activePlayer:CalculateUnitCost()
 		local unitSupply = activePlayer:CalculateUnitSupply()
 		local buildingMaintenance = activePlayer:GetBuildingGoldMaintenance()
 		local improvementMaintenance = activePlayer:GetImprovementGoldMaintenance()
 		local vassalMaintenance = activePlayer.GetVassalGoldMaintenance and activePlayer:GetVassalGoldMaintenance() or 0
-		local routeMaintenance = 0
-		local beaconEnergyDelta = 0
-
-		if IsCiv5BNW_BE then
-			tradeRouteGold = activePlayer:GetGoldFromCitiesMinusTradeRoutesTimes100()
-			goldPerTurnFromCities, tradeRouteGold = tradeRouteGold, goldPerTurnFromCities - tradeRouteGold
-			playerTraitGold = activePlayer:GetGoldPerTurnFromTraits() * 100
-			if activePlayer:IsAnarchy() then
-				insert( tips, L("TXT_KEY_TP_ANARCHY", activePlayer:GetAnarchyNumTurns() ) )
-				insert( tips, "" )
-			end
+		tradeRouteGold = activePlayer:GetGoldFromCitiesMinusTradeRoutesTimes100()
+		goldPerTurnFromCities, tradeRouteGold = tradeRouteGold, goldPerTurnFromCities - tradeRouteGold
+		playerTraitGold = activePlayer:GetGoldPerTurnFromTraits() * 100
+		if activePlayer:IsAnarchy() then
+			insert( tips, L("TXT_KEY_TP_ANARCHY", activePlayer:GetAnarchyNumTurns() ) )
+			insert( tips, "" )
 		end
 
-		local totalIncome, totalWealth
+		local totalWealth = activePlayer:GetGold()
 		local explicitIncome = goldPerTurnFromCities + goldPerTurnFromOtherPlayers + cityConnectionGold + goldPerTurnFromReligion + tradeRouteGold + playerTraitGold
-		if IsCiv5 then
-			totalWealth = activePlayer:GetGold()
-			totalIncome = explicitIncome
-		else
-			totalWealth = activePlayer:GetEnergy()
-			totalIncome = activePlayer:CalculateGrossGoldTimes100() + goldPerTurnToOtherPlayers * 100
-			goldPerTurnFromPolicies = activePlayer:GetGoldPerTurnFromPolicies()
-			explicitIncome = explicitIncome + goldPerTurnFromPolicies
-			routeMaintenance = activePlayer:GetRouteEnergyMaintenance()
-			beaconEnergyDelta = activePlayer:GetBeaconEnergyCostPerTurn()
-		end
+		local totalIncome = explicitIncome
 		insert( tips, L( "TXT_KEY_TP_AVAILABLE_GOLD", totalWealth ) )
-		local totalExpenses = unitCost + unitSupply + buildingMaintenance + improvementMaintenance + goldPerTurnToOtherPlayers + vassalMaintenance + routeMaintenance + beaconEnergyDelta
+		local totalExpenses = unitCost + unitSupply + buildingMaintenance + improvementMaintenance + goldPerTurnToOtherPlayers + vassalMaintenance
 		insert( tips, "" )
 		insert( tips, format( "[COLOR_YELLOW]%+g[ENDCOLOR] ", activePlayer:CalculateGoldRateTimes100() / 100 ) .. L(format("TXT_KEY_REPLAY_DATA_%sPERTURN", g_currencyString)) )
 		insertLocalizedIfNonZero( tips, "TXT_KEY_TP_SCIENCE_FROM_BUDGET_DEFICIT", activePlayer:GetScienceFromBudgetDeficitTimes100() / 100 )
@@ -2081,14 +2018,9 @@ local TopPanelTooltips = {
 		insert( tips, L("TXT_KEY_TP_TOTAL_INCOME", totalIncome / 100 ) )
 		insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_CITY_OUTPUT", goldPerTurnFromCities / 100 )
 
-		if IsCiv5BNW_BE then
-			insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_CITY_CONNECTIONS", g_currencyString), cityConnectionGold / 100 )
-			insertLocalizedBulletIfNonZero( tips, IsCiv5 and "TXT_KEY_TP_GOLD_FROM_ITR" or "TXT_KEY_TP_ENERGY_FROM_TRADE_ROUTES", tradeRouteGold / 100 )
-			insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_TRAITS", g_currencyString), playerTraitGold / 100 )
-			insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_ENERGY_FROM_POLICIES", goldPerTurnFromPolicies / 100 )
-		else
-			insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_TR", g_currencyString), cityConnectionGold / 100 )
-		end
+		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_CITY_CONNECTIONS", g_currencyString), cityConnectionGold / 100 )
+		insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_GOLD_FROM_ITR", tradeRouteGold / 100 )
+		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_TRAITS", g_currencyString), playerTraitGold / 100 )
 
 		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_OTHERS", g_currencyString), goldPerTurnFromOtherPlayers / 100 )
 		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_FROM_RELIGION", g_currencyString), goldPerTurnFromReligion / 100 )
@@ -2100,7 +2032,6 @@ local TopPanelTooltips = {
 		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_UNIT_SUPPLY", g_currencyString), unitSupply )
 		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_BUILDING_MAINT", g_currencyString), buildingMaintenance )
 		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_TILE_MAINT", g_currencyString), improvementMaintenance )
-		insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_ENERGY_ROUTE_MAINT", routeMaintenance )
 		insertLocalizedBulletIfNonZero( tips, format("TXT_KEY_TP_%s_TO_OTHERS", g_currencyString ), goldPerTurnToOtherPlayers )
 		insert( tips, "[ENDCOLOR]" )
 
@@ -2172,20 +2103,13 @@ local TopPanelTooltips = {
 			local garrisonedUnitsHappiness = 0
 			local minorCivHappiness = 0
 			local religionHappiness = 0
-			if IsCiv5notVanilla then
-				cityHappiness = activePlayer:GetHappinessFromCities()
-				minorCivHappiness = activePlayer:GetHappinessFromMinorCivs()
-				religionHappiness = activePlayer:GetHappinessFromReligion()
-			else
-				garrisonedUnitsHappiness = activePlayer:GetHappinessFromGarrisonedUnits()
-				for minorPlayerID = MAX_MAJOR_CIVS, MAX_CIV_PLAYERS_minus1 do
-					minorCivHappiness = minorCivHappiness + activePlayer:GetHappinessFromMinor(minorPlayerID)
-				end
-			end
+			cityHappiness = activePlayer:GetHappinessFromCities()
+			minorCivHappiness = activePlayer:GetHappinessFromMinorCivs()
+			religionHappiness = activePlayer:GetHappinessFromReligion()
 			local tradeRouteHappiness = activePlayer:GetHappinessFromTradeRoutes()
 			local naturalWonderHappiness = activePlayer:GetHappinessFromNaturalWonders()
 			local extraHappinessPerCity = activePlayer:GetExtraHappinessPerCity() * activePlayer:GetNumCities()
-			local leagueHappiness = IsCiv5BNW_BE and activePlayer:GetHappinessFromLeagues() or 0
+			local leagueHappiness = activePlayer:GetHappinessFromLeagues()
 			local totalHappiness = activePlayer:GetHappiness()
 			local handicapHappiness = Game.GetHappinessFromHandicap()
 
@@ -2214,7 +2138,7 @@ local TopPanelTooltips = {
 				local resourceID = resource.ID
 				local numResourceAvailable = activePlayer:GetNumResourceAvailable(resource.ID, true)
 				if numResourceAvailable > 0 then
-					local resourceHappiness = IsCiv5notVanilla and activePlayer:GetHappinessFromLuxury( resourceID ) or resource.Happiness
+					local resourceHappiness = activePlayer:GetHappinessFromLuxury( resourceID )
 					if resourceHappiness > 0 then
 						availableResources = availableResources
 							.. " [COLOR_POSITIVE_TEXT]"
@@ -2248,7 +2172,7 @@ local TopPanelTooltips = {
 			insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_UNHAPPINESS_OCCUPIED_POPULATION", activePlayer:GetUnhappinessFromOccupiedCities() / 100 )
 			insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_UNHAPPINESS_UNITS", activePlayer:GetUnhappinessFromUnits() / 100 )
 			insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_HAPPINESS_POLICIES", min(policiesHappiness,0) )
-			insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_UNHAPPINESS_PUBLIC_OPINION", IsCiv5BNW_BE and activePlayer:GetUnhappinessFromPublicOpinion() or 0 )
+			insertLocalizedBulletIfNonZero( tips, "TXT_KEY_TP_UNHAPPINESS_PUBLIC_OPINION", activePlayer:GetUnhappinessFromPublicOpinion() )
 
 			insert( tips, "[ENDCOLOR][COLOR:150:255:150:255]" )
 			insert( tips, L("TXT_KEY_TP_HAPPINESS_SOURCES", totalHappiness ) )
@@ -2345,11 +2269,7 @@ local TopPanelTooltips = {
 				local otherPlayerID = ScratchDeal:GetOtherPlayer( activePlayerID )
 				ScratchDeal:ResetIterator()
 				repeat
-					if IsCiv5BNW_BE then
-						itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayerID = ScratchDeal:GetNextItem()
-					else
-						itemType, duration, finalTurn, data1, data2, fromPlayerID = ScratchDeal:GetNextItem()
-					end
+					itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayerID = ScratchDeal:GetNextItem()
 					if data2 and itemType == TRADE_ITEM_RESOURCES and GetResourceUsageType( data1 ) == RESOURCEUSAGE_LUXURY then
 						local trade
 						if fromPlayerID == activePlayerID then
@@ -2526,7 +2446,7 @@ local TopPanelTooltips = {
 					insert( tips, L"TXT_KEY_TP_GOLDEN_AGE_EFFECT" )
 				end
 
-				if IsCiv5BNW and activePlayer:GetGoldenAgeTurns() > 0 and activePlayer:GetGoldenAgeTourismModifier() > 0 then
+				if activePlayer:GetGoldenAgeTurns() > 0 and activePlayer:GetGoldenAgeTourismModifier() > 0 then
 					insert( tips, "[NEWLINE]")
 					insert( tips, L"TXT_KEY_TP_CARNIVAL_EFFECT" )
 				end
@@ -2546,21 +2466,12 @@ local TopPanelTooltips = {
 			local tips = {}
 			local turnsRemaining = 1
 			local cultureProgress, culturePerTurn, culturePerTurnForFree, culturePerTurnFromCities, culturePerTurnFromExcessHappiness, culturePerTurnFromTraits
-			if IsCiv5 then
-				cultureProgress = activePlayer:GetJONSCulture()
-				culturePerTurn = activePlayer:GetTotalJONSCulturePerTurn()
-				culturePerTurnForFree = activePlayer:GetJONSCulturePerTurnForFree()
-				culturePerTurnFromCities = activePlayer:GetJONSCulturePerTurnFromCities()
-				culturePerTurnFromExcessHappiness = activePlayer:GetJONSCulturePerTurnFromExcessHappiness()
-				culturePerTurnFromTraits = IsCiv5BNW and activePlayer:GetJONSCulturePerTurnFromTraits() or 0
-			else
-				cultureProgress = activePlayer:GetCulture()
-				culturePerTurn = activePlayer:GetTotalCulturePerTurn()
-				culturePerTurnForFree = activePlayer:GetCulturePerTurnForFree()
-				culturePerTurnFromCities = activePlayer:GetCulturePerTurnFromCities()
-				culturePerTurnFromExcessHappiness = activePlayer:GetCulturePerTurnFromExcessHealth()
-				culturePerTurnFromTraits = activePlayer:GetCulturePerTurnFromTraits()
-			end
+			cultureProgress = activePlayer:GetJONSCulture()
+			culturePerTurn = activePlayer:GetTotalJONSCulturePerTurn()
+			culturePerTurnForFree = activePlayer:GetJONSCulturePerTurnForFree()
+			culturePerTurnFromCities = activePlayer:GetJONSCulturePerTurnFromCities()
+			culturePerTurnFromExcessHappiness = activePlayer:GetJONSCulturePerTurnFromExcessHappiness()
+			culturePerTurnFromTraits = activePlayer:GetJONSCulturePerTurnFromTraits()
 			local cultureTheshold = activePlayer:GetNextPolicyCost()
 			if cultureTheshold > cultureProgress then
 				if culturePerTurn > 0 then
@@ -2570,7 +2481,7 @@ local TopPanelTooltips = {
 				end
 			end
 
-			if IsCiv5BNW_BE and activePlayer:IsAnarchy() then
+			if activePlayer:IsAnarchy() then
 				insert( tips, L("TXT_KEY_TP_ANARCHY", activePlayer:GetAnarchyNumTurns()) )
 				insert( tips, "" )
 			end
@@ -2599,30 +2510,23 @@ local TopPanelTooltips = {
 			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_" .. g_happinessString, culturePerTurnFromExcessHappiness )
 			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_TRAITS", culturePerTurnFromTraits )
 
-			if IsCiv5 then
-				local culturePerTurnFromMinorCivs = activePlayer:GetJONSCulturePerTurnFromMinorCivs()
-				insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_MINORS", culturePerTurnFromMinorCivs )
+			local culturePerTurnFromMinorCivs = activePlayer:GetJONSCulturePerTurnFromMinorCivs()
+			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_MINORS", culturePerTurnFromMinorCivs )
 
-				local culturePerTurnFromReligion = IsCiv5notVanilla and activePlayer:GetCulturePerTurnFromReligion() or 0
-				insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_RELIGION", culturePerTurnFromReligion )
+			local culturePerTurnFromReligion = activePlayer:GetCulturePerTurnFromReligion()
+			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_RELIGION", culturePerTurnFromReligion )
 
-				local culturePerTurnFromBonusTurns = 0
-				if IsCiv5BNW then
-					culturePerTurnFromBonusTurns = activePlayer:GetCulturePerTurnFromBonusTurns()
-					insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_BONUS_TURNS", culturePerTurnFromBonusTurns, activePlayer:GetCultureBonusTurns() )
-				end
+			local culturePerTurnFromBonusTurns = activePlayer:GetCulturePerTurnFromBonusTurns()
+			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_BONUS_TURNS", culturePerTurnFromBonusTurns, activePlayer:GetCultureBonusTurns() )
 
-				local culturePerTurnFromVassals = activePlayer.GetJONSCulturePerTurnFromVassals and activePlayer:GetJONSCulturePerTurnFromVassals() or 0
-				insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_VASSALS", culturePerTurnFromVassals )
+			local culturePerTurnFromVassals = activePlayer.GetJONSCulturePerTurnFromVassals and activePlayer:GetJONSCulturePerTurnFromVassals() or 0
+			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_VASSALS", culturePerTurnFromVassals )
 
-				insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_GOLDEN_AGE", culturePerTurn - culturePerTurnForFree - culturePerTurnFromCities - culturePerTurnFromExcessHappiness - culturePerTurnFromMinorCivs - culturePerTurnFromReligion - culturePerTurnFromTraits - culturePerTurnFromBonusTurns - culturePerTurnFromVassals )
-			else
-				insertLocalizedIfNonZero( tips, "TXT_KEY_TP_YIELD_FROM_UNCATEGORIZED", culturePerTurn - culturePerTurnForFree - culturePerTurnFromCities - culturePerTurnFromExcessHappiness - culturePerTurnFromTraits )
-			end
+			insertLocalizedIfNonZero( tips, "TXT_KEY_TP_CULTURE_FROM_GOLDEN_AGE", culturePerTurn - culturePerTurnForFree - culturePerTurnFromCities - culturePerTurnFromExcessHappiness - culturePerTurnFromMinorCivs - culturePerTurnFromReligion - culturePerTurnFromTraits - culturePerTurnFromBonusTurns - culturePerTurnFromVassals )
 
 			if g_isBasicHelp then
 				insert( tips, "" )
-				insert( tips, L("TXT_KEY_TP_CULTURE_CITY_COST", Game.GetNumCitiesPolicyCostMod() * ( 100 + ( IsCivBE and activePlayer:GetNumCitiesPolicyCostDiscount() or 0 ) ) / 100 ) )
+				insert( tips, L("TXT_KEY_TP_CULTURE_CITY_COST", Game.GetNumCitiesPolicyCostMod() ) )
 			end
 			return concat( tips, "[NEWLINE]" )
 		else
@@ -2710,9 +2614,7 @@ local TopPanelTooltips = {
 		return tipText
 	end,
 
-	HealthString = function()
-		return L("TXT_KEY_TP_HEALTH_EXPLANATION")
-	end
+	HealthString = function() return L"TXT_KEY_TP_HEALTH_EXPLANATION" end
 }
 
 LuaEvents.TopPanelTooltips.Add( function( control )
