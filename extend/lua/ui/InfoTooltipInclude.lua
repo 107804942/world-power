@@ -500,7 +500,7 @@ function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader, bNoMa
 	local function policyFilter( row )
 		return row and g_isPoliciesEnabled
 			and not( activePlayer and activePlayer:HasPolicy( row.ID ) and not activePlayer:IsPolicyBlocked( row.ID ) )
-			and not( activePlayerIdeologyType and activePlayerIdeologyType ~= row.PolicyBranchType )
+			and not( activePlayerIdeologyType and row.PolicyBranchType and activePlayerIdeologyType ~= row.PolicyBranchType )
 	end
 
 	------------------
@@ -2160,6 +2160,22 @@ function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader, bNoMa
 	end
 	if maxPlayerInstances > 0 then
 		append( tips, "[COLOR_YELLOW]" .. L( "TXT_KEY_NO_ACTION_PLAYER_COUNT_MAX", maxPlayerInstances ) .. "[ENDCOLOR]" );
+	end
+
+	-- MPDLL: generic extra building help (e.g. building city aura dynamic lines)
+	if activePlayer and activePlayer.GetBuildingExtraHelp and buildingType then
+		local okExtra, vExtra = pcall(function()
+			return activePlayer:GetBuildingExtraHelp(buildingType, city and city:GetID() or -1)
+		end)
+		if okExtra and type(vExtra) == "table" then
+			for _, line in ipairs(vExtra) do
+				if type(line) == "table" and line.key then
+					insert(tips, L(line.key, line.value or 0))
+				elseif type(line) == "string" then
+					insert(tips, line)
+				end
+			end
+		end
 	end
 
 	-- Pre-written Help text
