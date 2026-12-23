@@ -9987,7 +9987,13 @@
 			<Text>当前冷却中</Text>
 		</Row>
 		
-	</Language_zh_CN>
+			<Row Tag="TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP">
+			<Text>邻近单位光环加成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP">
+			<Text>邻近城市加成</Text>
+		</Row>
+</Language_zh_CN>
 
 
 

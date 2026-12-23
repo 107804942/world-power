@@ -672,6 +672,20 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP" );
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 			end
+			-- Area-effect promotion: nearby friendly unit gives combat modifier
+			iModifier = pMyUnit:GetGiveCombatModToUnit();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			-- Nearby city combat modifier (NearbyCity / FriendlyCity / EnemyCity)
+			iModifier = pMyUnit:GetNearbyCityBonusCombatMod();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
 			--Gold/Culture/Faith Bonus
 			iModifier = pMyUnit:GetGoldAttackBonus();
 			if (iModifier ~= 0) then
@@ -1448,6 +1462,20 @@ function AddAttackStrengthBonusEntries(pAttacker, pDefender, pTargetPlot, pComba
 			if (iModifier ~= 0) then
 				controlTable = pCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			-- Area-effect promotion: nearby friendly unit gives combat modifier
+			iModifier = pAttacker:GetGiveCombatModToUnit();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
+			end
+			-- Nearby city combat modifier (NearbyCity / FriendlyCity / EnemyCity)
+			iModifier = pAttacker:GetNearbyCityBonusCombatMod();
+			if (iModifier ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP" );
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, bForMe, true) );
 			end
 			--Gold/Culture/Faith Bonus
@@ -2609,6 +2637,20 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP" );
 				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
 			end
+			-- Area-effect promotion: nearby friendly unit gives combat modifier
+			iModifier = pMyUnit:GetGiveCombatModToUnit();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
+			-- Nearby city combat modifier (NearbyCity / FriendlyCity / EnemyCity)
+			iModifier = pMyUnit:GetNearbyCityBonusCombatMod();
+			if (iModifier ~= 0) then
+				controlTable = g_MyCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, true, true) );
+			end
 			--Gold/Culture/Faith Bonus
 			iModifier = pMyUnit:GetGoldAttackBonus();
 			if (iModifier ~= 0) then
@@ -3292,6 +3334,20 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 				controlTable = g_TheirCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP");
 				controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
+			end
+			-- Area-effect promotion: nearby friendly unit gives combat modifier
+			iModifier = pTheirUnit:GetGiveCombatModToUnit();
+			if (iModifier ~= 0) then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+			end
+			-- Nearby city combat modifier (NearbyCity / FriendlyCity / EnemyCity)
+			iModifier = pTheirUnit:GetNearbyCityBonusCombatMod();
+			if (iModifier ~= 0) then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
 			end
 			--Gold/Culture/Faith Bonus
 				iModifier = pTheirUnit:GetGoldDefenseBonus();
@@ -4205,6 +4261,20 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 				controlTable = g_TheirCombatDataIM:GetInstance();
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_UNIT_PROMOTION_NEAR_SP");
 				controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
+			end
+			-- Area-effect promotion: nearby friendly unit gives combat modifier
+			iModifier = theirUnit:GetGiveCombatModToUnit();
+			if (iModifier ~= 0) then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
+			end
+			-- Nearby city combat modifier (NearbyCity / FriendlyCity / EnemyCity)
+			iModifier = theirUnit:GetNearbyCityBonusCombatMod();
+			if (iModifier ~= 0) then
+				controlTable = g_TheirCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText( "TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP" );
+				controlTable.Value:SetText( GetFormattedText(strText, iModifier, false, true) );
 			end
 			--Gold/Culture/Faith Bonus
 			iModifier = theirUnit:GetGoldDefenseBonus();

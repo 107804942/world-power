@@ -222,7 +222,7 @@
     		<Label ID="ReallyLongUnitName" String="TXT_KEY_UPANEL_UNIT_NAME" Anchor="C,C" Offset="0,-4" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ToolTip="TXT_KEY_CURRENTLY_SELECTED_UNIT" WrapWidth="290"/>
         </Box>
 
-        <Image Anchor="R,B" Offset="-6,20" Texture="assets\UI\Art\UnitPanel\IconFrame64.dds" Size="64.64" Hidden="0" >
+        <Image Anchor="R,B" Offset="-6,24" Texture="assets\UI\Art\UnitPanel\IconFrame64.dds" Size="64.64" Hidden="0" >
 
 
             <Image Anchor="C,C" Offset="0,0" Size="64,64" Texture="UnitPortraitsAncientMedieval512.dds" ID="UnitPortrait" Hidden="0"/>

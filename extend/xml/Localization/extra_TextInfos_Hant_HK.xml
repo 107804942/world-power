@@ -9993,7 +9993,13 @@
 		<Row Tag='TXT_KEY_COND_SPACE_BATTLECRUISER_2'>
 			<Text>當前冷卻中</Text>
 		</Row>
-	</Language_zh_Hant_HK>
+			<Row Tag="TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP">
+			<Text>鄰近單位光環加成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP">
+			<Text>鄰近城市加成</Text>
+		</Row>
+</Language_zh_Hant_HK>
 
 
 	

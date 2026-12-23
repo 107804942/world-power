@@ -9367,6 +9367,12 @@
 		<Row Tag='TXT_KEY_COND_SPACE_BATTLECRUISER_2'>
 			<Text>Currently cooling down</Text>
 		</Row>
-	</Language_en_US>
+			<Row Tag="TXT_KEY_EUPANEL_GIVE_COMBAT_MOD_NEAR_SP">
+			<Text>Nearby Unit Aura Bonus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP">
+			<Text>Nearby City Bonus</Text>
+		</Row>
+</Language_en_US>
 
 </GameData>
