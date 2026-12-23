@@ -1,6 +1,89 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- CQB_COMBAT_2：已存在，用 UPDATE -->
 SPACE_TECHNOLOGY
+
+
+<Row>
+	<Type>PROMOTION_COMBAT_TO_DEATH</Type>
+	<Description>TXT_KEY_PROMOTION_COMBAT_TO_DEATH</Description>
+	<Help>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_HELP</Help>
+	<Sound>AS2D_IF_LEVELUP</Sound>
+	<CannotBeChosen>true</CannotBeChosen>
+	<PortraitIndex>6</PortraitIndex>
+	<OrderPriority>11</OrderPriority>
+	<PediaType>PEDIA_ATTRIBUTES</PediaType>
+	<IconAtlas>MORE_NEW_PROMOS_ATLAS</IconAtlas>
+	<OpenAttack>25</OpenAttack>
+	<SplashDamageImmune>1</SplashDamageImmune>
+	<CollateralDamageImmune>1</CollateralDamageImmune>
+	<IgnoreDamageChance>20</IgnoreDamageChance>
+	<PediaEntry>TXT_KEY_PROMOTION_COMBAT_TO_DEATH</PediaEntry>
+	<SplashDamagePercent>50</SplashDamagePercent>
+	<SplashDamageRadius>1</SplashDamageRadius>
+	<SplashDamagePlotUnitLimit>10</SplashDamagePlotUnitLimit>
+	<SplashDamageFixed>1</SplashDamageFixed>
+	<MaxHitPointsModifier>200</MaxHitPointsModifier>
+	<CollateralDamageFixed>1</CollateralDamageFixed>
+	<CollateralDamagePercent>50</CollateralDamagePercent>
+	<CollateralDamagePlotUnitLimit>10</CollateralDamagePlotUnitLimit>
+	<HealPercentFromAttackDamage>FORMULA_HEAL_PERCENT_ON_ATTACK_DAMAGE</HealPercentFromAttackDamage>
+	<AuraPromotionRange>5</AuraPromotionRange>
+	<AuraPromotionNoSelf>true</AuraPromotionNoSelf>
+</Row>
+
+
+<Row>
+	<Type>PROMOTION_COMBAT_TO_DEATH_EFFECT</Type>
+	<Description>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT</Description>
+	<Help>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT_HELP</Help>
+	<Sound>AS2D_IF_LEVELUP</Sound>
+	<CannotBeChosen>true</CannotBeChosen>
+	<PortraitIndex>6</PortraitIndex>
+	<OrderPriority>11</OrderPriority>
+	<PediaType>PEDIA_ATTRIBUTES</PediaType>
+	<IconAtlas>MORE_NEW_PROMOS_ATLAS</IconAtlas>
+	<PediaEntry>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT</PediaEntry>
+	<!--<ShowInPedia>0</ShowInPedia>
+			<ShowInUnitPanel>0</ShowInUnitPanel>-->
+	<CombatPercent>33</CombatPercent>
+</Row>
+
+
+
+
+
+
+<Promotion_AuraPromotionProviderNum>
+
+	<Row>
+		<PromotionType>PROMOTION_COMBAT_TO_DEATH</PromotionType>
+		<AuraPromotionType>PROMOTION_COMBAT_TO_DEATH_EFFECT</AuraPromotionType>
+		<ProviderNum>1</ProviderNum>
+	</Row>
+</Promotion_AuraPromotionProviderNum>
+
+<Promotion_AuraPromotionDomains>
+
+	<Row>
+		<PromotionType>PROMOTION_COMBAT_TO_DEATH</PromotionType>
+		<DomainType>DOMAIN_LAND</DomainType>
+	</Row>
+
+</Promotion_AuraPromotionDomains>
+
+
+UPDATE UnitPromotions
+SET NearbyUnitPromotionBonus = 100,
+NearbyUnitPromotionBonusRange = 6,
+CombatBonusFromNearbyUnitPromotion = 'PROMOTION_WEAPON_SHIP'
+WHERE Type IN (
+'PROMOTION_DESTROYER_COMBAT',
+'PROMOTION_NAVAL_RANGED_CRUISER',
+'PROMOTION_SUBMARINE_COMBAT',
+'PROMOTION_NAVAL_CAPITAL_SHIP'
+);
+
+
 <Policy_TourismOnUnitCreation>
 
 	<Row>

@@ -553,25 +553,8 @@ if Difficult10Active then
 end
 
 -- ============================================================
--- 晋升限制 / 伟人复制 / 自然奇观 / 购买地块
+-- 伟人复制 / 自然奇观 / 购买地块
 -- ============================================================
-function CanHavePromotion(iPlayer, iUnit, iPromotionType)
-    local pUnit = Players[iPlayer]:GetUnitByID(iUnit)
-    if iPromotionType == GameInfoTypes.PROMOTION_GUN_2 and pUnit:GetBaseRangedCombatStrength() > 0 then
-        return false
-    end
-    if (iPromotionType == GameInfoTypes.PROMOTION_DRILL_4 or iPromotionType == GameInfoTypes.PROMOTION_SHOCK_4)
-        and pUnit:GetUnitClassType() ~= GameInfo.UnitClasses.UNITCLASS_GLADIATOR.ID then
-        return false
-    end
-    if (iPromotionType == GameInfoTypes.PROMOTION_AIR_RANGE_EXTEND or iPromotionType == GameInfoTypes.PROMOTION_EVASION)
-        and pUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
-        return false
-    end
-    return true
-end
-GameEvents.CanHavePromotion.Add(CanHavePromotion)
-
 function ProduceCopy(iPlayer, iUnit, iGreatWork)
     local player = Players[iPlayer]
     if not player or not player:IsMajorCiv() then return end

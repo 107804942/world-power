@@ -1359,16 +1359,7 @@
 		</Row>
 
 
-		<Row Tag="PROMOTION_AIR_RANGE_EXTEND">
-			<Text>航程拓展</Text>
-		</Row>
-
-
-
-		<Row Tag="PROMOTION_AIR_RANGE_EXTEND_HELP">
-			<Text>最大航程+10。</Text>
-		</Row>
-
+	
 
 
 		<Row Tag="TXT_KEY_PROMOTION_NAVAL_MONSTER">
@@ -1414,8 +1405,9 @@
 
 		<Row Tag="TXT_KEY_PROMOTION_WEAPON_SHIP_HELP">
 			<Text>
-				远程攻击有100%的几率击退敌方海军单位，被击退的单位会受到额外的溅射伤害。额外增加一次攻击次数，
-				[NEWLINE]包括自身在内，该单位6格范围内的现代化海军单位获得火力支援，[ICON_STRENGTH]战斗力+100%。
+				远程攻击有100%的几率击退敌方海军单位，被击退的单位会受到额外的溅射伤害。
+				[NEWLINE][ICON_STRENGTH]战斗力+100%，额外增加一次攻击次数。
+				[NEWLINE]除自身以外，该单位6格范围内的我方海域单位[ICON_STRENGTH]战斗力+100%。
 			</Text>
 		</Row>
 
@@ -6737,14 +6729,7 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT">
-			<Text>统帅激励</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT_HELP">
-			<Text>
-				+33%[ICON_STRENGTH]战斗力。
-			</Text>
-		</Row>
+
 		
 		<Row Tag="TXT_KEY_UNIT_HITTITE_WAR_CHARIOT">
 			<Text>[COLOR_YELLOW]赫梯战车[ENDCOLOR]</Text>
@@ -7783,15 +7768,6 @@
 
 
 
-		<Row Tag="TXT_KEY_PROMOTION_GUN_2">
-			<Text>器械精通</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_PROMOTION_GUN_2_HELP">
-			<Text>大幅度提升每次进攻时首先发动的远程先手打击伤害。</Text>
-		</Row>
-
-
 
 		<Row Tag="TXT_KEY_PROMOTION_FLANK_1">
 			<Text>夹击一级</Text>
@@ -8158,7 +8134,7 @@
 			<Text>战争狂热</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_PEOPLES_HALL_HELP">
-			<Text>单位剩余血量越低则战斗力越高，临近5格内存在大军时+25%[ICON_STRENGTH]战斗力。</Text>
+			<Text>单位剩余血量越低则战斗力越高。</Text>
 		</Row>
 
 
@@ -8627,7 +8603,7 @@
 			<Text>克虏伯兵工厂</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_KARRUPP_HELP">
-			<Text>攻城火炮单位+100%[ICON_STRENGTH]攻击力。</Text>
+			<Text>攻城火炮单位+150%[ICON_STRENGTH]攻击力。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_KARRUPP_TEXT">
 			<Text>
@@ -8649,7 +8625,7 @@
 
 		<Row Tag="TXT_KEY_PROMOTION_KARRUPP_HELP">
 			<Text>
-				攻击时+100%[ICON_STRENGTH]攻击力。
+				攻击时+150%[ICON_STRENGTH]攻击力。
 			</Text>
 		</Row>
 
@@ -9992,6 +9968,25 @@
 		<Row Tag="TXT_KEY_PROMOTION_DIFFICULTY_10_HELP">
 			<Text>HP最大值+300%,攻城时具备额外加成。</Text>
 		</Row>
+
+
+
+		<Row Tag='TXT_KEY_ALERT_SPACE_BATTLECRUISER'>
+			<Text>[COLOR_NEGATIVE_TEXT]该区块及其周围一格范围内所有敌方单位被粒子束毁灭[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag='TXT_KEY_NAME_SPACE_BATTLECRUISER'>
+			<Text>充能粒子束</Text>
+		</Row>
+		<Row Tag='TXT_KEY_TITLE_SPACE_BATTLECRUISER'>
+			<Text>充能粒子束</Text>
+		</Row>
+		<Row Tag='TXT_KEY_COND_SPACE_BATTLECRUISER'>
+			<Text>用毁灭性的粒子束轰击指定区域，该攻击可摧毁[COLOR_MIGHT]指定区域及其周围一格范围内所有敌方单位。[ENDCOLOR]（可选择范围:半径20格,冷却时间三回合）</Text>
+		</Row>
+		<Row Tag='TXT_KEY_COND_SPACE_BATTLECRUISER_2'>
+			<Text>当前冷却中</Text>
+		</Row>
+		
 	</Language_zh_CN>
 
 

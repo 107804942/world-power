@@ -449,10 +449,6 @@ INSERT INTO UnitPromotions_UnitType (PromotionType, UnitType)
 SELECT 'PROMOTION_KRAK_DES_CHEVALIERS', Type FROM Units
 WHERE CombatClass = 'UNITCOMBAT_MOUNTED';
 
--- 大军光环增强
-INSERT INTO UnitPromotions_UnitType (PromotionType, UnitType)
-SELECT 'PROMOTION_PEOPLES_HALL', Type FROM Units
-WHERE Class = 'UNITCLASS_GREAT_GENERAL';
 
 -- 堡垒增强
 INSERT INTO UnitPromotions_UnitType (PromotionType, UnitType)
@@ -477,7 +473,6 @@ SELECT 'PROMOTION_GHOST_POWER', Type, 100 FROM Features WHERE ID != -1;
 -------------------------------------------------------------------------
 -- 删除歼击机初始领域加成
 -------------------------------------------------------------------------
-
 DELETE FROM UnitPromotions_UnitCombatMods
 WHERE PromotionType = 'PROMOTION_AIR_ATTACK'
   AND UnitCombatType IN ('UNITCOMBAT_MOUNTED','UNITCOMBAT_ARMOR');
@@ -502,18 +497,6 @@ UPDATE Units SET BaseHurry = 3000, HurryMultiplier = 50 WHERE Class = 'UNITCLASS
 -------------------------------------------------------------------------
 -- 泰坦战舰对现代化海军的增幅
 -------------------------------------------------------------------------
-
-UPDATE UnitPromotions
-SET NearbyUnitPromotionBonus = 100,
-    NearbyUnitPromotionBonusRange = 6,
-    CombatBonusFromNearbyUnitPromotion = 'PROMOTION_WEAPON_SHIP'
-WHERE Type IN (
-    'PROMOTION_DESTROYER_COMBAT',
-    'PROMOTION_NAVAL_RANGED_CRUISER',
-    'PROMOTION_SUBMARINE_COMBAT',
-    'PROMOTION_NAVAL_CAPITAL_SHIP'
-);
-
 UPDATE UnitPromotions
 SET NearbyUnitPromotionBonus = 100,
     NearbyUnitPromotionBonusRange = 3,

@@ -2,6 +2,24 @@
 -- Author: 11585
 -- DateCreated: 2023/7/26 0:13:52
 --------------------------------------------------------------\
+function CanHavePromotion(iPlayer, iUnit, iPromotionType)
+    local pUnit = Players[iPlayer]:GetUnitByID(iUnit)
+    if iPromotionType == GameInfoTypes.PROMOTION_GUN_2 and pUnit:GetBaseRangedCombatStrength() > 0 then
+        return false
+    end
+    if (iPromotionType == GameInfoTypes.PROMOTION_DRILL_4 or iPromotionType == GameInfoTypes.PROMOTION_SHOCK_4)
+        and pUnit:GetUnitClassType() ~= GameInfo.UnitClasses.UNITCLASS_GLADIATOR.ID then
+        return false
+    end
+    if (iPromotionType == GameInfoTypes.PROMOTION_EVASION)
+        and pUnit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
+        return false
+    end
+    return true
+end
+GameEvents.CanHavePromotion.Add(CanHavePromotion)
+
+
 
 function RemoveErrorResources()
     for i = 0, Map.GetNumPlots() - 1 do

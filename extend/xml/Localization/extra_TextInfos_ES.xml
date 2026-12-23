@@ -1324,15 +1324,7 @@
 		</Row>
 
 
-		<Row Tag="PROMOTION_AIR_RANGE_EXTEND">
-			<Text>Extended Range</Text>
-		</Row>
-
-
-
-		<Row Tag="PROMOTION_AIR_RANGE_EXTEND_HELP">
-			<Text>Maximum range +10.</Text>
-		</Row>
+	
 
 
 
@@ -1380,10 +1372,11 @@
 
 		<Row Tag="TXT_KEY_PROMOTION_WEAPON_SHIP_HELP">
 			<Text>
-				Ranged attacks have a 100% chance to knock back enemy naval units, and knocked-back units take additional splash damage. Gains one extra attack.[NEWLINE]Modern naval units within 6 tiles of this unit, including itself, receive fire support: +100% [ICON_STRENGTH] Combat Strength.
+				Ranged attacks have a 100% chance to knock back enemy Naval units, and knocked-back units take additional splash damage.
+				[NEWLINE][ICON_STRENGTH] Combat Strength +100%, and +1 additional attack per turn.
+				[NEWLINE] Friendly Naval units within 6 tiles of this unit (excluding the unit itself) gain +100% [ICON_STRENGTH] Combat Strength.
 			</Text>
 		</Row>
-
 
 
 		<Row Tag="TXT_KEY_PROMOTION_GOLEM">
@@ -6447,14 +6440,6 @@
 			</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT">
-			<Text>Commander's Inspiration</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT_HELP">
-			<Text>
-				+33% [ICON_STRENGTH] Combat Strength.
-			</Text>
-		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_HITTITE_WAR_CHARIOT">
 			<Text>[COLOR_YELLOW]Hittite War Chariot[ENDCOLOR]</Text>
@@ -7399,13 +7384,7 @@
 		</Row>
 
 
-		<Row Tag="TXT_KEY_PROMOTION_GUN_2">
-			<Text>Weapons Mastery</Text>
-		</Row>
 
-		<Row Tag="TXT_KEY_PROMOTION_GUN_2_HELP">
-			<Text>Greatly increases the damage of the ranged opening strike that precedes each attack.</Text>
-		</Row>
 
 
 		<Replace Tag="TXT_KEY_TRAIT_RIVER_EXPANSION">
@@ -7717,7 +7696,7 @@
 			<Text>War Fanaticism</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_PEOPLES_HALL_HELP">
-			<Text>The lower the unit's remaining hit points, the higher its combat strength; +25% [ICON_STRENGTH] Combat Strength when a Great General is within 5 tiles.</Text>
+			<Text>The lower the unit's remaining hit points, the higher its combat strength.</Text>
 		</Row>
 
 
@@ -8161,7 +8140,7 @@
 			<Text>Krupp Works</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_KARRUPP_HELP">
-			<Text>Siege artillery units +100% [ICON_STRENGTH] Attack.</Text>
+			<Text>Siege artillery units +150% [ICON_STRENGTH] Attack.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_KARRUPP_TEXT">
 			<Text>
@@ -8181,7 +8160,7 @@
 
 		<Row Tag="TXT_KEY_PROMOTION_KARRUPP_HELP">
 			<Text>
-				+100% [ICON_STRENGTH] Attack when attacking.
+				+150% [ICON_STRENGTH] Attack when attacking.
 			</Text>
 		</Row>
 
@@ -9370,6 +9349,23 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_DIFFICULTY_10_HELP">
 			<Text>Maximum Hit Points +300%, with additional bonuses when attacking cities.</Text>
+		</Row>
+
+
+		<Row Tag='TXT_KEY_ALERT_SPACE_BATTLECRUISER'>
+			<Text>[COLOR_NEGATIVE_TEXT]All enemy units in this tile and within 1 tile of it have been destroyed by the particle beam.[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag='TXT_KEY_NAME_SPACE_BATTLECRUISER'>
+			<Text>Charged Particle Beam</Text>
+		</Row>
+		<Row Tag='TXT_KEY_TITLE_SPACE_BATTLECRUISER'>
+			<Text>Charged Particle Beam</Text>
+		</Row>
+		<Row Tag='TXT_KEY_COND_SPACE_BATTLECRUISER'>
+			<Text>Bombard a targeted area with a devastating particle beam. This attack destroys [COLOR_MIGHT]all enemy units in the targeted tile and within 1 tile of it.[ENDCOLOR] (Selectable range: radius 20 tiles; cooldown 3 turns)</Text>
+		</Row>
+		<Row Tag='TXT_KEY_COND_SPACE_BATTLECRUISER_2'>
+			<Text>Currently cooling down</Text>
 		</Row>
 	</Language_en_US>
 

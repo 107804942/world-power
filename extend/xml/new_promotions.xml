@@ -388,22 +388,6 @@
 
 
 		<Row>
-			<Type>PROMOTION_EVASION</Type>
-			<Description>TXT_KEY_PROMOTION_EVASION</Description>
-			<Help>TXT_KEY_PROMOTION_EVASION_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PromotionPrereqOr1>PROMOTION_STRATEGIC_BOMBER</PromotionPrereqOr1>
-			<OrderPriority>7</OrderPriority>
-			<InterceptionDefenseDamageModifier>-50</InterceptionDefenseDamageModifier>
-			<PortraitIndex>23</PortraitIndex>
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<PediaType>PEDIA_AIR</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_EVASION</PediaEntry>
-		</Row>
-
-
-
-		<Row>
 			<Type>PROMOTION_AIR_REPAIR</Type>
 			<Description>TXT_KEY_PROMOTION_AIR_REPAIR</Description>
 			<Help>TXT_KEY_PROMOTION_MARCH_HELP</Help>
@@ -424,10 +408,6 @@
 
 		<Row>
 			<PromotionType>PROMOTION_AIR_REPAIR</PromotionType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_EVASION</PromotionType>
 			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
 		</Row>
 
@@ -1116,39 +1096,7 @@
 
 	
 
-		<Row>
-			<Type>PROMOTION_DRILL_4</Type>
-			<Description>TXT_KEY_PROMOTION_DRILL_4</Description>
-			<Help>TXT_KEY_PROMOTION_DRILL_4_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PromotionPrereqOr1>PROMOTION_DRILL_3</PromotionPrereqOr1>
-			<OrderPriority>2</OrderPriority>
-			<RoughAttack>15</RoughAttack>
-			<RoughDefense>15</RoughDefense>
-			<RoughRangedAttackMod>15</RoughRangedAttackMod>
-			<PortraitIndex>44</PortraitIndex>
-			<IconAtlas>MainRobotPromo_Atlas</IconAtlas>
-			<PediaType>PEDIA_MELEE</PediaType>
-			<ShowInPedia>0</ShowInPedia>
-			<PediaEntry>TXT_KEY_PROMOTION_DRILL_4</PediaEntry>
-		</Row>
-
-		<Row>
-			<Type>PROMOTION_SHOCK_4</Type>
-			<Description>TXT_KEY_PROMOTION_SHOCK_4</Description>
-			<Help>TXT_KEY_PROMOTION_SHOCK_4_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PromotionPrereqOr1>PROMOTION_SHOCK_3</PromotionPrereqOr1>
-			<OrderPriority>1</OrderPriority>
-			<RoughAttack>15</RoughAttack>
-			<RoughDefense>15</RoughDefense>
-			<RoughRangedAttackMod>15</RoughRangedAttackMod>
-			<PortraitIndex>45</PortraitIndex>
-			<IconAtlas>MainRobotPromo_Atlas</IconAtlas>
-			<PediaType>PEDIA_MELEE</PediaType>
-			<ShowInPedia>0</ShowInPedia>
-			<PediaEntry>TXT_KEY_PROMOTION_SHOCK_4</PediaEntry>
-		</Row>
+		
 
 		<Row>
 			<Type>PROMOTION_GUN_1</Type>
@@ -1165,20 +1113,6 @@
 			<CannotBeChosen>true</CannotBeChosen>
 		</Row>
 
-		<Row>
-			<Type>PROMOTION_GUN_2</Type>
-			<Description>TXT_KEY_PROMOTION_GUN_2</Description>
-			<Help>TXT_KEY_PROMOTION_GUN_2_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<OrderPriority>11</OrderPriority>
-			<PediaType>PEDIA_ATTRIBUTES</PediaType>
-			<PortraitIndex>31</PortraitIndex>
-			<PromotionPrereqOr1>PROMOTION_GUNPOWDER_INFANTRY_COMBAT</PromotionPrereqOr1>
-			<PromotionPrereqOr2>PROMOTION_ROBORT_COMBAT</PromotionPrereqOr2>
-			<IconAtlas>promoVP_atlas_05</IconAtlas>
-			<PediaEntry>TXT_KEY_PROMOTION_GUN_2</PediaEntry>
-			<RangedSupportFireMod>100</RangedSupportFireMod>
-		</Row>
 
 		<Row>
 			<Type>PROMOTION_DESERT_EXTRA</Type>
@@ -1330,10 +1264,7 @@
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
 		
-		<Row>
-			<PromotionType>PROMOTION_GUN_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-		</Row>
+
 
 		<Row>
 			<PromotionType>PROMOTION_SNOW_EXTRA</PromotionType>
@@ -1347,17 +1278,6 @@
 
 		<Row>
 			<PromotionType>PROMOTION_JUNJLE_EXTRA</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-		</Row>
-
-
-		<Row>
-			<PromotionType>PROMOTION_DRILL_4</PromotionType>
-			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
-		</Row>
-
-		<Row>
-			<PromotionType>PROMOTION_SHOCK_4</PromotionType>
 			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
 		</Row>
 
@@ -2789,6 +2709,11 @@
 			<CannotBeChosen>true</CannotBeChosen>
 			<MoraleBreakChance>100</MoraleBreakChance>
 			<CanDoFallBackDamage>1</CanDoFallBackDamage>
+			<IsNearbyPromotion>1</IsNearbyPromotion>
+			<GiveCombatMod>100</GiveCombatMod>
+			<GiveDomain>DOMAIN_SEA</GiveDomain>
+			<NearbyRange>6</NearbyRange>
+			<CombatPercent>100</CombatPercent>
 		</Row>
 
 		<!-- ==================== 新增：GOLEM ==================== -->
@@ -3881,50 +3806,17 @@
 			<CollateralDamagePercent>50</CollateralDamagePercent>
 			<CollateralDamagePlotUnitLimit>10</CollateralDamagePlotUnitLimit>
 			<HealPercentFromAttackDamage>FORMULA_HEAL_PERCENT_ON_ATTACK_DAMAGE</HealPercentFromAttackDamage>
-			<AuraPromotionRange>5</AuraPromotionRange>
-			<AuraPromotionNoSelf>true</AuraPromotionNoSelf>
+			<IsNearbyPromotion>1</IsNearbyPromotion>
+			<GiveCombatMod>33</GiveCombatMod>
+			<GiveDomain>DOMAIN_LAND</GiveDomain>
+			<NearbyRange>5</NearbyRange>
 		</Row>
 
-
-		<Row>
-			<Type>PROMOTION_COMBAT_TO_DEATH_EFFECT</Type>
-			<Description>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT</Description>
-			<Help>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT_HELP</Help>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<CannotBeChosen>true</CannotBeChosen>
-			<PortraitIndex>6</PortraitIndex>
-			<OrderPriority>11</OrderPriority>
-			<PediaType>PEDIA_ATTRIBUTES</PediaType>
-			<IconAtlas>MORE_NEW_PROMOS_ATLAS</IconAtlas>
-			<PediaEntry>TXT_KEY_PROMOTION_COMBAT_TO_DEATH_EFFECT</PediaEntry>
-			<!--<ShowInPedia>0</ShowInPedia>
-			<ShowInUnitPanel>0</ShowInUnitPanel>-->
-			<CombatPercent>33</CombatPercent>
-		</Row>
 
 	</UnitPromotions>
 
 
 
-
-	<Promotion_AuraPromotionProviderNum>
-
-		<Row>
-			<PromotionType>PROMOTION_COMBAT_TO_DEATH</PromotionType>
-			<AuraPromotionType>PROMOTION_COMBAT_TO_DEATH_EFFECT</AuraPromotionType>
-			<ProviderNum>1</ProviderNum>
-		</Row>
-	</Promotion_AuraPromotionProviderNum>
-
-	<Promotion_AuraPromotionDomains>
-
-		<Row>
-			<PromotionType>PROMOTION_COMBAT_TO_DEATH</PromotionType>
-			<DomainType>DOMAIN_LAND</DomainType>
-		</Row>
-
-	</Promotion_AuraPromotionDomains>
-	
 		
 
 	<UnitPromotions_Domains>
@@ -4142,13 +4034,6 @@
 			<PediaEntry>TXT_KEY_PROMOTION_PEOPLES_HALL</PediaEntry>
 			<OrderPriority>11</OrderPriority>
 			<StrongerDamaged>1</StrongerDamaged>
-			<NearbyUnitPromotionBonus>25</NearbyUnitPromotionBonus>
-			<NearbyUnitPromotionBonusRange>5</NearbyUnitPromotionBonusRange>
-			<CombatBonusFromNearbyUnitPromotion>PROMOTION_GREAT_GENERAL</CombatBonusFromNearbyUnitPromotion>
-			<!--<AuraRangeChange>2</AuraRangeChange>
-			<AuraEffectChange>20</AuraEffectChange>-->
-			<ShowInUnitPanel>0</ShowInUnitPanel>
-			<ShowInPedia>0</ShowInPedia>
 		</Row>
 
 
@@ -4169,7 +4054,7 @@
 			<PediaEntry>TXT_KEY_PROMOTION_KARRUPP</PediaEntry>
 			<OrderPriority>11</OrderPriority>
 			<ShowInUnitPanel>0</ShowInUnitPanel>
-			<AttackMod>100</AttackMod>
+			<AttackMod>150</AttackMod>
 		</Row>
 
 	
