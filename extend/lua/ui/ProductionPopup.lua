@@ -260,7 +260,7 @@ function UpdateWindow( city )
 	end
     
     if( g_IsProductionMode ) then
-        Controls.PurchaseIcon:SetText( "[ICON_GOLD]/[ICON_PEACE]" );
+        Controls.PurchaseIcon:SetText( "[ICON_GOLD]/[ICON_PEACE]/[ICON_CULTURE]" );
         Controls.PurchaseString:LocalizeAndSetText( "TXT_KEY_CITYVIEW_PURCHASE_BUTTON" );
         Controls.PurchaseButton:LocalizeAndSetToolTip( "TXT_KEY_CITYVIEW_PURCHASE_TT" );
     else

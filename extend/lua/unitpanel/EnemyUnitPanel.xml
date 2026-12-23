@@ -17,7 +17,11 @@
       </Label>
   </Instance>
 
-  <!-- Stacks for Combat Result Info -->
+  <Instance Name="EnemyPromotionInstance">
+    <Image Size="32,32" Texture="Promotions256.dds" ID="UnitPromotionImage" />
+</Instance>
+
+<!-- Stacks for Combat Result Info -->
     <Grid Anchor="L,B" Offset="210,210" Size="608,190" Padding="0,26" Style="Grid9BlackTint8" Hidden="0" ID="DetailsGrid" >
 
         <Box  Anchor="C,C" AnchorSide="o,o" Offset="0,0" Size="2,160" Color="255,255,200,32" HideBox="0" ID="DetailsSeperator" />
@@ -175,36 +179,16 @@
 
   <!-- Unit Portrait -->
 
-  <Grid Anchor="L,B" Offset="517,-39" Size="490,208"  Padding="0,0" Style="Grid9DetailFive140" Hidden="0" >
+  <Grid Anchor="L,B" Offset="517,-39" Size="490,238"  Padding="0,0" Style="Grid9DetailFive140" Hidden="0" >
 
     <Stack Anchor="L,C" Offset="18,0"  Padding="0" Size="0,0" StackGrowth="Bottom">
 
 
 		<!-- Promotions -->
-		<Box Anchor="R,T" Size="310,26" Offset="0,0" Color="White,0" HideBox="0">
-			<Stack Anchor="L,T"  Offset="-2,-4" Padding="-7"  StackGrowth="Right">
-				<Image Size="32,32"  TextureOffset="0,0" Texture="Promotions256.dds" ID="UnitPromotion1"  />
-				<Image Size="32,32"  TextureOffset="32,0" Texture="Promotions256.dds" ID="UnitPromotion2" />
-				<Image Size="32,32"  TextureOffset="64,0" Texture="Promotions256.dds" ID="UnitPromotion3" />
-				<Image Size="32,32"  TextureOffset="96,0" Texture="Promotions256.dds" ID="UnitPromotion4"  />
-				<Image Size="32,32"  TextureOffset="0,32" Texture="Promotions256.dds" ID="UnitPromotion5"  />
-				<Image Size="32,32"  TextureOffset="32,32" Texture="Promotions256.dds" ID="UnitPromotion6" />
-				<Image Size="32,32"  TextureOffset="32,32" Texture="Promotions256.dds" ID="UnitPromotion7" />
-				<Image Size="32,32"  TextureOffset="128,32" Texture="Promotions256.dds" ID="UnitPromotion8"  />
-				<Image Size="32,32"  TextureOffset="160,32" Texture="Promotions256.dds" ID="UnitPromotion9" />
-				<Image Size="32,32"  TextureOffset="192,32" Texture="Promotions256.dds" ID="UnitPromotion10" />
-				<Image Size="32,32"  TextureOffset="224,32" Texture="Promotions256.dds" ID="UnitPromotion11"  />
-				<Image Size="32,32"  TextureOffset="256,32" Texture="Promotions256.dds" ID="UnitPromotion12" />
-				<Image Size="32,32"  TextureOffset="288,32" Texture="Promotions256.dds" ID="UnitPromotion13" />
-				<Image Size="32,32"  TextureOffset="320,32" Texture="Promotions256.dds" ID="UnitPromotion14" />
-				<Image Size="32,32"  TextureOffset="352,32" Texture="Promotions256.dds" ID="UnitPromotion15" />
-				<Image Size="32,32"  TextureOffset="384,32" Texture="Promotions256.dds" ID="UnitPromotion16" />
-				<Image Size="32,32"  TextureOffset="416,32" Texture="Promotions256.dds" ID="UnitPromotion17" />
-				<Image Size="32,32"  TextureOffset="448,32" Texture="Promotions256.dds" ID="UnitPromotion18" />
-				<!--<Image Size="32,32"  TextureOffset="480,32" Texture="Promotions256.dds" ID="UnitPromotion19" /> -->
-			</Stack>
-
-      </Box>
+		<Box Anchor="R,T" Size="310,50" Offset="0,0" Color="White,0" HideBox="0">
+<Stack Anchor="L,T" Offset="-2,-8" Padding="-7" StackGrowth="Right" ID="EnemyPromotionStack1" />
+<Stack Anchor="L,T" Offset="-2,17" Padding="-7" StackGrowth="Right" ID="EnemyPromotionStack2" />
+</Box>
 
       <!-- XP METER -->
       <Grid Anchor="R,C" Offset="0,0" Size="310,12" Padding="0,0" Style="Grid9FrameTurns" >
@@ -231,14 +215,14 @@
 
 
 
-    <Box Anchor="L,T" Size="225,24" Offset="32,15" Color="0,0,0,0" >
+    <Box Anchor="C,T" Size="320,24" Offset="0,15" Color="0,0,0,0" >
         <!--Label String="GERMAN SCOUT"  Anchor="C,C" AnchorSide="O.I" Offset="0,1" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="SoftShadow" ID="UnitName" /-->
 		<Label ID="UnitName" String="TXT_KEY_UPANEL_UNIT_NAME" Anchor="C,C" Offset="0,-4" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="SoftShadow" ToolTip="TXT_KEY_CURRENTLY_SELECTED_UNIT"/>
 		<Label ID="LongUnitName" String="TXT_KEY_UPANEL_UNIT_NAME" Anchor="C,C" Offset="0,-4" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="SoftShadow" ToolTip="TXT_KEY_CURRENTLY_SELECTED_UNIT"/>
-		<Label ID="ReallyLongUnitName" String="TXT_KEY_UPANEL_UNIT_NAME" Anchor="C,C" Offset="0,-4" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ToolTip="TXT_KEY_CURRENTLY_SELECTED_UNIT" WrapWidth="235"/>
+		<Label ID="ReallyLongUnitName" String="TXT_KEY_UPANEL_UNIT_NAME" Anchor="C,C" Offset="0,-4" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ToolTip="TXT_KEY_CURRENTLY_SELECTED_UNIT" WrapWidth="310"/>
     </Box>
 
-    <Image Anchor="R,T" Offset="24,56" Texture="assets\UI\Art\UnitPanel\EnemyPanel.dds" Size="128.128" Hidden="0" >
+    <Image Anchor="R,B" Offset="24,20" Texture="assets\UI\Art\UnitPanel\EnemyPanel.dds" Size="128.128" Hidden="0" >
       <Image Anchor="C,C" Offset="0,0" Size="128,128" Texture="UnitPortraitsAncientMedieval1024.dds" ID="UnitPortrait" Hidden="0"/>
 
 		<!-- 删除的图标部分 -->

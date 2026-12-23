@@ -8,6 +8,9 @@ include( "FunctionUtilities" ); ---新增
 local g_MyCombatDataIM = InstanceManager:new( "UsCombatInfo", "Text", Controls.MyCombatResultsStack );
 local g_TheirCombatDataIM = InstanceManager:new( "ThemCombatInfo", "Text", Controls.TheirCombatResultsStack );
 
+local g_EnemyPromotionIM  = InstanceManager:new( "EnemyPromotionInstance", "UnitPromotionImage", Controls.EnemyPromotionStack1 );
+local g_EnemyPromotionIM2 = InstanceManager:new( "EnemyPromotionInstance", "UnitPromotionImage", Controls.EnemyPromotionStack2 );
+
 local g_NumButtons = 12;
 local g_lastUnitID = -1;		-- Used to determine if a different pUnit has been selected.
 
@@ -25,32 +28,27 @@ local g_bShowPanel = false;
 
 
 function SetName(name)
-	
+
 	name = Locale.ToUpper(name);
 
-    local iNameLength = Locale.Length(name);
-    if (iNameLength < 18) then
-	    Controls.UnitName:SetText(name);
-	    
-	    Controls.UnitName:SetHide(false);
-	    Controls.LongUnitName:SetHide(true);
-	    Controls.ReallyLongUnitName:SetHide(true);
-	    
-    elseif (iNameLength < 23) then
-	    Controls.LongUnitName:SetText(name);
-	    
-	    Controls.UnitName:SetHide(true);
-	    Controls.LongUnitName:SetHide(false);
-	    Controls.ReallyLongUnitName:SetHide(true);
-	    
-    else
-	    Controls.ReallyLongUnitName:SetText(name);
-	    
-	    Controls.UnitName:SetHide(true);
-	    Controls.LongUnitName:SetHide(true);
-	    Controls.ReallyLongUnitName:SetHide(false);
-    end
+	-- Same font logic as the selected-unit panel: use TwCenMT24 and shrink
+	-- only when the rendered text is wider than the name box.
+	Controls.UnitName:SetText(name);
+	Controls.UnitName:SetHide(false);
+	Controls.LongUnitName:SetHide(true);
+	Controls.ReallyLongUnitName:SetHide(true);
+
+	Controls.UnitName:SetFontByName("TwCenMT24");
+	local name_length = Controls.UnitName:GetSizeVal();
+	if (name_length > (280 - 50)) then
+		Controls.UnitName:SetFontByName("TwCenMT20");
+		name_length = Controls.UnitName:GetSizeVal();
+		if (name_length > (280 - 50)) then
+			Controls.UnitName:SetFontByName("TwCenMT14");
+		end
+	end
 end
+
 --------------------------------------------------------------------------------
 --------------------------------------------------------------------------------
 function UpdateCityPortrait( pCity )
@@ -156,17 +154,9 @@ end
 -- Refresh Unit promotions
 --------------------------------------------------------------------------------
 function UpdateUnitPromotions(pUnit)
-	local UnitPromotionKey = "UnitPromotion";
-	
-	--Clear Unit Promotions
-	local i = 1;
-	while(Controls[UnitPromotionKey..i] ~= nil) do
-		local promotionIcon = Controls[UnitPromotionKey..i];
-		promotionIcon:SetHide(true);
-	
-		i = i + 1;
-	end
-	
+	g_EnemyPromotionIM:ResetInstances();
+	g_EnemyPromotionIM2:ResetInstances();
+
 	if pUnit then
 		-- Collect promotions; PEDIA_UNIT_CATEGORY promotions first
 		local promotionList = {};
@@ -184,21 +174,19 @@ function UpdateUnitPromotions(pUnit)
 			end
 			return a.ID < b.ID;
 		end );
-		--For each avail promotion, display the icon
+		-- Two rows, same split as the selected-unit panel:
+		-- row 1 = attributes / shared / unit-category, row 2 = the rest
 		for _, unitPromotion in ipairs( promotionList ) do
-			-- Get next available promotion button
-			local idx = 1;
-			local promotionIcon;
-			repeat
-				promotionIcon = Controls[UnitPromotionKey..idx];
-				idx = idx + 1;
-				
-			until(promotionIcon == nil or promotionIcon:IsHidden() == true);
-			
-			if promotionIcon ~= nil then
-				IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, promotionIcon );
-				promotionIcon:SetHide(false);
+			local controlTable;
+			if unitPromotion.PediaType == "PEDIA_ATTRIBUTES" or unitPromotion.PediaType == "PEDIA_SHARED" or unitPromotion.PediaType == "PEDIA_UNIT_CATEGORY" then
+				controlTable = g_EnemyPromotionIM:GetInstance();
+			else
+				controlTable = g_EnemyPromotionIM2:GetInstance();
 			end
+			IconHookup( unitPromotion.PortraitIndex, 32, unitPromotion.IconAtlas, controlTable.UnitPromotionImage );
+			local strToolTip = Locale.ConvertTextKey(unitPromotion.Description);
+			strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(unitPromotion.Help);
+			controlTable.UnitPromotionImage:SetToolTipString(strToolTip);
 		end
 	end
 end

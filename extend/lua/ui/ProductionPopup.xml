@@ -188,7 +188,7 @@
 			<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_MODDING_BACK" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 		</GridButton>
 		<GridButton ID="PurchaseButton" Anchor="L,B" Size="160,26" Offset="70,48" Style="SmallButton" ToolTip="TXT_KEY_CITYVIEW_PURCHASE_TT">
-			<Label Anchor="L,C" Offset="5,-1" String="[ICON_GOLD]/[ICON_PEACE]" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" ID="PurchaseIcon"/>
+			<Label Anchor="L,C" Offset="5,-1" String="[ICON_GOLD]/[ICON_PEACE]/[ICON_CULTURE]" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" ID="PurchaseIcon"/>
 			<Label Anchor="C,C" Offset="28,-1" ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow" ID="PurchaseString"/>
 		</GridButton>
 	</Grid>
