@@ -168,8 +168,19 @@ function isSuitable_Plot_Check( pPlot)
 	   +1 was added to all IDs to avoid problem when ID=0 where 0*0 = 0 gives wrong condition result 
 	--]]
 
+	-- Exclude natural wonders and the mod's "pseudo" natural wonders
+	-- (NaturalWonder=false, PseudoNaturalWonder=1). HasAnyNaturalWonder() only
+	-- covers the former, so pseudo wonders must be checked explicitly.
+	local bIsPseudoNaturalWonder = false;
+	if iFeature ~= -1 then
+		local pFeatureRow = GameInfo.Features[iFeature];
+		if pFeatureRow ~= nil and pFeatureRow.PseudoNaturalWonder == 1 then
+			bIsPseudoNaturalWonder = true;
+		end
+	end
+
 	if pPlot:GetResourceType(-1) == -1 and not pPlot:IsImpassable() and not pPlot:IsCity() and not pPlot:IsGoody()  
-	and not pPlot:HasAnyNaturalWonder()   then
+	and not pPlot:HasAnyNaturalWonder() and not bIsPseudoNaturalWonder then
 
 		if  (iTerrain +1) * iTerrain_Types.Grass == TerrainTypes.TERRAIN_GRASS +1 or
 			(iTerrain +1) * iTerrain_Types.Plains == TerrainTypes.TERRAIN_PLAINS +1 or

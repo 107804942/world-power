@@ -1,1 +1,3 @@
--- do not delete: overrides original file
+-- Intentionally empty: overrides the original PlotHelpText context (no plot text box).
+-- PlotHelpText.xml provides a valid <Context> root so /InGame/WorldView/PlotHelpText
+-- exists and PlotHelpManager's SetHide calls no longer hit nil.

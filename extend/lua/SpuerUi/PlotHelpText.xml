@@ -1,1 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<Context>
+	<!-- Keeps the context valid for PlotHelpManager (LookUpControl needs it) while
+	     leaving the vanilla plot text box invisible (off-screen, hidden). -->
+	<Grid Anchor="L,B" Offset="-10000,-10000" Size="1,1" ID="TextBox" Hidden="1" Color="White,0">
+		<Label Anchor="C,C" String="" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black" ID="Text" />
+	</Grid>
+</Context>
