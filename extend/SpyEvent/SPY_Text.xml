@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 02/16/18 4:18:21 AM -->
+<GameData>
+	<Language_en_US>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--												Update Espionage Overview UI Keys/TTs/Names, etc.																-->
+
+		<Update>
+			<Where Tag="TXT_KEY_GENERIC_REPEAT_NO_1"/>
+			<Set>
+				<Text>Oh, you and your scheming little minions... Give it a rest![NEWLINE][NEWLINE]([COLOR_WARNING_TEXT]They have publicly denounced us! NOTE: You are not at war.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_RELOCATE"/>
+			<Set>
+				<Text>Manage</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_ESPIONAGE_NOT_STARTED_YET"/>
+			<Set>
+				<Text>Espionage starts when someone enters the Classical Era</Text>
+			</Set>
+		</Update>
+
+		<Update>
+			<Where Tag="TXT_KEY_MOVE_SPY_INSTRUCTIONS"/>
+			<Set>
+				<Text>Your Espionage Posture in this city is: {1_EP}[NEWLINE][NEWLINE]Select a mission for {2_SpyRank} {3_SpyName}.[NEWLINE][NEWLINE]If it is possible for your civilization to launch a Covert Operation this turn, the `Launch Covert Op` button will be activated.[NEWLINE][NEWLINE]You may also relocate this agent to a different city.[NEWLINE][NEWLINE]When you move a spy into an opponent`s [ICON_CAPITAL] Capital, you will be able to designate them as a diplomat.</Text>
+			</Set>
+		</Update>
+		<Row Tag="TXT_KEY_MOVE_SPY_INSTRUCTIONS_UNASSIGNED">
+			<Text>Select a mission for {1_SpyRank} {2_SpyName}.[NEWLINE][NEWLINE]If it is possible for your civilization to launch a Covert Operation this turn, the `Launch Covert Op` button will be activated.[NEWLINE][NEWLINE]You may also relocate this agent to a different city.[NEWLINE][NEWLINE]When you move a spy into an opponent`s [ICON_CAPITAL] Capital, you will be able to designate them as a diplomat.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RELOCATIONS_INSTRUCTIONS_TOOLTIP">
+			<Text>{1_RelocMessage}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_EO_LAUNCH_COVERT_OPS_BUTTON">
+			<Text>Launch Covert Op</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EO_LAUNCH_COVERT_OPS_BUTTON_TT">
+			<Text>Attempts to launch a Covert Op against this city. The button is only activated if you have established surveillence, and if your civilization has an available Covert Op. These missions become available at variable game turns, based on game speed and difficulty.</Text>
+		</Row>
+
+
+		<!--	Rename the spy ranks - reads better in many of the text strings		-->
+		<Update>
+			<Where Tag="TXT_KEY_SPY_RANK_0"/>
+			<Set>
+				<Text>Agent</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_SPY_RANK_1"/>
+			<Set>
+				<Text>Special Agent</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_SPY_RANK_2"/>
+			<Set>
+				<Text>Spymaster</Text>
+			</Set>
+		</Update>
+
+		<!--	Update various ToolTips		-->
+		<Update>
+			<Where Tag="TXT_KEY_EO_RELOCATE_TOOLTIP"/>
+			<Set>
+				<Text>Manage Agent Activities</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_SPY_MOVE_TT"/>
+			<Set>
+				<Text>Click to either assign a Covert Operation to {1_SpyRank} {2_SpyName} or move the agent to a new location.[NEWLINE][NEWLINE]When a spy is directed to move to a new city, it takes a number of turns before it becomes fully effective.[NEWLINE][NEWLINE]If the spy is moving to its owner`s city, it will begin counter-espionage to uncover and kill enemy spies.[NEWLINE][NEWLINE]If a spy moves to an opponent`s capital, it has the option to become a [ICON_DIPLOMAT] Diplomat and you may trade with the civilization for World Congress votes.[NEWLINE][NEWLINE]If a spy moves into another civilization`s city and chooses not to be a [ICON_DIPLOMAT] Diplomat, the spy will begin trying to steal a technology from that civilization. A spy can only steal from a civilization that knows any technology that the spy`s owner does not. If the owner of the city has a spy defending the city, your spy has a chance of being discovered and killed. This may strain diplomatic relations![NEWLINE][NEWLINE]If the spy moves to a city that is a City-State, the spy will attempt to rig the elections to increase your influence over the city-state.[NEWLINE][NEWLINE]While assigned to foreign cities, your spies may launch Covert Ops against those cities, if sufficient [ICON_GOLD] Gold is available.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_DIPLOMAT_OTHER_CIV_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName} is in {3_CityName} as a diplomat. While {4_SpyRank} {5_SpyName} is in the city, they establish surveillance and inform you on that Civ`s World Congress voting. {6_SpyRank} {7_SpyName} will also inform you of any intrigue that they discover during their visit. Diplomats may launch Covert Ops, once they have established their network, if sufficient [ICON_GOLD] Gold is available.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_SPY_OTHER_CIV_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName} is in {3_CityName}. While {4_SpyRank} {5_SpyName} is in the city, they establish surveillance and then attempt to steal any technology from that civilization that you do not know. {6_SpyRank} {7_SpyName} will also inform you of any intrigue that they discover during their operations. They may also launch Covert Ops, if sufficient [ICON_GOLD] Gold is available.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_SPY_CITY_STATE_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName} is in {3_CityName}. While {4_SpyRank} {5_SpyName} is in the City-State, they establish surveillance and then attempt to rig elections to increase your influence over the City-State. If other spies are present, you may not be able to rig every election. They may also launch a limited number of Covert Ops, if sufficient [ICON_GOLD] Gold is available.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_SPY_YOUR_CITY_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName} is in {3_CityName}. While {4_SpyRank} {5_SpyName} is in your city, they will perform counter-espionage operations to capture and kill any enemy spies that try to steal your technology. They also provide improved defense against the Covert Ops launched by other civilizations against you.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_UNASSIGNED_SPIES_TT"/>
+			<Set>
+				<Text>You have {1_Num: plural 1?a spy that is not; other?{1_Num} spies that are not;} assigned to tasks.[NEWLINE][NEWLINE]Spies can steal technologies from other civilizations, uncover other civilization`s plans through intrigue, launch Covert Ops, and increase your influence over City-States by rigging elections. Assign spies in the Espionage Overview screen to have them start working!</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_SPY_RANK_TT"/>
+			<Set>
+				<Text>{1_SpyName} has achieved the rank of {2_RankName}.[NEWLINE][NEWLINE]There are three spy ranks:  Agent, Special Agent, and Spymaster. Each subsequent level makes the spy more effective. A higher ranking spy will steal technologies faster, discover and kill enemy spies that are trying to steal from you more frequently, launch or defend against Cover Ops better, rig elections in City-States more effectively, and have a greater chance of pulling off a coup in a City-State allied with another civilization.[NEWLINE][NEWLINE]Spies level up when they successfully steal technology from another civilization or kill an enemy spy attempting to steal their technology.</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_SPY_SURVEILLANCE_TT"/>
+			<Set>
+				<Text>{1_RankName} {2_SpyName} is establishing surveillance in {3_CityName}.[NEWLINE][NEWLINE]Once surveillance is established, the spy can begin doing more advanced operations in the city. Surveillance also allows you to see into the city screen for other civilization`s cities. (But not into City-States.)[NEWLINE][NEWLINE]Surveillance also allows the spy to uncover intrigue, such as plans for sneak attacks that the civilization is drawing up. This information can be important! It also allows launching Covert Ops, if sufficient [ICON_GOLD] Gold is available.</Text>
+			</Set>
+		</Update>
+
+
+		<!-- ==============================================================================================================================================	-->
+		<!--														Covert Operations Keys																	-->
+
+		<Row Tag="TXT_KEY_COVERT_OPS_TITLE">
+			<Text>Choose Covert Operation</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_BODY">
+			<Text>What mission shall {1_Spy} conduct in {2_Spy}?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_BODY_TOOLTIP">
+			<Text>Relative Espionage Postures in {1_Data}[NEWLINE][ICON_BULLET]Your EP in the city:  {2_Data}[NEWLINE][ICON_BULLET]{3_data} EP in the city:  {4_Data}</Text>
+		</Row>
+	
+
+		<!-- ==============================================================================================================================================	-->
+		<!--															Level 1 Operations																	-->
+
+		<!--		Mission 1: Conduct Recon		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_1">
+			<Text>Conduct Reconnaissance</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_1">
+			<Text>
+				This mission attempts to conduct reconnaisance operations in the target city.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<!--		Mission 2: Posion Water		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_2">
+			<Text>Poison Wells</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_2">
+			<Text>
+				This mission attempts to reduce the [ICON_CITIZEN] population in the target city.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_2">
+			<Text>
+				This mission attempts to reduce the [ICON_CITIZEN] population in the target city
+			</Text>
+		</Row>
+
+		<!--		Mission 3: Spread Rumors		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_3">
+			<Text>Spread Rumors</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_3">
+			<Text>
+				This mission attempts to reduce the target Civilization`s current [ICON_CULTURE] Culture and [ICON_GOLDEN_AGE] Golden Age progress.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_3">
+			<Text>
+				This mission attempts to reduce the target Civilization`s current [ICON_CULTURE] Culture and [ICON_GOLDEN_AGE] Golden Age progress
+			</Text>
+		</Row>
+		
+		<!--		Mission 4: Sabotage Unit		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_4">
+			<Text>Sabotage Unit</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_4">
+			<Text>
+				This mission attempts to a sabotage a random unit near the target city.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_4">
+			<Text>
+				This mission attempts to a sabotage a random unit near the target city
+			</Text>
+		</Row>
+
+		<!--		Mission 5: Pillage Improvement		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_5">
+			<Text>Pillage Improvement</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_5">
+			<Text>
+				This mission attempts to Pillage the Terrain Improvement where the Operator is located.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_5">
+			<Text>
+				This mission attempts to Pillage the Terrain Improvement where the Operator is located
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--															Level 2 Operations																	-->
+
+		<!--		Mission 6: Assassinate Great Person		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_6">
+			<Text>Assassinate Great Person</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_6">
+			<Text>
+				This mission attempts to assassinate any Great Person in or near the target city.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_6">
+			<Text>
+				This mission attempts to assassinate any Great Person in or near the target city
+			</Text>
+		</Row>
+
+		<!--		Mission 7: Sabotage Production		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_7">
+			<Text>Sabotage Production</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_7">
+			<Text>
+				This mission attempts to reduce the target City`s current building or unit [ICON_PRODUCTION] Production progress to 0.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_7">
+			<Text>
+				This mission attempts to reduce the target City`s current building or unit [ICON_PRODUCTION] Production progress to 0
+			</Text>
+		</Row>
+		
+		<!--		Mission 8: Steal Gold		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_8">
+			<Text>Steal Gold</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_8">
+			<Text>
+				This mission attempts to steal [ICON_GOLD] Gold from the target Civilization`s treasury and add it to your own.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_8">
+			<Text>
+				This mission attempts to steal [ICON_GOLD] Gold from the target Civilization`s treasury and add it to your own
+			</Text>
+		</Row>
+
+		<!--		Mission 9: Spread Plague		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_9">
+			<Text>Spread Plague</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_9">
+			<Text>
+				This mission attempts to reduce the [ICON_CITIZEN] Population of the target City, with an additional chance to lower the [ICON_CITIZEN] Population of any foreign City connected to the target by Trade Route.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_9">
+			<Text>
+				This mission attempts to reduce the [ICON_CITIZEN] Population of the target City, with an additional chance to lower the [ICON_CITIZEN] Population of any foreign City connected to the target by Trade Route
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--															Level 3 Operations																	-->
+
+		<!--		Mission 10: Destroy Building		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_10">
+			<Text>Destroy Building</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_10">
+			<Text>
+				This mission attempts to destroy a building in the target City.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_10">
+			<Text>
+				This mission attempts to destroy a building in the target City
+			</Text>
+		</Row>
+		
+		<!--		Mission 11: Recruit Partisans		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_11">
+			<Text>Recruit Partisans</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_11">
+			<Text>
+				This mission attempts to recruit rebel units to appear near the target city. The number of units grows in later Eras.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_11">
+			<Text>
+				This mission attempts to recruit rebel units to appear near the target city. The number of units grows in later Eras
+			</Text>
+		</Row>
+
+		<!--		Mission 12: Spread Propaganda		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_12">
+			<Text>Spread Propaganda</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_12">
+			<Text>
+				This mission attempts to greatly reduce the target Civilization`s current [ICON_CULTURE] Culture and [ICON_GOLDEN_AGE] Golden Age progress.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_12">
+			<Text>
+				This mission attempts to greatly reduce the target Civilization`s current [ICON_CULTURE] Culture and [ICON_GOLDEN_AGE] Golden Age progress
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--															Level 4 Operations																	-->
+		<!--		Mission 13: Cause Resistance		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_13">
+			<Text>Cause Resistance</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_13">
+			<Text>
+				This mission attempts to cause the target City to enter into several turns of [ICON_RESISTANCE] Resistance.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_13">
+			<Text>
+				This mission attempts to cause the target City to enter into several turns of [ICON_RESISTANCE] Resistance
+			</Text>
+		</Row>
+
+		<!--		Mission 14: Cause Anarchy		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_14">
+			<Text>Cause Anarchy</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_14">
+			<Text>
+				This mission attempts to cause the target Civilization to enter into several turns of [ICON_RAZING] Anarchy.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_14">
+			<Text>
+				This mission attempts to cause the target Civilization to enter into several turns of [ICON_RAZING] Anarchy
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--															Level 5 Operations																	-->
+		<!--		Mission 15: Nuclear Suitcase		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_15">
+			<Text>Nuclear Suitcase</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_15">
+			<Text>
+				This mission attempts to detonate a small, specializaed nuclear device in the target City, to cause extensive damage.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_15">
+			<Text>
+				This mission attempts to detonate a small, specializaed nuclear device in the target City, to cause extensive damage
+			</Text>
+		</Row>
+
+		<!--		Mission 16: Steal City		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_16">
+			<Text>Steal City</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_16">
+			<Text>
+				This mission attempts to take ownership of the target City.[NEWLINE][NEWLINE]Chance of Mission Success:  ~{1_Chance}%[NEWLINE]Chance of International Incident:  ~{2_Chance}%[NEWLINE]Mission Cost:  {3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_16">
+			<Text>
+				This mission attempts to take ownership of the target City
+			</Text>
+		</Row>
+
+		<!--		Mission 17: Abort Mission		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_17">
+			<Text>Abort Mission</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_17">
+			<Text>
+				Cancel this mission
+			</Text>
+		</Row>
+
+		<!--		Mission XX: Enable Notifications		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_ENABLE_NOTIFICATIONS">
+			<Text>Enable Notifications</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_ENABLE_NOTIFICATIONS_TT">
+			<Text>Checking this button allows the game to send Notifications whenever a player has the opportunity to launch a Covert Operation.  De-selecting the button will stop these Notifications from appearing</Text>
+		</Row>
+		
+
+		<!--		Recon Report Popup Keys		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_TITLE">
+			<Text>{1_ReconReportTitle}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_HEADER">
+			<Text>{1_ReconReportHeader}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_BUTTON">
+			<Text>Got It!</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_TOOLTIP">
+			<Text>Left click to dismiss the popup</Text>
+		</Row>
+
+
+		<!-- ==============================================================================================================================================	-->
+		<!--												Covert Ops Mission Enabler UI																	-->
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_TITLE">
+			<Text>Covert Operations</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_MESSAGE">
+			<Text>Enable / Disable Covert Operations</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_INSTRUCTIONS">
+			<Text>Select which missions you would like to activate</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_CONFIRM_BUTTON">
+			<Text>Confirm</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_CONFIRM_BUTTON_TT">
+			<Text>Press `Confirm` to accept changes</Text>
+		</Row>
+
+		
+		<!-- ==============================================================================================================================================	-->
+		<!--												Select Building UI																				-->
+
+		<Row Tag="TXT_KEY_CO_COSB_BUTTON_OK">
+			<Text>Select</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CO_COSB_BUTTON_OK_TT">
+			<Text>Left click to select a building</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CO_COSB_TITLE">
+			<Text>Covert Operation: Sabotage Building</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CO_COSB_MESSAGE">
+			<Text>Attack Location: {1_City}</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CO_COSB_MENU_CHOOSE">
+			<Text>Select a building ...</Text>
+		</Row>		
+
+	</Language_en_US>
+
+</GameData>

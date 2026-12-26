@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Created by ModBuddy on 02/16/18 4:18:21 AM -->
+<GameData>
+	<Language_en_US>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--												更新间谍总览界面的按键 / 提示 / 名称等																-->
+
+		<Update>
+			<Where Tag="TXT_KEY_GENERIC_REPEAT_NO_1"/>
+			<Set>
+				<Text>哦，你和你的那些诡计多端的小喽啰们……消停会儿吧！[NEWLINE][NEWLINE]（[COLOR_WARNING_TEXT]他们已公开谴责我们！注意：你并未处于战争状态。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_RELOCATE"/>
+			<Set>
+				<Text>管理</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_ESPIONAGE_NOT_STARTED_YET"/>
+			<Set>
+				<Text>当有文明进入古典时代后，间谍活动才会开始</Text>
+			</Set>
+		</Update>
+
+		<Update>
+			<Where Tag="TXT_KEY_MOVE_SPY_INSTRUCTIONS"/>
+			<Set>
+				<Text>你在此城市的间谍态势为：{1_EP}[NEWLINE][NEWLINE]为{2_SpyRank} {3_SpyName}选择一项任务。[NEWLINE][NEWLINE]如果本回合你的文明能够发动秘密行动，`发动秘密行动`按钮将被激活。[NEWLINE][NEWLINE]你也可以将该特工调往其他城市。[NEWLINE][NEWLINE]当你把间谍调往对手的[ICON_CAPITAL]首都时，可以将其指派为外交官。</Text>
+			</Set>
+		</Update>
+		<Row Tag="TXT_KEY_MOVE_SPY_INSTRUCTIONS_UNASSIGNED">
+			<Text>为{1_SpyRank} {2_SpyName}选择一项任务。[NEWLINE][NEWLINE]如果本回合你的文明能够发动秘密行动，`发动秘密行动`按钮将被激活。[NEWLINE][NEWLINE]你也可以将该特工调往其他城市。[NEWLINE][NEWLINE]当你把间谍调往对手的[ICON_CAPITAL]首都时，可以将其指派为外交官。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RELOCATIONS_INSTRUCTIONS_TOOLTIP">
+			<Text>{1_RelocMessage}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_EO_LAUNCH_COVERT_OPS_BUTTON">
+			<Text>发动秘密行动</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EO_LAUNCH_COVERT_OPS_BUTTON_TT">
+			<Text>尝试对该城市发动秘密行动。只有当你已建立监视，且你的文明有可用的秘密行动时，该按钮才会被激活。这些任务会根据游戏速度和难度，在不同的回合数解锁。</Text>
+		</Row>
+
+
+		<!--	重命名间谍等级——在众多文本中读起来更通顺		-->
+		<Update>
+			<Where Tag="TXT_KEY_SPY_RANK_0"/>
+			<Set>
+				<Text>特工</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_SPY_RANK_1"/>
+			<Set>
+				<Text>高级特工</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_SPY_RANK_2"/>
+			<Set>
+				<Text>谍报大师</Text>
+			</Set>
+		</Update>
+
+		<!--	更新各种提示框		-->
+		<Update>
+			<Where Tag="TXT_KEY_EO_RELOCATE_TOOLTIP"/>
+			<Set>
+				<Text>管理特工活动</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_SPY_MOVE_TT"/>
+			<Set>
+				<Text>点击以向{1_SpyRank} {2_SpyName}指派一项秘密行动，或将特工调往新地点。[NEWLINE][NEWLINE]当间谍被调往一座新城市时，需要经过若干回合才能完全生效。[NEWLINE][NEWLINE]如果间谍被调往其所属方的城市，它将开始进行反间谍活动，以发现并消灭敌方间谍。[NEWLINE][NEWLINE]如果间谍调往对手的首都，它可以选择成为[ICON_DIPLOMAT]外交官，你可以借此与该文明交易世界议会选票。[NEWLINE][NEWLINE]如果间谍进入其他文明的城市且选择不成为[ICON_DIPLOMAT]外交官，该间谍将开始试图窃取该文明的科技。间谍只能窃取那些该文明掌握、而间谍所属方未掌握的科技。如果该城市的主人部署了间谍防守，你的间谍有可能被发现并处决。这可能会使外交关系紧张！[NEWLINE][NEWLINE]如果间谍调往城邦，它将试图操纵选举，以提升你对该城邦的影响力。[NEWLINE][NEWLINE]只要派驻在外国城市，且拥有足够的[ICON_GOLD]金币，你的间谍就可以对这些城市发动秘密行动。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_DIPLOMAT_OTHER_CIV_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName}作为外交官派驻在{3_CityName}。当{4_SpyRank} {5_SpyName}在该城市时，会建立监视并向你通报该文明在世界议会的投票情况。{6_SpyRank} {7_SpyName}还会向你通报访问期间发现的任何阴谋。一旦建立起情报网络，且拥有足够的[ICON_GOLD]金币，外交官也可以发动秘密行动。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_SPY_OTHER_CIV_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName}派驻在{3_CityName}。当{4_SpyRank} {5_SpyName}在该城市时，会建立监视，然后试图窃取该文明所掌握而你未知的科技。{6_SpyRank} {7_SpyName}还会向你通报行动期间发现的任何阴谋。只要拥有足够的[ICON_GOLD]金币，他们也可以发动秘密行动。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_SPY_CITY_STATE_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName}派驻在{3_CityName}。当{4_SpyRank} {5_SpyName}在该城邦时，会建立监视，然后试图操纵选举以提升你对该城邦的影响力。如果有其他间谍在场，你可能无法操纵每一次选举。只要拥有足够的[ICON_GOLD]金币，他们也可以发动数量有限的秘密行动。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_CITY_SPY_YOUR_CITY_TT"/>
+			<Set>
+				<Text>{1_SpyRank} {2_SpyName}派驻在{3_CityName}。当{4_SpyRank} {5_SpyName}在你的城市时，他们会执行反间谍行动，抓捕并处决任何试图窃取你科技的敌方间谍。他们还能针对其他文明向你发动的秘密行动提供更好的防御。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_UNASSIGNED_SPIES_TT"/>
+			<Set>
+				<Text>你有{1_Num: plural 1?一名间谍; other?{1_Num}名间谍;}尚未分配任务。[NEWLINE][NEWLINE]间谍可以窃取其他文明的科技、通过阴谋揭露其他文明的计划、发动秘密行动，以及通过操纵选举提升你对城邦的影响力。请在间谍总览界面指派间谍，让他们开始工作！</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_SPY_RANK_TT"/>
+			<Set>
+				<Text>{1_SpyName}已达到{2_RankName}的等级。[NEWLINE][NEWLINE]间谍共分三个等级：特工、高级特工和谍报大师。每提升一级都会让间谍更加高效。等级越高的间谍窃取科技的速度越快，更频繁地发现并处决试图窃取你科技的敌方间谍，更好地发动或防御秘密行动，更有效地操纵城邦选举，并且更有可能在与另一文明结盟的城邦中发动政变。[NEWLINE][NEWLINE]当间谍成功窃取其他文明的科技，或消灭试图窃取其科技的敌方间谍时，间谍就会升级。</Text>
+			</Set>
+		</Update>
+		<Update>
+			<Where Tag="TXT_KEY_EO_SPY_SURVEILLANCE_TT"/>
+			<Set>
+				<Text>{1_RankName} {2_SpyName}正在{3_CityName}建立监视。[NEWLINE][NEWLINE]一旦建立起监视，间谍就可以开始在该城市执行更高级的行动。监视还能让你查看其他文明城市的城市界面（但无法查看城邦）。[NEWLINE][NEWLINE]监视还能让间谍揭露阴谋，例如该文明正在策划的突袭计划。这些信息可能非常重要！只要拥有足够的[ICON_GOLD]金币，监视还能允许发动秘密行动。</Text>
+			</Set>
+		</Update>
+
+
+		<!-- ==============================================================================================================================================	-->
+		<!--													秘密行动文本键																	-->
+
+		<Row Tag="TXT_KEY_COVERT_OPS_TITLE">
+			<Text>选择秘密行动</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_BODY">
+			<Text>要派遣{1_Spy}在{2_Spy}执行什么任务？</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_BODY_TOOLTIP">
+			<Text>{1_Data}中的相对间谍态势[NEWLINE][ICON_BULLET]你在该城市的间谍点数：{2_Data}[NEWLINE][ICON_BULLET]{3_data}在该城市的间谍点数：{4_Data}</Text>
+		</Row>
+	
+
+		<!-- ==============================================================================================================================================	-->
+		<!--														1级行动																	-->
+
+		<!--		任务 1：进行侦察		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_1">
+			<Text>进行侦察</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_1">
+			<Text>
+				该任务尝试在目标城市进行侦察行动。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<!--		任务 2：投毒水井		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_2">
+			<Text>投毒水井</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_2">
+			<Text>
+				该任务尝试减少目标城市的[ICON_CITIZEN]人口。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_2">
+			<Text>
+				该任务尝试减少目标城市的[ICON_CITIZEN]人口
+			</Text>
+		</Row>
+
+		<!--		任务 3：散布谣言		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_3">
+			<Text>散布谣言</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_3">
+			<Text>
+				该任务尝试减少目标文明当前的[ICON_CULTURE]文化值和[ICON_GOLDEN_AGE]黄金时代进度。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_3">
+			<Text>
+				该任务尝试减少目标文明当前的[ICON_CULTURE]文化值和[ICON_GOLDEN_AGE]黄金时代进度
+			</Text>
+		</Row>
+		
+		<!--		任务 4：破坏单位		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_4">
+			<Text>破坏单位</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_4">
+			<Text>
+				该任务尝试破坏目标城市附近的一个随机单位。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_4">
+			<Text>
+				该任务尝试破坏目标城市附近的一个随机单位
+			</Text>
+		</Row>
+
+		<!--		任务 5：劫掠设施		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_5">
+			<Text>劫掠设施</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_5">
+			<Text>
+				该任务尝试劫掠特工所在位置的地块设施。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_5">
+			<Text>
+				该任务尝试劫掠特工所在位置的地块设施
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--														2级行动																	-->
+
+		<!--		任务 6：刺杀伟人		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_6">
+			<Text>刺杀伟人</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_6">
+			<Text>
+				该任务尝试刺杀目标城市内部或附近任意一名伟人。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_6">
+			<Text>
+				该任务尝试刺杀目标城市内部或附近任意一名伟人
+			</Text>
+		</Row>
+
+		<!--		任务 7：破坏生产		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_7">
+			<Text>破坏生产</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_7">
+			<Text>
+				该任务尝试将目标城市当前在建的建筑或单位的[ICON_PRODUCTION]生产进度归零。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_7">
+			<Text>
+				该任务尝试将目标城市当前在建的建筑或单位的[ICON_PRODUCTION]生产进度归零
+			</Text>
+		</Row>
+		
+		<!--		任务 8：窃取金币		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_8">
+			<Text>窃取金币</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_8">
+			<Text>
+				该任务尝试从目标文明的国库窃取[ICON_GOLD]金币并收归己有。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_8">
+			<Text>
+				该任务尝试从目标文明的国库窃取[ICON_GOLD]金币并收归己有
+			</Text>
+		</Row>
+
+		<!--		任务 9：散播瘟疫		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_9">
+			<Text>散播瘟疫</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_9">
+			<Text>
+				该任务尝试减少目标城市的[ICON_CITIZEN]人口，并有额外几率降低任何通过贸易路线与目标相连的外国城市的[ICON_CITIZEN]人口。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_9">
+			<Text>
+				该任务尝试减少目标城市的[ICON_CITIZEN]人口，并有额外几率降低任何通过贸易路线与目标相连的外国城市的[ICON_CITIZEN]人口
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--														3级行动																	-->
+
+		<!--		任务 10：摧毁建筑		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_10">
+			<Text>摧毁建筑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_10">
+			<Text>
+				该任务尝试摧毁目标城市的一座建筑。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_10">
+			<Text>
+				该任务尝试摧毁目标城市的一座建筑
+			</Text>
+		</Row>
+		
+		<!--		任务 11：招募游击队员		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_11">
+			<Text>招募游击队员</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_11">
+			<Text>
+				该任务尝试招募叛军单位出现在目标城市附近。随着时代推进，出现的单位数量会增加。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_11">
+			<Text>
+				该任务尝试招募叛军单位出现在目标城市附近。随着时代推进，出现的单位数量会增加
+			</Text>
+		</Row>
+
+		<!--		任务 12：散布宣传		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_12">
+			<Text>散布宣传</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_12">
+			<Text>
+				该任务尝试大幅减少目标文明当前的[ICON_CULTURE]文化值和[ICON_GOLDEN_AGE]黄金时代进度。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_12">
+			<Text>
+				该任务尝试大幅减少目标文明当前的[ICON_CULTURE]文化值和[ICON_GOLDEN_AGE]黄金时代进度
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--														4级行动																	-->
+		<!--		任务 13：引发抵抗		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_13">
+			<Text>引发抵抗</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_13">
+			<Text>
+				该任务尝试使目标城市陷入数回合的[ICON_RESISTANCE]抵抗状态。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_13">
+			<Text>
+				该任务尝试使目标城市陷入数回合的[ICON_RESISTANCE]抵抗状态
+			</Text>
+		</Row>
+
+		<!--		任务 14：引发无政府状态		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_14">
+			<Text>引发无政府状态</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_14">
+			<Text>
+				该任务尝试使目标文明陷入数回合的[ICON_RAZING]无政府状态。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_14">
+			<Text>
+				该任务尝试使目标文明陷入数回合的[ICON_RAZING]无政府状态
+			</Text>
+		</Row>
+
+		<!-- ==============================================================================================================================================	-->
+		<!--														5级行动																	-->
+		<!--		任务 15：核弹手提箱		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_15">
+			<Text>核弹手提箱</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_15">
+			<Text>
+				该任务尝试在目标城市引爆一枚小型特种核装置，以造成大规模破坏。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_15">
+			<Text>
+				该任务尝试在目标城市引爆一枚小型特种核装置，以造成大规模破坏
+			</Text>
+		</Row>
+
+		<!--		任务 16：夺取城市		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_16">
+			<Text>夺取城市</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_16">
+			<Text>
+				该任务尝试夺取目标城市的所有权。[NEWLINE][NEWLINE]任务成功率：约{1_Chance}%[NEWLINE]国际事件发生几率：约{2_Chance}%[NEWLINE]任务花费：{3_Chance} [ICON_GOLD]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TT_16">
+			<Text>
+				该任务尝试夺取目标城市的所有权
+			</Text>
+		</Row>
+
+		<!--		任务 17：中止任务		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_TITLE_17">
+			<Text>中止任务</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_BODY_17">
+			<Text>
+				取消该任务
+			</Text>
+		</Row>
+
+		<!--		任务 XX：启用通知		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_ENABLE_NOTIFICATIONS">
+			<Text>启用通知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_MISSION_ENABLE_NOTIFICATIONS_TT">
+			<Text>勾选此按钮后，每当玩家有机会发动秘密行动时，游戏就会发送通知。取消勾选将停止显示这些通知</Text>
+		</Row>
+		
+
+		<!--		侦察报告弹窗文本键		-->
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_TITLE">
+			<Text>{1_ReconReportTitle}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_HEADER">
+			<Text>{1_ReconReportHeader}</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_BUTTON">
+			<Text>知道了！</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_RECON_REPORT_TOOLTIP">
+			<Text>左键点击以关闭弹窗</Text>
+		</Row>
+
+
+		<!-- ==============================================================================================================================================	-->
+		<!--												秘密行动任务启用界面																	-->
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_TITLE">
+			<Text>秘密行动</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_MESSAGE">
+			<Text>启用 / 禁用秘密行动</Text>
+		</Row>
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_INSTRUCTIONS">
+			<Text>选择你想要启用的任务</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_CONFIRM_BUTTON">
+			<Text>确认</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_COVERT_OPS_COME_CONFIRM_BUTTON_TT">
+			<Text>点击`确认`以接受更改</Text>
+		</Row>
+
+		
+		<!-- ==============================================================================================================================================	-->
+		<!--												选择建筑界面																				-->
+
+		<Row Tag="TXT_KEY_CO_COSB_BUTTON_OK">
+			<Text>选择</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CO_COSB_BUTTON_OK_TT">
+			<Text>左键点击以选择一座建筑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CO_COSB_TITLE">
+			<Text>秘密行动：破坏建筑</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CO_COSB_MESSAGE">
+			<Text>攻击地点：{1_City}</Text>
+		</Row>
+		
+		<Row Tag="TXT_KEY_CO_COSB_MENU_CHOOSE">
+			<Text>选择一座建筑……</Text>
+		</Row>		
+
+	</Language_en_US>
+
+</GameData>
