@@ -20984,7 +20984,7 @@
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
-    <Content Include="extend\SpyEvent\Globals.lua">
+    <Content Include="extend\SpyEvent\SpyGlobals.lua">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
     </Content>

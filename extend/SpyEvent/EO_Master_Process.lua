@@ -5,7 +5,7 @@
 include("IconSupport")
 include("InstanceManager")
 
-include("Globals.lua")
+include("SpyGlobals.lua")
 include("Instantiate_Globals.lua")														-- Instantiates date from the global tables into working data stores
 include("Process_Mission_Results.lua")													-- Process the results of a CO mission
 include("Process_International_Responses.lua")											-- Determines international community responses for all covert operations

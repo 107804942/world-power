@@ -5,7 +5,7 @@ MapModData.gT = MapModData.gT or {}
 gT = MapModData.gT
 
 local gT = MapModData.gT
-local g_MissionList = gT.g_MissionList
+local g_MissionList
 
 YES = 1
 NO = 0
@@ -62,6 +62,8 @@ ContextPtr:SetInputHandler( InputMEHandler )
 
 function OnCOMEOK()																			-- Update enabled mission list, based on current status of COME popup
 	ContextPtr:SetHide(true)																-- Hide popup
+	g_MissionList = gT.g_MissionList
+	if not g_MissionList then return end
 		
 	for iDX = 1, #g_MissionList do															-- Default all missions to ENABLED in table
 		g_MissionList[iDX][ML_ENABLED] = YES
@@ -140,7 +142,6 @@ function OnCOMEOK()																			-- Update enabled mission list, based on c
 		g_MissionList[ENABLE_NOTIFICATIONS][ML_ENABLED] = YES
 	end
 
-	PrintMissionStatus()																	-- TEMP - display current mission status list
 
 end
 Controls.COME_OK:RegisterCallback(Mouse.eLClick, OnCOMEOK)
@@ -162,14 +163,4 @@ LuaEvents.RequestRefreshAdditionalInformationDropdownEntries()
 
 
 
-function PrintMissionStatus()
-	for iDX = 1, #g_MissionList do															-- Default all missions to ENABLED in table
-		local sStatus = "Enabled"
-		if g_MissionList[iDX][ML_ENABLED] == NO then sStatus = "Disabled" end
-	end
-
-	if g_MissionList[ENABLE_NOTIFICATIONS][ML_ENABLED] == YES then
-	else
-	end
-end
 
