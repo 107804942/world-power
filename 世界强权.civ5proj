@@ -369,6 +369,26 @@
         <Type>UpdateDatabase</Type>
         <FileName>extend/xml/Terrain/Towns.xml</FileName>
       </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>extend/SpyEvent/art/CovertOps_AtlasDefinitions.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>extend/SpyEvent/Update_SpyDatabase.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>extend/SpyEvent/SPY_Text.xml</FileName>
+      </Action>
+      <Action>
+        <Set>OnModActivated</Set>
+        <Type>UpdateDatabase</Type>
+        <FileName>extend/SpyEvent/SPY_Text_zh.xml</FileName>
+      </Action>
     </ModActions>
     <ModContent>
       <Content>
@@ -448,6 +468,12 @@
         <Name>CityCrime</Name>
         <Description />
         <FileName>extend/Crime/CityCrime.xml</FileName>
+      </Content>
+      <Content>
+        <Type>InGameUIAddin</Type>
+        <Name>CO Mission Enabler</Name>
+        <Description>CO Mission Enabler</Description>
+        <FileName>extend/SpyEvent/Mission_Enabler.lua</FileName>
       </Content>
     </ModContent>
     <ModProperties />
@@ -20940,7 +20966,7 @@
     </Content>
     <Content Include="extend\SpyEvent\art\CovertOps_AtlasDefinitions.xml">
       <SubType>Lua</SubType>
-      <ImportIntoVFS>True</ImportIntoVFS>
+      <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="extend\SpyEvent\art\no_gloss_16x16.dds">
       <SubType>Lua</SubType>
@@ -20957,6 +20983,58 @@
     <Content Include="extend\SpyEvent\SPY_Text.xml">
       <SubType>Lua</SubType>
       <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Globals.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Instantiate_Globals.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\EO_Master_Process.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Process_Mission_Results.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Process_AI_Mission_Results.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Process_International_Responses.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Process_INTREPs.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Process_Recon_Results.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Mission_Support_Functions.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Mission_Enabler.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Mission_Enabler.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\EspionageOverview.lua">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\EspionageOverview.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
     </Content>
     <Content Include="extend\xml\art\font.xml">
       <SubType>Lua</SubType>

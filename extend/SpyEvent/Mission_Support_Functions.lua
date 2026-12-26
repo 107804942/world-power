@@ -1,6 +1,4 @@
 -- Covert Operations Popup Functions
--- Author: sman
--- DateCreated: 12/21/17 1:21:51 PM
 --------------------------------------------------------------
 
 include("PlotMouseoverInclude.lua")
@@ -120,7 +118,6 @@ function GetBuildingInfluence(pTargetCity)													-- Returns the total infl
 	for i = 1, #g_tBuildingList do															-- Cycle through all the building types in the tBuildingList
 		if pTargetCity:GetNumBuilding(g_tBuildingList[i][1]) > 0 then						-- Does this city have this building?
 			iInfluenceCount = iInfluenceCount + g_tBuildingList[i][2]						-- If so, bump the tally by the influence amount [2]
-			--print("city has bld type: " .. g_tBuildingList[i][1] .. "  raising influence by " .. g_tBuildingList[i][2] .. "  total is now: " .. iInfluenceCount)
 		end
 	end	
 	return iInfluenceCount																	-- Return the tally as the total influence of all appropriate buildings in city
@@ -165,7 +162,6 @@ function GetUnitInfluence(pPlayer, pCity)													-- Returns the total influ
 						iUnitInfluence = iUnitInfluence - 1
 					end
 							
-					--print("Found a friendly unit. type: " .. pFoundUnit:GetName())
 				end
 			end
 		end
@@ -192,7 +188,6 @@ end
 
 function DoesPlayerHavePolicy(pPlayer, iPolicy)
 	if pPlayer:HasPolicy(iPolicy) then
-		--print("Player: " .. pPlayer:GetCivilizationShortDescription() .. " HAS policy: " .. iPolicy)
 		return true
 	end
 	return false
@@ -206,7 +201,6 @@ function GetIdeologyInfluence(pPlayer)														-- V5 addition; Autocracy is
 	if sIdeology == "Freedom" then iIdeologyInfluence = 0.80 end							-- Freedom lowers 'normal' EP 20%	
 	if sIdeology == "Autocracy" then iIdeologyInfluence = 1.20 end							-- Autocracy raises 'normal' EP 20%
 			
-	--print("GetIdeologyInfluence.  Civ: " .. pPlayer:GetCivilizationShortDescription() .. "    Coefficient: " .. iIdeologyInfluence)
 	return iIdeologyInfluence
 end
 
@@ -227,7 +221,6 @@ function GetSocialPoliciesInfluence(pPlayer)												-- V5 addition; some pol
 	if DoesPlayerHavePolicy(pPlayer, GameInfo.Policies["POLICY_MILITARY_CASTE"].ID) then iPolicyInfluence = iPolicyInfluence + .04 end	-- Having this policy raises EP
 	if DoesPlayerHavePolicy(pPlayer, GameInfo.Policies["POLICY_CITIZENSHIP"].ID) then iPolicyInfluence = iPolicyInfluence + .04 end	-- Having this policy raises EP
 		
-	--print("GetSocialPoliciesInfluence.  Civ: " .. pPlayer:GetCivilizationShortDescription() .. "    Coefficient: " .. iPolicyInfluence)
 	return iPolicyInfluence
 end
 
@@ -259,16 +252,13 @@ end
 
 
 function GetRandomCity(pPlayer, pTargetPlayer, bIsCapitalOK)								-- Returns a (semi) random city pointer in pTargetPlayer's civ; if bIsCapitalOK = false, then return any non-capital city or nil if pTargetPlayer only has 1 city
-	-- Rules: 25% of the time, will return the capital, 25% of the time it will return the largest city (by population); 50% of the time a truly random city
 	local iNumCities = pTargetPlayer:GetNumCities() or 0									-- Track total number of pTargetPlayer cities; default is 0	
 	if iNumCities < 1 then																	-- If pTargetPlayer has no cities (complete kills on?) return nil, leave early
-		--print("ERROR - GetRandomCity.  Civ: " .. pTargetPlayer:GetCivilizationShortDescription() " .. has no cities!")
 		return nil
 	end
 	
 	local sCapitalOK = "NO"
 	if bIsCapitalOK then sCapitalOK = "YES" end
-	--print("GetRandomCity.  Attacking Civ: " .. pPlayer:GetCivilizationShortDescription() .. "     Target Civ: " .. pTargetPlayer:GetCivilizationShortDescription() .. "    Is Capital a Valid City: " .. sCapitalOK)
 
 	local pCity = nil																		-- Can return nil if pTargetPlayer has no cities or capital (complete kills on); should never happen from here, due to trap at top of function! 
 	local iReturnCity = math.random(1, 100)													-- What kind of city do we return?
@@ -316,13 +306,9 @@ function GetRandomCity(pPlayer, pTargetPlayer, bIsCapitalOK)								-- Returns a
 	end
 
 	if not pCity then																		-- If no possible city has been found yet, default to the capital - if that's allowed
-		--print("GetRandomCity. Return city nil. Testing to see if OK to attack capital")
 		if bIsCapitalOK then																-- If it's OK to attack the capital with this mission, then...
-			--print("OK to attack capital, returning that city's pointer...")				
 			pCity = pTargetPlayer:GetCapitalCity()											-- Set the return city pointer to the capital city pointer
 		end
-	--else
-		--print("Target City: " .. pCity:GetName())
 	end		
 
 	return pCity																			-- Return the city pointer
@@ -362,17 +348,11 @@ function SpyInCityCheck(pPlayer, pCity)														-- Checks if a spy is locat
 					sSpyMission = Locale.ConvertTextKey(v.State) or "Unknown"				-- Get spy's mission
 					iSpyPercentComplete = v.PercentComplete or 0							-- Get spy's percent complete								
 					iSpyTurnsLeft = v.TurnsLeft or 0										-- Turns left (to establish surveillence?)
-					--print("============ >   Spy Found in " .. pCity:GetName() .. "    Owner: " .. pCity:GetOwner() .. "    Name: " .. sSpyName .. "    Rank: " .. sSpyRank .. "    Mission: " .. sSpyMission .. "    %Complete: " .. sSpyPercentComplete)
 					break																	-- Found a spy in pCity belonging to pPlayer, exit loop early
 				end			
 			end	
 		end
 	end
-	--if bSpyInCity then
-	--	print("Player: " .. pPlayer:GetCivilizationShortDescription() .. " has a spy in " .. pCity:GetName() .. " - Name: " .. sSpyName .. "    Rank: " .. iSpyRank .. "    Mission: " .. sSpyMission .. "    % Complete: " .. sSpyPercentComplete)
-	--else
-	--	print("Player: " .. pPlayer:GetCivilizationShortDescription() .. " has no spies in " .. pCity:GetName() )
-	--end
 	return bSpyInCity, sSpyName, iSpyRank, sSpyMission, iSpyPercentComplete, iSpyTurnsLeft
 end
 
@@ -421,10 +401,8 @@ function CalculateEspionagePosture(pPlayer, pCityInQuestion)								-- Returns t
 	-- Raw influence numbers: Buildings (~100) + Units (xx) + Spy (60).  With 4 units near city, the number would be: 100+12+60 = 172 (absolute max to be expected in a spectacular capital city)  Normal capital mid-game would be more like 40+6+20=66
 			
 	iEP = math.floor( (iBuildingInfluence + iUnitInfluence + iSpyInfluence) / 2 )			-- Reduce overall impact by half
-	--print("Espionage Posture, Initial. Player: " .. pPlayer:GetCivilizationShortDescription() .. "    City: " .. pCityInQuestion:GetName() .. "    Building Influence: " .. iBuildingInfluence .. "    Unit Influence: " .. iUnitInfluence .. "    Spy Influence: " .. iSpyInfluence .. "    EP (*.5): " .. iEP)
 
 	iEP = math.floor( ((iEP * iIdeologyInfluence) * iPolicyInfluence) + 0.5 )				-- Adjust the base EP by Ideology/Policies; round up
-	--print("Espionage Posture, Adjusted (rounded). iEP: " .. iEP .. "    Ideology Coeff: " .. iIdeologyInfluence .. "    Policy Coeff: " .. iPolicyInfluence)
 	
 	return iEP																				-- In a "perfect" capital, return=66; a normal mid-game capital=23
 end
@@ -449,7 +427,6 @@ function GetAICivSpymaster(pPlayer)															-- Looking for a Spymaster, ei
 			end
 		end
 	end
-	--print("==> AI Spymaster for " .. pPlayer:GetCivilizationShortDescription() .. " is " .. sSpymasterName .. " (" .. sSpymasterRank .. ")")	
 	return sSpymasterName, iSpymasterRank
 end
 
@@ -458,19 +435,15 @@ function GetUnitPurchaseCost(pPlayer, iPurchaseUnitID)										-- Returns the g
 	local pCapCity = pPlayer:GetCapitalCity()												-- Get the capital city for pPlayer 	
 	local iPlayerEra = pPlayer:GetCapitalCity()												-- Get the capital city for pPlayer 	
 	local iUnitPrice = -1																	-- Default price null
-	--local sCityName = ""																	-- Default city name null
 	if pCapCity then																		-- Of pPlayer has a capital, then...
 		iUnitPrice = pCapCity:GetUnitPurchaseCost( iPurchaseUnitID )						-- Set the purchase price as if the capital bought it
-		--sCityName = pCapCity:GetName()
 	else																					-- No capital (complete kills?), so scroll through all cities (yea, I know, waste of time...)	
 		for iLoopCity in pPlayer:Cities() do												-- Cycle through all of pPlayer's cities						
 			iUnitPrice = iLoopCity:GetUnitPurchaseCost( iPurchaseUnitID )					-- Set the purchase price as if a different city bought it (should never happen!)
-			--sCityName = iLoopCity:GetName()
 			break																			-- Terminate loop early
 		end	
 	end
 	if iUnitPrice == -1 then iUnitPrice = pPlayer:GetCurrentEra() * 125 end					-- If all else fails, give some kind of approximated cost
-	--print("City name: " .. sCityName .. "   UnitID: " .. iPurchaseUnitID .. "    Price: " .. iUnitPrice)	
 	return iUnitPrice	
 end
 
@@ -494,7 +467,6 @@ function GetMissionCost(pPlayer, iMissionNumber, pTargetPlayer, pSelectedCity)		
 	if not pPlayer:IsHuman() then iMissionCost = math.floor (iMissionCost / 3) end			-- Cut costs for AI missions in half! Change: cut to 33.33% of normal cost (sman:20180219)
 
 	if iMissionCost < 0 then iMissionCost = 0 end											-- Make sure the cost is NLT 0 - for "Gold Steal" mission (sman: 20180209)
-	--if iMissionCost < 10 then iMissionCost = 10 end											-- Make sure the cost is a non-trival (?) positive number
 	
 	return iMissionCost
 end
@@ -513,7 +485,6 @@ function GetMostLikelyAIMission (pPlayer, iCurrentEra, iTargetPlayerID)
 	local bTargetIsMinor = false															-- Target is a major civ
 	if Players[iTargetPlayerID]:IsMinorCiv() then bTargetIsMinor = true end					-- Change if target is city state
 
-	--print("Getting AI mission.  Player: " .. pPlayer:GetCivilizationShortDescription() .. "    GOH: " .. iAttackingPlayerGold)		
 
 	for iNum = 2, ABORT_MISSION-1 do														-- Cycle through all missions, "skip Conduct Recon" and "abort mission"
 
@@ -529,7 +500,6 @@ function GetMostLikelyAIMission (pPlayer, iCurrentEra, iTargetPlayerID)
 				
 					tValidMissions[#tValidMissions + 1] = { [1] = iNum, [2] = iMissionCost, [3] = g_MissionList[iNum][ML_AI_CHANCE_TO_PICK] }	-- [ML_AI_CHANCE_TO_PICK] = AI chance to pick this
 					iTotalChance = iTotalChance + g_MissionList[iNum][ML_AI_CHANCE_TO_PICK]
-					--print("iNum: " .. iNum .. "    Mission: " .. g_MissionList[iNum][ML_MISSION_NAME].. "    Cost: " .. iMissionCost .. "    Chance: " .. g_MissionList[iNum][ML_AI_CHANCE_TO_PICK] .. "    Total Chance: " .. iTotalChance)									
 				end
 			end
 		end
@@ -543,7 +513,6 @@ function GetMostLikelyAIMission (pPlayer, iCurrentEra, iTargetPlayerID)
 		if #tValidMissions > 1 then															-- If there are more than 1 possible missions, then loop through them all		
 			local iRunningPercentTally = 0													-- Zero out the total chance evaluated so far
 			local iChanceResult = math.random(1, iTotalChance)								-- What is the chance for a mission?
-			--print("iChanceResult: " .. iChanceResult)
 			
 			for idx = 1, #tValidMissions do													-- Look through all valid missions
 				iRunningPercentTally = iRunningPercentTally + tValidMissions[idx][3]		-- Add chance of this mission (idx) to the total chances so far; [3] is AI percent chance of this mission
@@ -556,7 +525,6 @@ function GetMostLikelyAIMission (pPlayer, iCurrentEra, iTargetPlayerID)
 
 		iSelectedMission = tValidMissions[iCorrectIndex][1]									-- Set return mission to the proper idx value
 		iSelectedMissionCost = tValidMissions[iCorrectIndex][2]								-- Set mission cost to the proper idx value
-		--print("Correct index: " .. iCorrectIndex .. "    Select mission: " .. iSelectedMission .. "    Cost: " .. iSelectedMissionCost)											
 		
 	else																					-- No mission was "properly" selected, so let's go random		
 		local iMissionLevel = 1																-- Default random mission level is 1	(sman:20180211)
@@ -570,7 +538,6 @@ function GetMostLikelyAIMission (pPlayer, iCurrentEra, iTargetPlayerID)
 			iRandom = YES																	-- Test variable to flag that the assigned mission was random, not selected
 		end
 	end
-	--print("AI Mission.  Player: " .. pPlayer:GetID() .. "    Mission: " .. iSelectedMission .. "    Cost: " .. iSelectedMissionCost .. "   Randomized? " .. iRandom)
 	return iSelectedMission, iSelectedMissionCost
 end
 
@@ -586,14 +553,12 @@ function GetRandomGreatPerson(pTargetCity)													-- Returns a GP unitID or
     		local pFoundUnit = pWorkingPlot:GetUnit(i)										-- Get unit(i) pointer
 			if (pFoundUnit:GetOwner() == iTargetCivID) and (pFoundUnit:IsGreatPerson()) then	-- If unit owner is the same as pPlayer (i.e. friendly unit), then								
 				tGreatPersonList[#tGreatPersonList + 1] = pFoundUnit:GetID()
-				--print("Adding GP: " .. pFoundUnit:GetName() .. "   Number: " .. #tGreatPersonList .. "    UnitID: " .. tGreatPersonList[#tGreatPersonList])
 			end
 		end
 	end	
 	if #tGreatPersonList > 0 then															-- If at least 1 GP is found, then...
 		iLuckyGP = tGreatPersonList[math.random(1, #tGreatPersonList)]						-- Randomly select any GP from the table
 	end	
-	--print("Lucky GP ID: " .. iLuckyGP)
 	return iLuckyGP
 end
 
@@ -610,14 +575,12 @@ function GetRandomUnit(pTargetCity)															-- Returns a unitID of a rando
     		local pFoundUnit = pWorkingPlot:GetUnit(i)										-- Get unit(i) pointer
 			if (pFoundUnit:GetOwner() == iTargetCivID) and (not pFoundUnit:IsGreatPerson()) then	-- If unit owner is the same as pPlayer (i.e. friendly unit), then								
 				tUnitList[#tUnitList + 1] = pFoundUnit:GetID()								-- Save the unitID in the table
-				--print("Adding unit: " .. pFoundUnit:GetName() .. "   Index: " .. #tUnitList .. "    UnitID: " .. tUnitList[#tUnitList])
 			end
 		end
 	end	
 	if #tUnitList > 0 then																	-- At lease 1 unit was found...
 		iLuckyUnit = tUnitList[math.random(1, #tUnitList)]
 	end	
-	--print("Luck unitID: " .. iLuckyUnit)
 	return iLuckyUnit																		-- Returning the unitID or -1
 end
 
@@ -635,7 +598,6 @@ function GetRandomByLevelMission(iMissionLevel, bTargetIsMinor)								-- Return
 				if (bTargetIsMinor and bMissionValidCityState) or (not bTargetIsMinor) then	-- Only add mission if target isn't city state or (is city state and mission is valid vs. city states)				
 			
 					tValidMissionList[#tValidMissionList + 1] = iNum							-- [ML_AI_CHANCE_TO_PICK] = AI chance to pick this				
-					--print("Adding random mission.  iNum: " .. iNum .. "    Mission: " .. g_MissionList[iNum][ML_MISSION_NAME])				
 				end			
 			end
 		end
@@ -643,7 +605,6 @@ function GetRandomByLevelMission(iMissionLevel, bTargetIsMinor)								-- Return
 	if #tValidMissionList > 0 then															-- At lease 1 unit was found...
 		iRandomMission = tValidMissionList[math.random(1, #tValidMissionList)]
 	end
-	--print("Random mission: " .. iRandomMission)
 	return iRandomMission	
 end
 
@@ -657,7 +618,6 @@ function SetNukeSuitcaseDamage(pTargetCity, bIsFalloutShelter)								-- Sets fa
 		iUpperBound = 50 
 		iLowerBound = 25
 	end									
-	--print("Assigning Suitcase Nuke damage to " .. pTargetCity:GetName() .. "    Upper Bound: " .. iUpperBound .. "    Lower Bound: " .. iLowerBound)		
 	local iPlotX = pTargetCity:GetX()
 	local iPlotY = pTargetCity:GetY()
 	for iDX = -2, 2 do
@@ -669,7 +629,6 @@ function SetNukeSuitcaseDamage(pTargetCity, bIsFalloutShelter)								-- Sets fa
 					if math.random(1, 100) < 20 then										-- Only 20% chance of fallout
 						pWorkingPlot:SetFeatureType(FeatureTypes.FEATURE_FALLOUT, -1)
 						iNumTilesDamaged = iNumTilesDamaged + 1
-						--print("Fallout on plot " .. pWorkingPlot:GetX() .. " / " .. pWorkingPlot:GetY() .. "    Total tiles damaged: " .. iNumTilesDamaged)
 					end
 				end
 				-- ==== Process unit damage
@@ -679,25 +638,19 @@ function SetNukeSuitcaseDamage(pTargetCity, bIsFalloutShelter)								-- Sets fa
 					local iUnitDamage = pFoundUnit:GetDamage() + math.random(iLowerBound, iUpperBound)
 					pFoundUnit:SetDamage(iUnitDamage)
 					if iUnitDamage >= pFoundUnit:GetMaxHitPoints() then iNumUnitsKilled = iNumUnitsKilled + 1 end
-					--print("Unit: " .. pFoundUnit:GetName() .. "   New damage: " .. iUnitDamage .. "    Total #units killed: " .. iNumUnitsKilled)									
 				end	
 			end
 		end
 	end
-	--print("#Tiles Damaged: " .. iNumTilesDamaged .. "    #Units Killed: " .. iNumUnitsKilled)
 	return iNumTilesDamaged, iNumUnitsKilled	
 end
 
 
---bIsGreatPersonNear = 
 --function IsGreatPersonNear(pTargetCity, pTargetPlayer)
---end
 
 
---bIsUraniumAvailable = 
 function FreeUraniumCount(pPlayer)
 	local iFreeUraniumCount = pPlayer:GetNumResourceAvailable(RESOURCE_URANIUM_ID, true) or 0		-- Boolean = include imports
-	--print("Player: " .. pPlayer:GetCivilizationShortDescription() .. " has " .. iFreeUraniumCount .. " free Uranium resources available")
 	return iFreeUraniumCount
 end
 
@@ -718,12 +671,10 @@ function IsTreatyInPlace(pPlayer, pTargetPlayer)											-- Determines if both
 				deal:ResetIterator()
 				local itemType, duration, finalTurn, data1, data2, data3, flag1, fromPlayer = deal:GetNextItem()
 
-				print("Active deal.  Active Player: " .. pPlayer:GetCivilizationShortDescription() .. "    Target Player: " .. pTargetPlayer:GetCivilizationShortDescription() .. "    Tradeable Item: " .. itemType)
 
 				while(itemType ~= nil) do
 					if (itemType == TradeableItems.TRADE_ITEM_PEACE_TREATY) then
 						bTIP = true
-						print("Peace Treaty Match!")
 						--break
 						return bTIP						
 					end
@@ -779,7 +730,6 @@ function BuildMissionMenu(pPlayer, pTargetCity)												-- Returns a table of
 			
 			--ML_TREATY_ENABLED
 			-- === Qualify the mission based on city:  Yes for all missions on a normal city; check for Capital or City State eligible missions
-			--if  (not bSelectedCityIsCapital) or													-- For non-capital cities, all missions valid, then...	
 			if ( bIsTreatyInPlace and (g_MissionList[iNum][ML_TREATY_ENABLED] == YES) ) or	-- (If a treaty is in place and this mission is allowed under treaty) or 
 					(not bIsTreatyInPlace) then												-- (If there is no treaty in place), then...
 				
@@ -790,7 +740,6 @@ function BuildMissionMenu(pPlayer, pTargetCity)												-- Returns a table of
 					
 					-- === Qualify individual missions: Most missions will become qualified by default later on - in this IF's "else"
 					local bIsMissionValid = false												-- Assume the mission isn't valid unless changed later								
-					--local iMissionCost = GetMissionCost(pPlayer, iNum, pTargetPlayer, pTargetCity)
 				
 
 					-- === Missions with specific requirements	=================================================================================
@@ -839,7 +788,6 @@ function BuildMissionMenu(pPlayer, pTargetCity)												-- Returns a table of
 			end
 		end
 	end
-	--print("BuildMissionTable.  Player: " .. pPlayer:GetCivilizationShortDescription()  .. "    Target City: " .. pTargetCity:GetName() .. "    Number of missions: " .. #tMissionTable)
 	return tMissionTable
 end
 
@@ -849,7 +797,6 @@ end
 function NumValidMissionsWorldwide(pPlayer)													-- Returns Number of missions available worldwide (in foreign cities); non-ABORT missions, that is
 																							-- Used to determine if Notification should be displayed or not, even if pPlayer is eligible for a mission
 																							-- For human player only
-	--local bAnyMissionsAnywhere = false														-- Default return is false
 	local iTotalMissionCount = 0
 
 	local tSpyInfo = pPlayer:GetEspionageSpies()									-- Get Spy Table data for pPlayer	
@@ -861,13 +808,11 @@ function NumValidMissionsWorldwide(pPlayer)													-- Returns Number of mis
 			if ( (pTempCity ~= nil) and (pPlayer:GetID() ~= pTempCity:GetOwner()) and (IsSpyEstablished(pPlayer, pTempCity)) ) then	-- City must be valid and foreign and spy is established
 				local tTempMissionTable = BuildMissionMenu(pPlayer, pTempCity)				-- How many missions can this spy perform?
 				if #tTempMissionTable > 1 then
-					--print("City: " .. pTempCity:GetName() .. "    Found " .. (#tTempMissionTable - 1) .. " possible missions available")
 					iTotalMissionCount = iTotalMissionCount + (#tTempMissionTable - 1)		-- Tally number of non-ABORT missions					
 				end
 			end
 		end					
 	end
-	--print("Player: " .. pPlayer:GetCivilizationShortDescription() .. " has " .. iTotalMissionCount .. " worldwide missions possible")
 	return iTotalMissionCount
 end
 
@@ -879,7 +824,6 @@ function IsSpyEstablished(pPlayer, pTargetCity)
 
 	local bSpyInCity, sSpyName, iSpyRank, sSpyMission, iSpyPercentComplete, iSpyTurnsLeft = SpyInCityCheck(pPlayer, pTargetCity)	-- Check to see if friendly spy is in pTargetCity
 
-	--print("IsSpyEstablished. City: " .. pTargetCity:GetName() .. "    Name: " .. sSpyName .. "   Mission/State: " .. sSpyMission .. "    Turns Left: " .. iSpyTurnsLeft)
 	
 	if (sSpyMission == Locale.Lookup("TXT_KEY_SPY_STATE_SURVEILLANCE") and iSpyTurnsLeft < 0) then
 		sAgentActivity = Locale.Lookup("TXT_KEY_SPY_STATE_ESTABLISHED_SURVEILLANCE")
@@ -894,9 +838,7 @@ function IsSpyEstablished(pPlayer, pTargetCity)
 				(sAgentActivity == Locale.Lookup("TXT_KEY_SPY_STATE_ESTABLISHED_SURVEILLANCE_PROGRESS_BAR")) then	-- Spy has no techs to steal
 			
 		bIsSpyEstablished = true
-		--print("Spy IS established in " .. pTargetCity:GetName())
 	else
-		--print("Spy IS NOT established in " .. pTargetCity:GetName())
 	end
 
 	return bIsSpyEstablished
@@ -910,17 +852,4 @@ function UpdateMissionStats(iMission, iMissionResult)											-- Increment mis
 	elseif iMissionResult == PREVENTED then														-- If mission was prevented, then...
 		g_MissionList[iMission][ML_NUM_PREVENTS] = g_MissionList[iMission][ML_NUM_PREVENTS] + 1	-- Increment count of prevented missions
 	end		
-	--print("Adjusting mission stats.  Adding +1 to " .. g_MissionList[iMission][ML_MISSION_NAME] .. " mission count.    Mission Result: " .. iMissionResult)
-end
-
-
-
-
-
-
-
-
-function SleepInSeconds(iSeconds)
-  local ntime = os.time() + iSeconds
-  repeat until os.time() > ntime
 end

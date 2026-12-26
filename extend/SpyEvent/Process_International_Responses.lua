@@ -1,6 +1,4 @@
 -- Process_International_Response.lua
--- Author: sman
--- DateCreated: 01/08/18 9:19:38 AM
 --------------------------------------------------------------
 
 -- =================================================================================================================================
@@ -16,10 +14,8 @@ RESPONSE_WAR_WITH_ALLIES = 6																--  5%
 RESPONSE_WAR_PERMANENT = 7																	--  1%
 RESPONSE_WAR_GLOBAL = 8																		--  4%
 
---g_tIncidenceResponse = {  [RESPONSE_MUTED] = 1, [RESPONSE_MINOR] = 10, [RESPONSE_DENOUNCE] = 20, [RESPONSE_DENOUNCE_WITH_ALLIES] = 50, [RESPONSE_WAR] = 60, 
 --							[RESPONSE_WAR_WITH_ALLIES] = 75, [RESPONSE_WAR_PERMANENT] = 80, [RESPONSE_WAR_GLOBAL] = 95	}
 -- v5
---g_tIncidenceResponse = {	[RESPONSE_MUTED] = 1, [RESPONSE_MINOR] = 20, [RESPONSE_DENOUNCE] = 40, [RESPONSE_DENOUNCE_WITH_ALLIES] = 72, [RESPONSE_WAR] = 82, 
 --							[RESPONSE_WAR_WITH_ALLIES] = 92, [RESPONSE_WAR_PERMANENT] = 96, [RESPONSE_WAR_GLOBAL] = 97	}
 
 g_tIncidenceResponse = {	[RESPONSE_MUTED] = 1, [RESPONSE_MINOR] = 35, [RESPONSE_DENOUNCE] = 60, [RESPONSE_DENOUNCE_WITH_ALLIES] = 70, [RESPONSE_WAR] = 75, 
@@ -32,8 +28,6 @@ g_iGlobalWarResponseProbability = 25														-- Percent chance any civ will
 g_iMinimumChanceOfIncident = 1																-- Percent chance floor of any response for any mission
 
 --TEMP
---g_iAlliedReponseProbability = 88															-- Percent chance allies will denounce or declare war as a response to an incident
---g_iGlobalWarResponseProbability = 77														-- Percent chance any civ will declare war as a result of an incident when RESPONSE_WAR_GLOBAL is selected
 
 
 -- =================================================================================================================================
@@ -58,7 +52,6 @@ function GetIncidentOutcome(iMissionNumber, pAttackingPlayer, pTargetPlayer, pTa
 		if iIncidentChance < iAdjustedIncidentChance then									-- Did mission cause Incident?  Based on chance for specific mission
 			iIncidentResult = YES															-- Change default return value 
 		end
-		--print("====> Incident Results: " .. iIncidentResult .. "    Basic chance of incident: " .. g_MissionList[iMissionNumber][ML_CHANCE_INCIDENT] .. "    Attack EP: " .. iAttackerEspionagePosture .. "    Defense EP: " .. iDefenderEspionagePosture .. "    IadjIncChance: " .. iAdjustedIncidentChance .. "    Incident Chance: " .. iIncidentChance)
 	end	
 	return iIncidentResult
 end
@@ -68,7 +61,6 @@ function GetResponseSeverity(iMissionNumber, iMissionResult, pTargetPlayer, iInc
 	local iSeverityIDX = 0																	-- Return value, default to 0
 	local iMissionLevel = g_MissionList[iMissionNumber][ML_MISSION_LEVEL] or 1				-- Level of the attack
 	local iResponseSeverity = math.random(1, 100)											-- Just how severe is the aftermath?								
-	--print ("Unadjusted Incident Severity: " .. iResponseSeverity)
 
 	-- Adjust to the severity based on mission level.  The higher level the mission, the higher the chance for a more serious response - these stack on top of normal severity number!
 	-- Unsuccessful range: L1=1..5, L2=2..10, L3=3..15, L4=4..20, L5=5..25;   successful range: L1=5..10, L2=10..20, L3=15..25, L4=20..30, L5=25..50
@@ -80,7 +72,6 @@ function GetResponseSeverity(iMissionNumber, iMissionResult, pTargetPlayer, iInc
 	end		
 	local iSeverityAdjustment = math.random(iMissionLevel * iLowerBound, iMissionLevel * iUpperBound)	-- CO ML_MISSION_LEVEL (1..5)
 	iResponseSeverity = iResponseSeverity + iSeverityAdjustment
-	--print ("Adjusted Incident Severity: " .. iResponseSeverity .. "    Mission Level: " .. iMissionLevel .. "    Incident Result: " .. iIncidentResult)		
 	
 	if iIncidentResult == ATWAR then														-- Parties were already at war, so no need to Denounce/DoW again...
 		iResponseSeverity = 15																-- Safe number, in the middle of the RESPONSE_MINOR range
@@ -93,7 +84,6 @@ function GetResponseSeverity(iMissionNumber, iMissionResult, pTargetPlayer, iInc
 			break																			-- Terminate the loop early, we've found what we're looking for
 		end
 	end			
-	--print("Incident Severity.  Working Severity: " .. iResponseSeverity .. "    Severity: " .. g_sIncidentName[iSeverityIDX] .. "   Upperbound: " .. iUpperBound .. "   Severity Adjust, based on mission level: " .. iSeverityAdjustment)				
 	
 	if iSeverityIDX == RESPONSE_WAR_GLOBAL then												-- Adjust most Global Wars to War, War with Allies, perma War
 		local iTempAdjust = math.random(1, 100)												-- The chance for GW is supposed to be only 3%, 		
@@ -114,10 +104,8 @@ function GetResponseSeverity(iMissionNumber, iMissionResult, pTargetPlayer, iInc
 		if iSeverityIDX == RESPONSE_DENOUNCE_WITH_ALLIES then iSeverityIDX = RESPONSE_WAR end
 		if iSeverityIDX == RESPONSE_WAR_PERMANENT then iSeverityIDX = RESPONSE_WAR end
 		if iSeverityIDX == RESPONSE_WAR_GLOBAL then iSeverityIDX = RESPONSE_WAR end
-		--print("City State target.  iSeverityIDX changes from " .. iOldSeverityIDX .. " to " .. iSeverityIDX)	
 	end
 	
-	--print("Incident Severity.  Final Severity: " .. iResponseSeverity .. "    Severity: " .. g_sIncidentName[iSeverityIDX] )				
 	g_IncidentStats[iSeverityIDX] = g_IncidentStats[iSeverityIDX] + 1
 	return iSeverityIDX
 end
@@ -139,7 +127,6 @@ function GetRespondingCivTable(iMissionNumber, pAttackingPlayer, pTargetPlayer, 
 	local tRespondingCivs = {}																-- Table holding playerIDs of those responding
 	local iTargetPlayerID = pTargetPlayer:GetID()											-- Get the target civ's team ID
 	local iTargetCivResponseProbability = (g_MissionList[iMissionNumber][ML_MISSION_LEVEL] * 15) + 15	-- Mission levels: 1=30%, 2=45%, 3=60%, 4=75%, 5=90%
-	--print("GRT. Severity: " .. g_sIncidentName[iSeverityIDX] .. "   Attacker: " .. pAttackingPlayer:GetCivilizationShortDescription() .. "    Defender: " .. pTargetPlayer:GetCivilizationShortDescription())
 			
 	for idx = 1, GameDefines.MAX_CIV_PLAYERS-1, 1 do										-- Loop through all AI players (skip human = 0, barbs trapped later)				
 		local bDoResponse = false															-- Default to false		
@@ -178,7 +165,6 @@ function GetRespondingCivTable(iMissionNumber, pAttackingPlayer, pTargetPlayer, 
 				end
 			end
 			if bDoResponse then																	-- If any of the tests worked, add to response table						
-				--print("Adding civ " .. pTempPlayer:GetCivilizationShortDescription() .. " to the response table")
 				tRespondingCivs[#tRespondingCivs + 1] = idx
 			end
 		end
@@ -240,32 +226,6 @@ function ProcessDomesticTurmoil(pAttackingPlayer, iSeverityIDX, iIncidentResult)
 	return sReturnString
 end
 
---[[
-function OnCOGetAttackDefendModifier(ePlayer1, ePlayer2) --swapped the arguments as this will inflict a modifier from the defender to the attacker (assuming that's what you want ofc)
-	--print("Inside OGADM!  GT: " .. Game.GetGameTurn() .. "    ePlayer1: " .. ePlayer1 .. "    ePlayer2: " .. ePlayer2 .. "   Return val: " .. g_Diplomacy_Adjustment[ePlayer1][ePlayer2])
-	return g_Diplomacy_Adjustment[ePlayer1][ePlayer2]
-end
-GameEvents.GetScenarioDiploModifier1.Add(OnCOGetAttackDefendModifier)
-
-
-function AdjustDiplomaticRelations(pAttackingPlayer, pTargetPlayer, iMissionNumber, iSeverityIDX)
-	if iSeverityIDX == RESPONSE_MUTED then return end										-- No diplo adjustments for response #1
-	local iMissionLevel = g_MissionList[iMissionNumber][ML_MISSION_LEVEL] or 3				-- Get mission level used against target
-	local iAttackerID = pAttackingPlayer:GetID()
-	local iAdjustment = math.floor(( iMissionLevel * -20 )	/ (10 - iSeverityIDX ))			-- Based on Level/Severity: L1/Severity 1 = -2,  L5/Severity 8 =-50
-	
-	if pTargetPlayer:IsMinorCiv() then														-- Adjust diplo modifier for a City State target		
-		local iOldRelationship = pTargetPlayer:GetMinorCivFriendshipLevelWithMajor(iAttackerID)
-		pTargetPlayer:ChangeMinorCivFriendshipWithMajor(iAttackerID, iAdjustment)
-		local iNewRelationsip = pTargetPlayer:GetMinorCivFriendshipLevelWithMajor(iAttackerID)
-		--print("Adjusting City State relationship betweeen " .. pTargetPlayer:GetCivilizationShortDescription() .. " and " .. pAttackingPlayer:GetCivilizationShortDescription() .. "   Was: " .. iOldRelationship .. "   Now is: " .. iNewRelationsip .. "    Adjustment: " .. iAdjustment)
-	else																					-- Adjust diplo modifier for a Major Civ target
-		g_Diplomacy_Adjustment[pAttackingPlayer:GetID()][pTargetPlayer:GetID()] = g_Diplomacy_Adjustment[pAttackingPlayer:GetID()][pTargetPlayer:GetID()] + (iAdjustment * -1)	-- Set modifier with positive value, as this means "bad" in the game's diplo system
-		g_Diplomacy_Adjustment[pTargetPlayer:GetID()][pAttackingPlayer:GetID()] = g_Diplomacy_Adjustment[pTargetPlayer:GetID()][pAttackingPlayer:GetID()] + (iAdjustment * -1)
-		--print("Adjusting betweeen " .. pTargetPlayer:GetCivilizationShortDescription() .. " and " .. pAttackingPlayer:GetCivilizationShortDescription() .. "   Adjustment: " .. iAdjustment * -1)
-	end
-end
-]]--
 
 -- =============================================================================================================================================
 --		Main Function
@@ -274,8 +234,6 @@ function ProcessMissionResponses(tMissionResultData, iMissionNumber, pAttackingP
 	local iIncidentResult = NO																-- Default response is NO
 	local sResultMessage = ""																-- Clear the response message
 
-	--print("=====================================================================================================================")  
-	--print("===============  Processing new mission: " .. g_MissionList[iMissionNumber][ML_MISSION_NAME] .. "   Atk: " .. pAttackingPlayer:GetCivilizationShortDescription() .. "    Def: " .. pTargetPlayer:GetCivilizationShortDescription())
 		
 	iIncidentResult = GetIncidentOutcome(iMissionNumber, pAttackingPlayer, pTargetPlayer, pTargetCity)	-- Determine response YES/NO
 
@@ -297,7 +255,6 @@ function ProcessMissionResponses(tMissionResultData, iMissionNumber, pAttackingP
 		local sDomesticResponse = ProcessDomesticTurmoil(pAttackingPlayer, iSeverityIDX, iIncidentResult)	-- Check for domestic response
 		sResultMessage = sResultMessage .. sDomesticResponse
 
-		--AdjustDiplomaticRelations(pAttackingPlayer, pTargetPlayer, iMissionNumber, iSeverityIDX)	-- Removed 20190406 (sman) - just doesn't work...
 
 	else																					-- Result == NO
 		sResultMessage = ProcessLimitedResponse(pAttackingPlayer)							-- If there was no response to the mission, add a generic response

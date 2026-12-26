@@ -1,6 +1,4 @@
 -- Covert Operations Globals
--- Author: sman
--- DateCreated: 02/05/18 07:51:38 AM
 --------------------------------------------------------------
 
 -- =================================================================================
@@ -10,56 +8,37 @@ function SetUpGlobals ()
 	
 	-- ========================================================================================================================
 	-- Chance to Launch Covert Op: based on game difficulty and speed
-	--		Handicap:  1=Chieftain, 2=Warlord, 3=Prince, 4=King, 5=Emperor, 6=Immortal, 7=Deity
 	--		Game Speed: 0=Marathon, 1=Epic, 2=Standard, 3=Quick			
 		
 	g_iAI_ChanceToLaunch = 	(g_iHandicap * 5) + (g_iGameSpeed * 5) + 10						-- Deity/Quick = 50%, Imp/Epic=34%, King/Std=34%, Chief/Marathon=14%
 	g_iHuman_ChanceToLaunch = (g_iHandicap * 5) + (g_iGameSpeed * 5)						-- Deity/Quick = 40%, Imp/Epic=24%, King/Std=24%, Chief/Marathon=4% (bumped later)
 	
 	if g_iAI_ChanceToLaunch < 10 then g_iAI_ChanceToLaunch = 10 end							-- Ensure at least a 10% chance for AI mission - tests added in case a different mod adds different eras/gamespeeds
-	--if g_iAI_ChanceToLaunch > 50 then g_iAI_ChanceToLaunch = 50 end							-- Ensure max 50% chance for AI mission
 	if g_iHuman_ChanceToLaunch < 10 then g_iHuman_ChanceToLaunch = 10 end					-- Ensure at least a 10% chance for human mission
-	--if g_iHuman_ChanceToLaunch > 50 then g_iHuman_ChanceToLaunch = 50 end					-- Ensure max 50% chance for human mission
 
 	-- TEMP ADJUSTMENT AREA	===================================================================================================
-	--g_iHuman_ChanceToLaunch = 99															-- Reserved area where changes are made to force/test specific game mechanics
 	--Players[0]:ChangeNumResourceTotal(RESOURCE_URANIUM_ID, 10)								-- Be sure to disable in final mod versions!
 
-	--g_iAI_ChanceToLaunch = g_iAI_ChanceToLaunch  * 3
-	--g_iHuman_ChanceToLaunch = g_iHuman_ChanceToLaunch * 1.5
 
 	-- END OF TEMP PADJUSTMENT AREA	==========================================================================================
 
-	--print("Human Chance to Launch: " .. g_iHuman_ChanceToLaunch .. "    AI Chance to Launch: " .. g_iAI_ChanceToLaunch)
 		
 	-- ========================================================================================================================
 	-- AI Open Mission limit: based on game difficulty
-	-- Deity=4, Immortal=4, Emperor=3, King=3, Prince=2, Warlord=2, Chieftain=1
 
 	g_Open_Mission_Limit = math.floor( (g_iHandicap / 2 ) + 1 )								
 	if g_Open_Mission_Limit > 5 then g_Open_Mission_Limit = 5 end							-- Add upper bound, in case another mod adds a new difficulty
 	if g_Open_Mission_Limit < 1 then g_Open_Mission_Limit = 1 end							-- Add lower bound, in case another mod adds a new difficulty
-	--print("AI Open Mission Limit: " .. g_Open_Mission_Limit)		
 	
 	-- ========================================================================================================================
 	-- Set up diplomacy modifiers - used later to inject CO results into the in-game diplomacy system
 	
-	--for i = 0, GameDefines.MAX_PLAYERS-1,1 do
-		--for j = 0, GameDefines.MAX_PLAYERS-1,1 do
-		--	local pPlayer = Players[i]
-		--	local pOtherPlayer = Players[j]
 			
-		--	if pPlayer and pOtherPlayer and pPlayer:IsEverAlive() and pOtherPlayer:IsEverAlive() and 
 		--			not pPlayer:IsMinorCiv() and not pOtherPlayer:IsMinorCiv() and 
 		--			not pPlayer:IsBarbarian() and not pOtherPlayer:IsBarbarian() then
 
-		--		if g_Diplomacy_Adjustment[i] == nil then
 		--			g_Diplomacy_Adjustment[i] = {}
-		--		end
 		--		g_Diplomacy_Adjustment[i][j] = 0
-		--	end
-		--end
-  -- end
 
 end
 Events.SequenceGameInitComplete.Add( SetUpGlobals )
@@ -67,7 +46,6 @@ Events.SequenceGameInitComplete.Add( SetUpGlobals )
 
 function PopulateLeaderStats()																-- Populate global table g_Leader_Stats at game start
 	-- Add adjustments for leader stats: VictoryCompetitiveness, Boldness, Warmongerhate, Meanness; Major biases: MAJOR_CIV_APPROACH_WAR, MAJOR_CIV_APPROACH_AFRAID; Flavors: FLAVOR_ESPIONAGE, FLAVOR_OFFENSE, FLAVOR_DEFENSE
-	--g_Starting_Game_Turn = Game.GetGameTurn()												-- Saves the initial game turn - in case this is a loaded save game; IOW: if the value isn't 0, then this is a loaded savegame		
 
 	for iPlayer=1, GameDefines.MAX_MAJOR_CIVS-1 do											-- Cycle through all major (non-human) players - Get all civs, even ones no longer in the game (for savegames) - in case of resurrection		
 		local iLeaderType = Players[iPlayer]:GetLeaderType()								-- Grab Leader data from 3 sources: Leader definition file, Leader_MajorCivApproachBiases, and Leader_Flavors

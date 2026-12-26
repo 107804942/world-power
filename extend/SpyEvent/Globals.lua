@@ -1,6 +1,4 @@
 -- Covert Operations Globals
--- Author: sman
--- DateCreated: 12/21/17 12:58:48 PM
 --------------------------------------------------------------
 
 
@@ -150,7 +148,6 @@ g_sIncidentName = { [1]="Muted", [2]="Minor", [3]="Denounce", [4]="Denounce with
 g_IncidentStats = { [1]=0, [2]=0, [3]=0, [4]=0, [5]=0, [6]=0, [7]=0, [8]=0, [9]=0, [10]=0 }				-- Stats for Incidents
 
 
---g_Diplomacy_Adjustment = {}
 
 -- =================================================================================================================================
 --		Buildings Influence global data  - building constants are the building ID
@@ -192,10 +189,7 @@ g_tBuildingList = {	[1] = { BUILDING_BARRACKS, 2 }, [2] = { BUILDING_KREPOST, 2 
 -- =================================================================================================================================
 --		Rebel unit spawn data  - used to determine appropriate unit to spawn based on target civ's Era
 
---WARRIOR_ID = GameInfoTypes.UNIT_WARRIOR														-- Ancient "standard" infantry unit
---SWORDSMAN_ID = GameInfoTypes.SWORDSMAN														-- Classical unit
 SPEARMAN_ID = GameInfoTypes.UNIT_SPEARMAN													-- Classical "standard" infantry unit
---LONGSWORDSMAN_ID = GameInfoTypes.UNIT_LONGSWORDSMAN											-- Medieval unit
 PIKEMAN_ID = GameInfoTypes.UNIT_PIKEMAN														-- Medieval "standard" rebel unit
 MUSKETMAN_ID = GameInfoTypes.UNIT_MUSKETMAN													-- Renaissance "standard" rebel unit
 RIFLEMAN_ID = GameInfoTypes.UNIT_RIFLEMAN													-- Industrial "standard" rebel unit

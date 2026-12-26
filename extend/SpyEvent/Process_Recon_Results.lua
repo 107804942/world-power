@@ -1,13 +1,10 @@
 -- Process_Recon_Results.lua
--- Author: sman
--- DateCreated: 12/27/17 12:28:51 PM
 --------------------------------------------------------------
 
 -- ===============================================================================================
 --		Globals
 
 g_iLocalReportChance = 67																	-- Percent chance the report will use the g_tCityReconPercentages table
-																							-- if random 1..100 is greater than this chance, a g_tCivReconPercentages report will be made 
 
 g_tCityReconPercentages = { [1] = { "Local Unit Count",				 1},					-- Function will generate a random number from 1 to 100
 							[2] = { "Local Gold Production",		11},					-- The number generated will determine which of these reports will be created
@@ -110,8 +107,14 @@ function AdjustCount(iNumber, iReliabiltyIDX, bIsMinusOK)									-- Adjusts "iN
 	if iAdjustment < 1 then iAdjustment = 1 end												-- If the adjustment is < 1, make it 1; always want some variety possible in these numbers
 	iNewNumber = math.random(iNumber - iAdjustment, iNumber + iAdjustment)					-- Adjust the return value randomly from (number-adjustment) to (number+adjustment)
 	if (bIsMinusOK == false) and (iNewNumber < 0) then iNewNumber = 0 end					-- If it's NOT OK to have negative numbers, ensure the return value is no lower than 0
-	--print("AdjustCount.  Reliability Index: " .. iReliabiltyIDX .. "   Old #: " .. iNumber .. "   New #: " .. iNewNumber)
 	return iNewNumber																		-- Return the adjusted number
+end
+
+function CalcScorePercentage(iPart, iTotal)
+	if (not iTotal) or (iTotal == 0) or (not iPart) then
+		return 0
+	end
+	return math.floor((iPart / iTotal) * 100)
 end
 
 function GenerateGameDate()
@@ -148,13 +151,8 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 
 	local sReportDate = GenerateGameDate()													-- Generate random date to include in report, based on game turn
 
-	--local sMessageLength = "------------------------------------------------------------------------------"	-- Various settings to formate the report
 	local sMessageLength = "[NEWLINE]"	-- Various settings to formate the report
 	--
-	--local sReconHeader = "Intelligence from your agents near " .. pTargetCity:GetName()		-- Default header (city state mostly)
-	--if (not pTargetPlayer:IsMinorCiv()) and (not pTargetPlayer:IsBarbarian()) then			-- If target civ isn't city state and not barb, then...
-	--	sReconHeader = "Intelligence concerning the " .. sTargetPlayerAdjective .. " from your agents near " .. pTargetCity:GetName()	-- Assign the major civ header
-	--end
 	
 	local sReconHeader = ""	
 	local sReconReport = Locale.ConvertTextKey("TXT_KEY_CO_R_REPORTING_SPY", sReportingAgentName, sSpyRank) .. "[NEWLINE]"
@@ -487,7 +485,6 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			end			
 
 		-- ======================		Report:	Wonder progress?	=========================
-		--elseif iReconReportIDX == 8 then
 
 		-- ======================		Report:	Number of wonders already built anywhere	=========================
 		elseif iReconReportIDX == 9 then
@@ -646,7 +643,7 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_COST_SUMMARY", sTargetPlayerShortDescription, iTargetBuildingCost, sActivePlayerShortDescription, iActivePlayerBuildingCost)
 		
 		-- ======================		Report:	Score: land	=========================
-		elseif iReconReportIDX == 24 then				
+		elseif (iReconReportIDX == 24) or (iReconReportIDX == 25) then				
 			local iActivePlayerScore = Players[Game.GetActivePlayer()]:GetScore()			-- Get active player total score
 			local iTargetPlayerScore = pTargetPlayer:GetScore()								-- Get target player total score
 
@@ -654,35 +651,16 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iTargetPlayerLandScore = pTargetPlayer:GetScoreFromLand()					-- Get target player land score
 			iTargetPlayerLandScore = AdjustCount(iTargetPlayerLandScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
-			local iScorePercentage = math.floor((iTargetPlayerLandScore/iTargetPlayerScore) * 100)	
+			local iScorePercentage = CalcScorePercentage(iTargetPlayerLandScore, iTargetPlayerScore)	
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
-			iScorePercentage = math.floor((iActivePlayerLandScore/iActivePlayerScore) * 100)
+			iScorePercentage = CalcScorePercentage(iActivePlayerLandScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
 			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
 		
-		-- ======================		Report:	Score: cities (land score, actually)	=========================
-		elseif iReconReportIDX == 25 then
-		local iActivePlayerScore = Players[Game.GetActivePlayer()]:GetScore()			-- Get active player total score
-			local iTargetPlayerScore = pTargetPlayer:GetScore()								-- Get target player total score
-
-			local iActivePlayerLandScore = Players[Game.GetActivePlayer()]:GetScoreFromLand()		-- Get active player land score
-			local iTargetPlayerLandScore = pTargetPlayer:GetScoreFromLand()					-- Get target player land score
-			iTargetPlayerLandScore = AdjustCount(iTargetPlayerLandScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
-			
-			local iScorePercentage = math.floor((iTargetPlayerLandScore/iTargetPlayerScore) * 100)	
-			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore)
-			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
-			
-			iScorePercentage = math.floor((iActivePlayerLandScore/iActivePlayerScore) * 100)
-			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
-			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
-			
-			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
-			
 		-- ======================		Report:	Score: population	=========================
 		elseif iReconReportIDX == 26 then
 			local iActivePlayerScore = Players[Game.GetActivePlayer()]:GetScore()			-- Get active player total score
@@ -692,11 +670,11 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iTargetPlayerPopScore = pTargetPlayer:GetScoreFromPopulation()			-- Get target player population score
 			iTargetPlayerPopScore = AdjustCount(iTargetPlayerPopScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
-			local iScorePercentage = math.floor((iTargetPlayerPopScore/iTargetPlayerScore) * 100)	
+			local iScorePercentage = CalcScorePercentage(iTargetPlayerPopScore, iTargetPlayerScore)	
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_POP"), iTargetPlayerPopScore, iTargetPlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
-			iScorePercentage = math.floor((iActivePlayerPopScore/iActivePlayerScore) * 100)
+			iScorePercentage = CalcScorePercentage(iActivePlayerPopScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_POP"), iActivePlayerPopScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
@@ -711,11 +689,11 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iTargetPlayerWonderScore = pTargetPlayer:GetScoreFromWonders()				-- Get target player wonder score
 			iTargetPlayerWonderScore = AdjustCount(iTargetPlayerWonderScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
-			local iScorePercentage = math.floor((iTargetPlayerWonderScore/iTargetPlayerScore) * 100)	
+			local iScorePercentage = CalcScorePercentage(iTargetPlayerWonderScore, iTargetPlayerScore)	
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_WONDER"), iTargetPlayerWonderScore, iTargetPlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
-			iScorePercentage = math.floor((iActivePlayerWonderScore/iActivePlayerScore) * 100)
+			iScorePercentage = CalcScorePercentage(iActivePlayerWonderScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_WONDER"), iActivePlayerWonderScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
@@ -730,11 +708,11 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iTargetPlayerTechsScore = pTargetPlayer:GetScoreFromTechs()					-- Get target player techs score
 			iTargetPlayerTechsScore = AdjustCount(iTargetPlayerTechsScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
-			local iScorePercentage = math.floor((iTargetPlayerTechsScore/iTargetPlayerScore) * 100)	
+			local iScorePercentage = CalcScorePercentage(iTargetPlayerTechsScore, iTargetPlayerScore)	
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_TECH"), iTargetPlayerTechsScore, iTargetPlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
-			iScorePercentage = math.floor((iActivePlayerTechsScore/iActivePlayerScore) * 100)
+			iScorePercentage = CalcScorePercentage(iActivePlayerTechsScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_TECH"), iActivePlayerTechsScore, iActivePlayerScore)
 			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
@@ -758,7 +736,6 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 							iBuildingCount = iBuildingCount + 1								-- Bump building count
 							tBuildingData[iBuildingCount] = { [1] = sBuildingName, [2] = iNumBuildings }	-- Add data to table (names and "adjusted" building count)
 
-							--print("Count: " ..iBuildingCount .. "   name: " ..tBuildingData[iBuildingCount][1] .. "   count: " .. tBuildingData[iBuildingCount][2])
 
 						end		
 					end		
@@ -768,12 +745,6 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			if #tBuildingData ~= 0 then
 				local iIndex = math.random(1, #tBuildingData)									-- Randomly select the building type from the table		
 				
-				if false then
-					local sLastChar = string.sub(tBuildingData[iIndex][1], -1)					-- Get last character in string					
-					if sLastChar == "y" then tBuildingData[iIndex][1] = tBuildingData[iIndex][1]:sub(1, -2) .. "ies"	-- If it is a "y" then append an "ies" to the name
-					elseif sLastChar ~= "s" then tBuildingData[iIndex][1] = tBuildingData[iIndex][1] .. "s" end		-- If it is not an "s" then append an "s" to the name					
-				end				
-								
 				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_TOTAL_BLDG_REPORT", sTargetPlayerShortDescription, tBuildingData[iIndex][2], tBuildingData[iIndex][1])
 				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_TOTAL_BLDG_SUMMARY", sTargetPlayerShortDescription, tBuildingData[iIndex][2], tBuildingData[iIndex][1])
 			else

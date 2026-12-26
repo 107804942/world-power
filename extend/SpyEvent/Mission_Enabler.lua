@@ -1,6 +1,4 @@
 -- CO Mission Enabler UI
--- Author: sman
--- DateCreated: 02/16/18 4:11:16 AM
 --------------------------------------------------------------
 
 MapModData.gT = MapModData.gT or {}
@@ -45,7 +43,6 @@ ML_ENABLED = 13
 ENABLE_NOTIFICATIONS = 98
 
 
---include("Globals.lua")
 
 ContextPtr:SetHide(true)
 
@@ -73,9 +70,7 @@ function OnCOMEOK()																			-- Update enabled mission list, based on c
 	--=================================================================================================================================
 	--		Reset enable values in the table, based on the status of the CheckBoxes
 
-	--if not Controls.COME_ConductRecon:IsChecked() then										-- Mission 1: Conduct Recon - Don't allow disabling "Conduct Recon" mission!
 	--	g_MissionList[CONDUCT_RECON][ML_ENABLED] = NO											-- Disable mission if not checked
-	--end
 
 
 	if not Controls.COME_PoisonWells:IsChecked() then										-- Mission 2: Poison Wells
@@ -142,7 +137,6 @@ function OnCOMEOK()																			-- Update enabled mission list, based on c
 	if not Controls.COME_EnableNotifications:IsChecked() then								-- Enable Notifications?
 		g_MissionList[ENABLE_NOTIFICATIONS][ML_ENABLED] = NO	
 	else
-		--g_bNotifyIfCovertOpPossible = true													-- Enable Notifications if checked (just to be sure...)
 		g_MissionList[ENABLE_NOTIFICATIONS][ML_ENABLED] = YES
 	end
 
@@ -172,13 +166,10 @@ function PrintMissionStatus()
 	for iDX = 1, #g_MissionList do															-- Default all missions to ENABLED in table
 		local sStatus = "Enabled"
 		if g_MissionList[iDX][ML_ENABLED] == NO then sStatus = "Disabled" end
-		print("Mission " .. iDX .. " (" .. g_MissionList[iDX][ML_MISSION_NAME] .. "):    Status: " .. sStatus)
 	end
 
 	if g_MissionList[ENABLE_NOTIFICATIONS][ML_ENABLED] == YES then
-		print("Notifications Enabled")
 	else
-		print("Notifications Disabled")
 	end
 end
 

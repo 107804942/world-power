@@ -1,6 +1,4 @@
 -- 40 - Process INTREPs
--- Author: sman
--- DateCreated: 02/19/18 5:11:37 PM
 --------------------------------------------------------------
 
 
@@ -77,7 +75,6 @@ function BuildWarningString(pPlayer, iGameTurn, iIndex, iEspionagePosture, bIsRU
 		local iAdjustedTurn = gAiMissionTable[iIndex][5] + math.random(1, 3) - 2			-- Adjust the TurnToExecute [5] game turn by +- 1
 				
 		if bIsRUMINT then																	-- For RUMINT, not too far in the past
-			--if iAdjustedTurn > Game.GetGameTurn() then iAdjustedTurn = Game.GetGameTurn() end	-- Ensure no "future reporting"
 		else																				-- For FIR, not in the future
 			if iAdjustedTurn > Game.GetGameTurn() then iAdjustedTurn = Game.GetGameTurn()-1 end	-- Ensure no "future reporting"		
 		end
@@ -96,7 +93,6 @@ function BuildWarningString(pPlayer, iGameTurn, iIndex, iEspionagePosture, bIsRU
 		end
 		
 		if sRumorLocation == Locale.ConvertTextKey("TXT_KEY_CO_INTREP_DISTANT") then sRumorLocation = sActualTargetCiv end
-		--if sRumorTurn == "recently"	then sRumorTurn = "soon" end							-- If we don't have specific game turn, change default to a future time
 		
 		sWarnString = Locale.ConvertTextKey("TXT_KEY_CO_RUMINT_WARN", sRumorAttacker, sMissionType, sRumorLocation, sRumorTurn)
 		sFadeString = Locale.ConvertTextKey("TXT_KEY_CO_RUMINT_FADE", sRumorLocation)
@@ -137,7 +133,6 @@ function ProcessFIR(pPlayer, iGameTurn, iCurrentEra)										-- Determines if a
 			if (not iReportAge) or (iReportAge < 1) then iReportAge = -1 end				-- If iReportAge is nil or less than 1, make it -1 (for trapping)
 			if iReportAge > ((5 - g_iGameSpeed) * 7) then iReportAge = -1 end				-- If iReportAge is over a certain age (based on game speed), make it -1 (for trapping)
 					
-			--print("FIR. Mission open [2] = " .. gAiMissionTable[iIndex][2] .. "   Attacker: " .. gAiMissionTable[iIndex][1] .. "    Defender: " .. gAiMissionTable[iIndex][7])
 			
 			if iReportAge ~= -1 then														-- If the report age is within tolerance, then...
 				if (gAiMissionTable[iIndex][2] == NO) and (gAiMissionTable[iIndex][7] ~= pPlayer:GetID()) and	-- Is the mission OPEN [2]? We want CLOSED.  Is the target NOT a human/pPlayer [7]?  and...   Not testing if any civ involved IsAlive - this is a historical report...
@@ -172,7 +167,6 @@ function ProcessRUMINT(pPlayer, iGameTurn, iCurrentEra)									-- Determines if
 			
 			sWarnString, sFadeString, iX, iY, iReportQuality = BuildWarningString(pPlayer, iGameTurn, iIndex, iEspionagePosture, true)	-- last argument="Warning" if true, then future/impending report (aka RUMINT); if false then past reporting (FIR)
 			
-			--print("RUMINT. Mission No.: " .. iIndex .. "    Attacking Civ: " .. gAiMissionTable[iIndex][1] .. "    Quality: " .. iReportQuality .. "    Report: " .. sWarnString)
 
 			if iReportQuality >= 1 then														-- Message has to have 1 or more elements "correct" otherwise, abandon
 				SendNotification(4, sWarnString, sFadeString, nil, iX, iY)					-- Issue Notification

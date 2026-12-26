@@ -276,7 +276,6 @@ g_CurrentTab = nil;		-- The currently selected Tab.
 g_SelectedAgentID = nil;
 g_SelectedCity = nil;
 g_CitiesAvailableToRelocate = nil;
--- end slewis
 
 
 -- 20180130: Add global for selected agent pointer (sman)
@@ -284,7 +283,6 @@ g_sSelectedAgentName = nil;
 g_sSelectedAgentRank = nil;
 g_sSelectedAgentState = nil;
 g_sSelectedAgentActivity = nil;
--- end edits
 
 -------------------------------------------------
 -------------------------------------------------
@@ -339,7 +337,6 @@ function InputHandler( uiMsg, wParam, lParam )
 
 			-- 20190406: ensure Menu Select Popup is closed if the ESC key is pressed (sman)
 			Controls.COMenuPopup:SetHide(true)
-			-- end of edits
 
 			return true;
         end
@@ -562,8 +559,6 @@ function RelocateAgent(agentID, city)
 	elseif (agent.AgentActivity == Locale.Lookup("TXT_KEY_SPY_STATE_DEAD")) then
 		strActivityTT = Locale.Lookup("TXT_KEY_EO_SPY_BUTTON_DISABLED_SPY_DEAD_TT", agent.Rank, agent.Name);
 	else
-		--print("falling out");
-		--print(agent.AgentActivity);
 	end
 	
 	
@@ -578,7 +573,6 @@ function RelocateAgent(agentID, city)
 			if IsSpyEstablished(Players[Game.GetActivePlayer()], g_SelectedCity) then
 				local tValidMissionTable = BuildMissionMenu(Players[Game.GetActivePlayer()], g_SelectedCity) -- How many "valid" missions for this player against this city?				
 				
-				--print("spy must be ok in " .. g_SelectedCity:GetName() .. "    #missions: " .. #tValidMissionTable)
 
 				if #tValidMissionTable > 1 then												-- Only enable launch button if 2 or more valid missions available - remember function always returns ABORT, so there must be 2 missions valid to popup the menu
 					if g_bHumanAbleToLaunch then											-- If 
@@ -678,10 +672,8 @@ function RelocateAgent(agentID, city)
 			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_GOLD", pOwningCiv:GetGold())
 			
 			if (Teams[pOwningCiv:GetTeam()]:IsHasTech(GameInfoTypes.TECH_NUCLEAR_FISSION)) then
-			--if (Teams[pOwningCiv:GetTeam()]:IsHasTech(GameInfoTypes.TECH_CONSTRUCTION)) then
 				sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_NUCLEAR")
 			end
-			--sToolTipMessage = sToolTipMessage .. "[NEWLINE]LEN: " .. string.len(sToolTipMessage)
 		end
 
 		Controls.RelocateInstructions:LocalizeAndSetToolTip("TXT_KEY_RELOCATIONS_INSTRUCTIONS_TOOLTIP", sToolTipMessage); 
@@ -693,7 +685,6 @@ function RelocateAgent(agentID, city)
 
 	end
 	
-	--Controls.RelocateInstructions:LocalizeAndSetText("TXT_KEY_MOVE_SPY_INSTRUCTIONS_UNASSIGNED", agent.Rank, agent.Name);
 
 
 
@@ -705,7 +696,6 @@ end
 -------------------------------------------------------------------------------
 function RefreshAgents()
 
-	--print("Refreshing Agents");
 	g_AgentManager:ResetInstances();
 	
 	local map = Map;
@@ -870,8 +860,6 @@ function RefreshAgents()
 			elseif (v.AgentActivity == Locale.Lookup("TXT_KEY_SPY_STATE_SCHMOOZING")) then
 				strActivityTT = Locale.Lookup("TXT_KEY_SPY_STATE_SCHMOOZING_TT", v.Rank, v.Name, city:GetName());				
 			else
-				--print("falling out");
-				--print(v.AgentActivity);
 			end
 			
 			agentEntry.AgentActivity:SetToolTipString(strActivityTT);
@@ -930,7 +918,6 @@ function RefreshAgents()
 			-- CITY SCREEN CLOSED - Don't look, Marc
 			local CityScreenClosed = function()
 				UIManager:DequeuePopup(Controls.EmptyPopup);
-				--print("This CityScreenClosed was called!");
 				Events.SerialEventExitCityScreen.Remove(CityScreenClosed);
 				UI.SetCityScreenViewingMode(false);
 			end
@@ -939,14 +926,12 @@ function RefreshAgents()
 			local OnViewCityClicked = function()
 				
 				if (city ~= nil) then
-					--print("Attempting to show city screen");
 					-- Queue up an empty popup at a higher priority so that it prevents other cities from appearing while we're looking at this one!
 					UIManager:QueuePopup(Controls.EmptyPopup, PopupPriority.GenericPopup+1);
 					Events.SerialEventExitCityScreen.Add(CityScreenClosed);
 					UI.SetCityScreenViewingMode(true);
 					UI.DoSelectCityAtPlot( city:Plot() );
 				else
-					--print("city == null");
 				end
 			end
 		
@@ -1147,7 +1132,6 @@ end
 
 function RefreshMyCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID, selectedAgentCurrentCityID, citiesAvailableForRelocate)
 
-	--print("Refreshing My Cities");
 	local map = Map;
 	local pActivePlayer = Players[Game.GetActivePlayer()];
 	local eActiveTeam = pActivePlayer:GetTeam();
@@ -1322,7 +1306,6 @@ end
 
 function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID, selectedAgentCurrentCityID, citiesAvailableForRelocate)
 	
-	--print("Refreshing their Cities");
 	g_TheirCityManager:ResetInstances();
 	g_TheirCityButtonManager:ResetInstances();
 	
@@ -1401,7 +1384,6 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 				entry.RigElectionDisabled:SetHide(false);
 			end
 		else
-			--local width, height = entry.PotentialMeterBack:GetSizeVal();		
 			if(cityInfo.BasePotential > 0) then
 				entry.PotentialMeterBack:SetHide(false);	
 				local potentialMeter;
@@ -1469,8 +1451,6 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 				
 		if(agent ~= nil) then
 			local textColor = textColors[agent.State];
-			--print(textColor);
-			--print(agent.State);
 			entry.CivilizationName:SetColor(textColor, 0);
 			entry.CityName:SetColor(textColor, 0);
 			entry.CityPopulation:SetColor(textColor, 0);
@@ -1502,7 +1482,6 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 				-- CITY SCREEN CLOSED - Don't look, Marc
 				local CityScreenClosed = function()
 					UIManager:DequeuePopup(Controls.EmptyPopup);
-					--print("This CityScreenClosed was called!");
 					Events.SerialEventExitCityScreen.Remove(CityScreenClosed);
 					UI.SetCityScreenViewingMode(false);
 				end
@@ -1510,14 +1489,12 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 				local OnViewCityClicked = function()
 					
 					if (city ~= nil) then
-						--print("Attempting to show city screen");
 						-- Queue up an empty popup at a higher priority so that it prevents other cities from appearing while we're looking at this one!
 						UIManager:QueuePopup(Controls.EmptyPopup, PopupPriority.GenericPopup+1);
 						Events.SerialEventExitCityScreen.Add(CityScreenClosed);
 						UI.SetCityScreenViewingMode(true);
 						UI.DoSelectCityAtPlot( city:Plot() );
 					else
-						--print("city == null");
 					end
 				end
 				
@@ -2038,7 +2015,6 @@ Controls.OK:RegisterCallback(Mouse.eLClick, OnOK);
 
 function COButtonLaunchFunction(playerID, unitID)											-- "Launch CO Button" callback function	
 	local sAgentLocation = g_SelectedCity:GetName()											-- ADD TEST FOR NIL CITY (i.e. spy not assigned to a city yet)
-	--print("COButtonLaunch:  Selected city: " .. sAgentLocation)	
 	LuaEvents.CovertMissionPopup(g_sSelectedAgentName, g_iSelectedAgentRank, g_SelectedCity, 0)  -- Button was pressed, so launch the Mission popup window; g_SelectedCity is a pointer; 0=mission cost - placeholder variable used later recursively by popup menu
 end
 
@@ -2050,22 +2026,18 @@ function NotifyHumanPlayerCOIsAvailable(playerID)											-- Sends "notificati
 
 
 
-	--local pActivePlayer = Players[Game.GetActivePlayer()];
 	local tAgents = pPlayer:GetEspionageSpies()												-- Check to see if pPlayer has any spies yet (sman:20180209)
 	local bHasAgents = #tAgents ~= 0														-- Boolean setting based on number of agents == 0	
 	
 	if (pPlayer:IsHuman()) and (bHasAgents) then											-- Add the #Agents test to see if notifification is ok (sman:20190209)
 		local iLaunchChance = math.random(1, 100)
-		--print("Game Turn: " .. Game.GetGameTurn() .. "   Random Launch Chance: " .. iLaunchChance .. "    Min ChanceToLaunch: " .. g_iHuman_ChanceToLaunch)
 
 		if (g_bHumanAbleToLaunch) or (iLaunchChance <= g_iHuman_ChanceToLaunch) then	-- If random percent is less than chance to launch, then...
 			
 			g_bHumanAbleToLaunch = true														-- Set able to launch flag to true
 			
-			--if g_bNotifyIfCovertOpPossible then												-- If the "Do Notify" flag is set to true, then...  (send a notification)
 			if g_MissionList[98][13] == 1 then												-- '1' == YES, 
 
-				print("*** Mission Notification Flag set to TRUE")
 				local iTotalMissionsAvailable = NumValidMissionsWorldwide(pPlayer) or 0
 				if 	iTotalMissionsAvailable > 0 then			
 					local pCapCity = pPlayer:GetCapitalCity()
@@ -2077,13 +2049,9 @@ function NotifyHumanPlayerCOIsAvailable(playerID)											-- Sends "notificati
 					end
 				
 					SendNotification(6, Locale.ConvertTextKey("TXT_KEY_CO_NOTIFY_CO_AVAILABLE_LONG"), Locale.ConvertTextKey("TXT_KEY_CO_NOTIFY_CO_AVAILABLE_FADE"), nil, iX, iY)
-					--print("Sending out launch notification, game turn " .. iGameTurn)				
 				else
-					--print("NOT Sending out launch notification, game turn " .. iGameTurn .. "   NO WORLDWIDE MISSIONS AVAILABLE!")
 				end
 			else
-				print("*** Mission Notification Flag set to FALSE")
-				--print("Player ID: " .. playerID .. "     No notification on CO launch on turn " .. iGameTurn)
 			end
 		end
 	end

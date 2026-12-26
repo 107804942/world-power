@@ -1,6 +1,4 @@
 -- Espionage Overview Master Process File
--- Author: sman
--- DateCreated: 01/30/18 5:06:34 PM
 --------------------------------------------------------------
 
 
@@ -9,7 +7,6 @@ include("InstanceManager")
 
 include("Globals.lua")
 include("Instantiate_Globals.lua")														-- Instantiates date from the global tables into working data stores
---include("Mission_Support_Functions.lua")													-- Various support functions used by all of the following include files/this file
 include("Process_Mission_Results.lua")													-- Process the results of a CO mission
 include("Process_International_Responses.lua")											-- Determines international community responses for all covert operations
 include("Process_Recon_Results.lua")														-- Builds the Recon Report popup/notification for the human player only; AI doesn't use Recon mission
@@ -47,7 +44,6 @@ function DisplayCOMenuPopup(sSelectedAgentName, iSelectedAgentRank, pSelectedCit
 		
 	local tValidMissionTable = BuildMissionMenu(pPlayer, g_SelectedCity)					-- Get number of "valid" missions for this player against this city; function should always return 1 (ABORT); number should be higher to display the menu
 	if #tValidMissionTable < 2 then															-- Must be at least 1 "valid" mission, otherwise exit early
-		print("DisplayCOMenuPopup. Attacker: " .. pPlayer:GetCivilizationDescription() .. "   Target City: " .. pSelectedCity:GetName() .. " - no valid missions available")
 		return
 	end
 			
@@ -59,7 +55,6 @@ function DisplayCOMenuPopup(sSelectedAgentName, iSelectedAgentRank, pSelectedCit
 	local sTgtAdjective = pTargetPlayer:GetCivilizationAdjective() or "Enemy"
 
 	local sTitleString = Locale.ConvertTextKey("TXT_KEY_COVERT_OPS_BODY_TOOLTIP", g_pSelectedCity:GetName(), iAttackerEP, sTgtAdjective, iDefenderEP)
-	--print("STitleString: " .. sTitleString)
 	Controls.COMenuMessage:SetToolTipString(sTitleString)
 
 	local iReliabiltyIDX = 1																-- Use variability in estimating success/incident probabilities (20190406)
@@ -71,7 +66,6 @@ function DisplayCOMenuPopup(sSelectedAgentName, iSelectedAgentRank, pSelectedCit
 	
 		local controlTable = g_ItemManager:GetInstance()		
 
-		--IconHookup( tValidMissionTable[iNum] + 23, 64, "SMAN_COVERT_OPS_ACTION_ATLAS", controlTable.Icon64 )	-- Silver Icon at top of popup
 		IconHookup( tValidMissionTable[iNum] - 1, 64, "SMAN_COVERT_OPS_ACTION_ATLAS", controlTable.Icon64 )	-- Gold Icon at top of popup
 
 		local keyMissionTitleString = "TXT_KEY_COVERT_OPS_MISSION_TITLE_" .. tValidMissionTable[iNum]		-- Get the correct text strings for this mission type
@@ -107,7 +101,6 @@ function DisplayCOMenuPopup(sSelectedAgentName, iSelectedAgentRank, pSelectedCit
 	Controls.COMenuStack:CalculateSize()
 	Controls.COMenuStack:ReprocessAnchoring()
 	Controls.COMenuPanel:CalculateInternalSize()	
-	--Controls.COMenuPanel:SetScrollValue(0)
 	Controls.ConfirmButton:SetDisabled(true)
 	Controls.COMenuPopup:SetHide(false)
 
@@ -124,7 +117,6 @@ function OnConfirm(playerID)																-- Process actions once the player h
 	Controls.COMenuPanel:SetScrollValue(0)
 	Controls.COMenuPopup:SetHide(true)
 	
-	--print("========> Selected mission: " .. g_iActiveMission .. "   Mission name: " .. g_MissionList[g_iActiveMission][ML_MISSION_NAME])
 
 	-- =====================		Special Handling Instructions for Mission: Destroy (normal) Building		===================
 	if g_iActiveMission == DESTROY_BUILDING then											-- Special process for destroy building - needs unique popup
@@ -185,7 +177,6 @@ function OnCOSBOK()																			-- "Confirm" button pressed, building sele
 	if (not g_SelectedBuildingID) or (g_SelectedBuildingID < 0) then						-- If there's ANY problem with the selected building, return "random building"
 		g_SelectedBuildingID = -1															-- Random building "ID"		
 	end
-	--print("Exiting menu.  Selected building ID: " .. g_SelectedBuildingID)					-- Display the selected building ID
 	ProcessMission (g_iActiveMission, g_pSelectedCity, g_SelectedBuildingID)				-- Process the selected mission	
 end
 Controls.COSBOK:RegisterCallback(Mouse.eLClick, OnCOSBOK)									-- Register the callback
@@ -210,7 +201,6 @@ function OnBuildingSelected(iBuildingID)													-- "Building has been selec
 		iPortraitIDX = GameInfo.Buildings[iBuildingID].PortraitIndex
 	end
 	IconHookup( iPortraitIDX, 128, sAtlas, Controls.SelectBuildingCenterIcon )				-- Display the building/question mark in the center of the popup			
-	--print("Selected building name: " .. sBuildingName .. "    ID: " .. iBuildingID .. "    Atlas: " .. sAtlas .. "    Portrait Index: " .. iPortraitIDX)
 	g_SelectedBuildingID = iBuildingID														-- Set the PROPOSED return value to the currently selected building	
 end
 

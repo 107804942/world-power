@@ -1,6 +1,4 @@
 -- Process_AI_Mission_Results.lua
--- Author: sman
--- DateCreated: 01/11/18 4:06:05 AM
 --------------------------------------------------------------
 
 include("Process_INTREPs.lua")															-- Processes RUMINTs and FIRs
@@ -23,7 +21,6 @@ function OpenMissionStats (pPlayer)															-- Determine how many open mis
 			end
 		end
 	end
-	--print ("Total missions: " .. #gAiMissionTable .. "    total missions for player " .. pPlayerID .. ":  " .. iMissionCount)
 	return iMissionCount																	-- Return total # of open missions for pPlayer
 end
 
@@ -34,7 +31,6 @@ function GetTargetPlayer(pPlayer)															-- Select a target civ for this 
 	local iPlayerTeam = pPlayer:GetTeam()
 	local pPlayerTeam = Teams[iPlayerTeam]													-- Then adjusts those criteria by a random +- 25%.  Civ with the "worst" relationship is the target
 	local iWorstEnemyCount = 0	
-	--print("Getting a target player for player: " .. pPlayer:GetID())
 	local iChance = math.random(1, 100)
 	if iChance < 10 then																	-- Get a truly random civ to attack (10% of the time)
 		local tLivingCivs = {}
@@ -69,7 +65,6 @@ function GetTargetPlayer(pPlayer)															-- Select a target civ for this 
 	-- ===========================================================================================================================================================
 	--		Version 5 change - add a chance that the target of a Covert Op will be the game's highest scorer - if it that civ is known to the AI and they don't really like him....
 	elseif iChance < 33 then																-- Go after highest game score who's not an 'ally' (23% of the time)
-	--elseif iChance < 93 then																-- Go after highest game score who's not an 'ally' (23% of the time) FIX
 		local iTargetCivID = -1
 		local iTargetHighScore = -1
 
@@ -93,10 +88,7 @@ function GetTargetPlayer(pPlayer)															-- Select a target civ for this 
 		end
 
 		if iTargetCivID > -1 then															-- We found at least 1 Civ who met the criteria above...
-			--print("High score tgt.  Civ: " .. iTargetCivID .. "     Score: " .. iTargetHighScore)
 			iTargetPlayerID = iTargetCivID
-		--else
-			--print("High score tgt - no civs fit the description...")
 		end
 	-- ===========================================================================================================================================================
 
@@ -162,13 +154,11 @@ function GetTargetPlayer(pPlayer)															-- Select a target civ for this 
 				iBadnessCount = iBadnessCount + (iPowerRatio * 4)							-- Change iBadnessCount: if we are stronger, add the Ratio*4; if they are stronger, subtract the reversered ration by Ratio*4; max is +-12 points
 
 				local iAdjustment = (math.random(1, 50) - 25) 								-- Add some randomness to the overall equation (+- 25%)			
-				--print("Target civ: " .. iPlayer .. "   ibad: " .. iBadnessCount .. "    Adjustment: " .. iAdjustment)			
 				iBadnessCount = math.floor (iBadnessCount * (iAdjustment/100) )				-- Adjust the overall badness bt +-25; provides some variety - especially for really "bad" enemies			
 				
 				if pPlayer:IsDoF(iPlayer) then												-- If iPlayer is DoF with pPlayer, cut chance in half (sman:20180213)
 					iBadnessCount = math.floor (iBadnessCount / 2 )	
 					iBadnessCount = iBadnessCount + iLoyaltyAdjustment						-- Adjust by attacking leader Loyalty value; most are 3..7; 5 is baseline - higher than that subtracts from likelihood of attacking; lower increases likliehod (sman:20180220)
-					--print("Cutting Badness due to DoF between players " .. pPlayer:GetID() .. " and " .. iPlayer .. "    Loyalty Adjustment: " .. iLoyaltyAdjustment)
 				end				
 				
 				if iBadnessCount > iWorstEnemyCount then									-- if iPlayer's badness is worse than our previous "worst enemy" then...
@@ -178,7 +168,6 @@ function GetTargetPlayer(pPlayer)															-- Select a target civ for this 
 			end
 		end
 	end
-	--print("Worst enemy/target: " .. iTargetPlayerID)	
 	return iTargetPlayerID																	-- Returns -1 if no civs can be attacked - not sure how this could happen, though
 end
 
@@ -221,7 +210,6 @@ function Component1_Schedule_Mission(pPlayer, iGameTurn, iCurrentEra)						-- De
 		--		[8] = Target City pointer   [9] = Placeholder element - used to store mission results after the mission - for future reference, [10] = Mission Cost, [11]=International response, , [12] = Is it a MotherMayI mission? 
 		gAiMissionTable[#gAiMissionTable + 1] = { [1] = pPlayer:GetID(), [2] = YES, [3] = iGameTurn, [4] = iTurnToWarn, [5] = iTurnToExecute, [6] = iMissionNumber, 
 				[7] = iTargetPlayerID, [8] = pTargetCity, [9] = "", [10] = iMissionCost, [11] = "", [12] = NO }
-		--print("Scheduling a mission. Index: " .. iIndex .. "    Player: " .. pPlayer:GetID() .. "  on game turn: " .. iGameTurn .. "    warning turn: " .. iTurnToWarn .. "  planned turn: " .. iTurnToExecute .. "    target civ: " .. iTargetPlayerID ..  "    target city: " .. pTargetCity:GetName() .. "    iMissionNumber: " .. iMissionNumber .. "    iMissionCost: " .. iMissionCost)
 	end
 
 end
@@ -257,19 +245,15 @@ function Component3_Execute_Mission(pPlayer, iGameTurn, iCurrentEra)						-- Act
 								
 				if (tMissionResultData[5] ~= INFEASIBLE) then								-- Don't charge AI for missions which turned out infeasible (i.e. no Great Persons near city for a Assassinate GP mission)
 					local iAiPlayerGold = pPlayer:GetGold()									-- Get total gold AI civ has on hand	
-					--print("AI Civ GOH: " .. iAiPlayerGold .. "    mission cost: " .. gAiMissionTable[iIndex][10])					
 					iAiPlayerGold = iAiPlayerGold - gAiMissionTable[iIndex][10]				-- Subtract the mission cost from AI player's gold on hand
 					if iAiPlayerGold < 0 then iAiPlayerGold = 0 end							-- Prevent negative gold balance					
 					pPlayer:SetGold(iAiPlayerGold)											-- Set attacking civ total gold to previous amount less mission cost
-					--print("New AI Civ GOH: " .. pPlayer:GetGold() )
 				end
 				
 				if pTargetPlayer:IsHuman() then												-- Only build/display Notification if the human player is the AI CO target
 					local sAttackerInfo = Locale.ConvertTextKey("TXT_KEY_CO_AI_ATTACKER_UNKNOWN")
 					local bAttackerCertain = false
 					local iEspionagePosture = CalculateEspionagePosture(pPlayer, pTargetCity) or 0		-- Target civ's EP (0..50 + (# Spies * 2)
-					--local iBuildingInfluence = GetBuildingInfluence(pTargetCity) or 0		-- Target City defensive buildings (0..50)
-					--local iUnitInfluence = GetUnitInfluence(pTargetPlayer, pTargetCity) or 0				-- # units*1 and Level of Covert Op units * 3
 
 					local iChanceToIDAttacker = iEspionagePosture * 3						-- Chance to ID attacker: changed to straight EP (sman:20180220)
 					if iChanceToIDAttacker < 33 then iChanceToIDAttacker = 33 end			-- Added a lower limit chance to ID to 33% (sman:20180222)
@@ -283,7 +267,6 @@ function Component3_Execute_Mission(pPlayer, iGameTurn, iCurrentEra)						-- Act
 					local sAttackerOrigin = Locale.ConvertTextKey(bAttackerCertain and "TXT_KEY_CO_AI_ORIGIN_KNOWN" or "TXT_KEY_CO_AI_ORIGIN_GUESS", sAttackerInfo)
 										
 					local sSeparatorString = "[NEWLINE][NEWLINE]"									-- Experiment with how to separate message components
-					--local sSeparatorString = "  "
 					local sLongMessage = tMissionResultData[3]										-- Build the long message string piece by piece; [3]=Mission Result
 
 					if sAttackerOrigin ~= "" then sLongMessage = sLongMessage .. sSeparatorString .. sAttackerOrigin end				-- Attacker ID string
@@ -299,7 +282,6 @@ function Component3_Execute_Mission(pPlayer, iGameTurn, iCurrentEra)						-- Act
 				gAiMissionTable[iIndex][9] = Locale.ConvertTextKey("TXT_KEY_CO_STATUS_UNKNOWN")
 			end
 			gAiMissionTable[iIndex][2] = NO													-- Show the mission as completed ([2]=Active mission? NO)
-			--print("Executing a mission. Mission Index: " .. iIndex .. "    Player: " .. pPlayer:GetID() .. "  on game turn: " .. iGameTurn .. "  Planned Turn: " .. gAiMissionTable[iIndex][3] .. "    Target Civ: " .. gAiMissionTable[iIndex][7] .. "    Target City: " .. gAiMissionTable[iIndex][8]:GetName() .. "    Mission Number: " .. iMissionNumber .. "    Results: " .. gAiMissionTable[iIndex][9])
 
 		end	
 	end
@@ -310,81 +292,10 @@ function AIMissionTableGarbageCollection(iGameTurn)											-- Changes status 
 	for iIndex = 1, #gAiMissionTable do														-- Cycle through all missions in the table
 		if (gAiMissionTable[iIndex][2] == YES) and (gAiMissionTable[iIndex][5] < iGameTurn) then	-- Is the Status OPEN and is the TTL earlier than Current Game Turn, then...				
 			gAiMissionTable[iIndex][2] = NO													-- Change the status from OPEN to CLOSED
-			--print("AI Mission Table Garbage Collection. Turn: " .. iGameTurn .. "  Mission IDX: " .. iIndex .. "    TTL: " .. gAiMissionTable[iIndex][5] .. " - Mission Status changed from OPEN to CLOSED")
 		end		
 	end
 end
 
-
-function DisplayAIMissionTable(iGameTurn)													-- Display the contents of the AI Mission Table
-	print("==============================================================================================================")
-	print("AI Mission Table Contents.  Game Turn: " .. iGameTurn)
-	if #gAiMissionTable == 0 then
-		print("AI Mission Table is currently empty.")
-	else		
-		local iOpenTally, iClosedTally = 0, 0
-		for iIndex = 1, #gAiMissionTable do
-			local sMissionStatus = "Open"
-			if gAiMissionTable[iIndex][2] == NO then sMissionStatus = "Closed" iClosedTally = iClosedTally + 1
-			else
-				iOpenTally = iOpenTally + 1
-			end
-			local sTempCityName = gAiMissionTable[iIndex][8]:GetName()
-			if not sTempCityName then sTempCityName = "no longer valid" end
-			sString = string.format("Msn #: %5i    Mission: %-15.15s    Attacker: %-12.12s    Status: %-6s    Turn Scheduled: %5i    Launch Turn: %5i    Target: %-15.15s    Target City: %-15.15s    Results: %s",
-				iIndex, g_MissionList[gAiMissionTable[iIndex][6]][ML_MISSION_NAME], Players[gAiMissionTable[iIndex][1]]:GetName(), sMissionStatus, 
-				gAiMissionTable[iIndex][3], gAiMissionTable[iIndex][5], Players[gAiMissionTable[iIndex][7]]:GetName(), sTempCityName, gAiMissionTable[iIndex][9] )	
-			print(sString)			
-		end
-		print("Total Open Missions in gAiMissionTable Table: " .. iOpenTally)
-		print("Total Closed Missions in gAiMissionTable Table: " .. iClosedTally)
-	end
-	print("==============================================================================================================")	
-end
-
-
-function DisplayCOMissionStats(iGameTurn)													-- Display mission success/fail/prevent stats
-	print("==============================================================================================================")
-	print("CO Mission Stats.  Game Turn: " .. iGameTurn)	
-	local iTotalAttempts, iTotalSuccess, iTotalSuccessRate, iTotalPrevented, iTotalPreventRate = 0, 0, 0, 0, 0
-	for iIndex = 2, ABORT_MISSION-1 do		
-		if (g_MissionList[iIndex]) then
-			local iFails = g_MissionList[iIndex][ML_NUM_ATTEMPTS] - (g_MissionList[iIndex][ML_NUM_SUCCESS] + g_MissionList[iIndex][ML_NUM_PREVENTS])		
-			local iSuccessRate = 0 
-			if g_MissionList[iIndex][ML_NUM_ATTEMPTS] > 0 then
-				iSuccessRate = math.floor( (g_MissionList[iIndex][ML_NUM_SUCCESS] / g_MissionList[iIndex][ML_NUM_ATTEMPTS]) * 100 )
-			end
-
-			sString = string.format("Msn: %-25.25s    Attempted: %6i    Successful: %5i (%3i %%)    Failed*: %5i    Prevented: %5i",
-					g_MissionList[iIndex][ML_MISSION_NAME], g_MissionList[iIndex][ML_NUM_ATTEMPTS], g_MissionList[iIndex][ML_NUM_SUCCESS], iSuccessRate, iFails, g_MissionList[iIndex][ML_NUM_PREVENTS]  )   
-			print(sString)			
-		
-			iTotalAttempts = iTotalAttempts + g_MissionList[iIndex][ML_NUM_ATTEMPTS]
-			iTotalSuccess = iTotalSuccess + g_MissionList[iIndex][ML_NUM_SUCCESS]
-			iTotalPrevented = iTotalPrevented + g_MissionList[iIndex][ML_NUM_PREVENTS]
-		end
-	end	
-	print("-----")
-	if iTotalAttempts > 0 then
-		iTotalSuccessRate = math.floor ( ( iTotalSuccess / iTotalAttempts ) * 100	)
-		iTotalPreventRate = math.floor ( ( iTotalPrevented / iTotalAttempts ) * 100	)
-	end
-	print("A Mission Table Size: " .. #gAiMissionTable .. "   Total Attempts: " .. iTotalAttempts .. "    Total Success: " .. iTotalSuccess .. "  ( " .. iTotalSuccessRate .. "% )    Total Prevented: " .. iTotalPrevented .. "  ( " .. iTotalPreventRate .. "% )" )
-	print("==============================================================================================================")	
-end
-
-function DisplayIncidentStats(iGameTurn)	
-	print("==============================================================================================================")
-	print("Incident Stats.  Game Turn: " .. iGameTurn)	
-	local iTally = 0
-	for iIndex = 1, #g_IncidentStats do				
-		sString = string.format("Incident: %-22.22s    Count: %6i", g_sIncidentName[iIndex], g_IncidentStats[iIndex] )
-		print(sString)	
-		iTally = iTally + g_IncidentStats[iIndex]
-	end	
-	print("A Mission Table Size: " .. #gAiMissionTable .. "    Total Status in g_IncidentStats Table: " .. iTally .. "    Non-NoResponses: " .. iTally - g_IncidentStats[9])
-	print("==============================================================================================================")
-end
 
 -- =================================================================================
 --			Process AI Covert Missions
@@ -401,19 +312,6 @@ function PlayerDoTurn_ProcessAI_CovertOperations( iPlayer )									-- Only majo
 	-- =========================================================================================================================
 	-- Temp routines for testing
 
-	--if (iPlayer == 0) then																	-- Perform various bookkeeping/testin functions during the human player turn
-	--if (pPlayer:IsHuman()) and (iGameTurn % 5 == 0) then										-- Display the AI mission table/mission stats tables - used during normal human playing
-		--	print("Game Turn: " .. iGameTurn)	
-		--if (iGameTurn % 50 == 0) then														-- Display the AI mission table/mission stats tables - used during LiveTuner		
-			--DisplayCOMissionStats(iGameTurn)												-- Display Mission stats
-			--DisplayIncidentStats(iGameTurn)
-			--DisplayAIMissionTable(iGameTurn)												-- Display AI Mission Table - printing this often leads to CTDs for some reason...			
-		--end
-		--if (iGameTurn % 50 == 0) then														
-			--AIMissionTableGarbageCollection(iGameTurn)										-- Close out open missions if the current game turn is larger than the TurnToLaunch
-		--end
-		--return																				-- Prevent player=0 causing issues during LiveTuner test games
-	--end						
 	
 	-- =========================================================================================================================
 	-- Process AI Covert Operation Mission Components

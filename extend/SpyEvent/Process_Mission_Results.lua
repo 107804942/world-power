@@ -1,6 +1,4 @@
 -- Covert Operations Process_Mission_Results.lua     MAIN/TOP-LEVEL FUNCTION
--- Author: sman
--- DateCreated: 01/08/18 9:18:23 AM
 --------------------------------------------------------------
 
 -- ===============================================================================================
@@ -37,13 +35,11 @@ function GetMissionOutcome(iMissionNumber, pPlayer, pTargetCity, bIsThisMotherMa
 	if iMissionChance < iAdjustmentLimit then												-- Was Covert Mission successful?  Based on adjusted mission probability for the basic mission (g_MissionList[iMissionNumber][ML_MISSION_SUCCESS])
 		iMissionResult = YES
 	end				
-	--print("Mission result: " .. iMissionResult .. "    Normal success percent: " .. g_MissionList[iMissionNumber][ML_MISSION_SUCCESS] .. "   attacker EP: " .. iAttackerEspionagePosture .. "    defender EP: " .. iDefenderEspionagePosture .. "    Final Adjustment Limit: " .. iAdjustmentLimit .. "    Mission Chance: " .. iMissionChance)
 	return iMissionResult
 end
 
 
 function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentName, iAgentRank, currentEra, pTargetPlayer, pTargetCity, iSelectedBuildingID)	-- Function determines mission results
-	--print("==> Inside GetMissionResult.  Mission: " .. g_MissionList[iMissionNumber][ML_MISSION_NAME] .. "    Mission Number: " .. iMissionNumber)
 	local iOriginalMission = iMissionNumber													-- Save original mission in case of Mission Prevention
 	local sTargetCityName = pTargetCity:GetName()											-- Saved name of the target city
 	local NotificationType = -1																-- Set up defaults for the AddNotification function (nil)
@@ -178,7 +174,6 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			sLuckyUnitName = pLuckyUnit:GetName() 											-- Get unit's name 
 		end										
 		
-		--print("Unit name: " .. sLuckyUnitName .. "    ID: " .. iLuckyUnitID)
 				
 		MissionResult = GetMissionOutcome(iMissionNumber, pPlayer, pTargetCity, tMissionResultData[12])				-- Get mission results				
 		
@@ -323,7 +318,6 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 				local iMaxGlobInst = GameInfo.BuildingClasses[GameInfo.Buildings[buildingProduced].BuildingClass].MaxGlobalInstances or 0	-- Change: attempt to resolve too many nil value errors in testing (sman:20180215)
 				local iMaxPlayInst = GameInfo.BuildingClasses[GameInfo.Buildings[buildingProduced].BuildingClass].MaxPlayerInstances or 0	-- Change: attempt to resolve too many nil value errors in testing (sman:20180215)
 
-				--print("Building produced: " .. buildingType .. "    ID: " .. buildingProduced .. "    iMaxGlobInst: " .. iMaxGlobInst .. "    iMaxPlayInst: " .. iMaxPlayInst)
 
 				if iMaxGlobInst == 1 then													-- World Wonder
 					newHammers = math.ceil( hammersInvested * (math.random(10, 33) / 100) )	-- How many hammers to remove?
@@ -489,7 +483,10 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			end
 
 			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_066", sTargetCityName)
-			local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iSelectedBuildingID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_TERM_BUILDING")
+			local sBuildingName = Locale.ConvertTextKey("TXT_KEY_CO_TERM_BUILDING")
+			if iSelectedBuildingID and (iSelectedBuildingID > -1) and GameInfo.Buildings[iSelectedBuildingID] then
+				sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iSelectedBuildingID].Description) or sBuildingName
+			end
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
 				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_067", sTargetCityName, sBuildingName)
 			else
@@ -596,7 +593,6 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			local iLossPercent = 25															-- Manage population loss from attack
 			local bIsFalloutShelter = false
 			if pTargetCity:GetNumBuilding(BUILDING_BOMB_SHELTER) > 0 then					-- Does this city have this building?
-				--print("City " .. pTargetCity:GetName() .. " has a bomb shelter")			-- If so, lower damage stats
 				iLossPercent = 10
 				bIsFalloutShelter = true			
 			end
@@ -721,7 +717,6 @@ end
 -- ========================================================================================
 
 function ProcessMission (iMissionNumber, g_pSelectedCity, iSelectedBuildingID)				-- Function determines mission results - FOR THE HUMAN PLAYER!  
-	--print("==> Inside ProcessMission.  Mission: " .. g_MissionList[iMissionNumber][ML_MISSION_NAME] .. "    Mission Number: " .. iMissionNumber)
 	if iMissionNumber == ABORT_MISSION then return end										-- User selected "Abort Mission" - no need for further processing
 
 	local pPlayer = Players[Game.GetActivePlayer()]											-- Get basic player, unit, plot data for processing; pPlayer is the "attacking" player
@@ -743,12 +738,9 @@ function ProcessMission (iMissionNumber, g_pSelectedCity, iSelectedBuildingID)		
 	end
 
 	local sSeparatorString = "[NEWLINE][NEWLINE]"											-- Default the separator between messages in Notification with newlines
-	--local sSeparatorString = "  "															-- Default the separator between messages in Notification with spaces
 	local iTopIcon = 1																		-- Gold icon, blue bg
 	local sLineSeperator = "------------------------------------------------------------------------------"	-- Various settings to formate the report
 	
-	--print("SPY RANK INDEX: " .. g_SpyRankIndexValue[iAgentRank])	
-	--print("Agent rank: " .. g_SpyRankIndexValue[iAgentRank] .. "   name: " .. sAgentName .. "    target: " .. sTargetCityName .. "    mission: " .. iMissionNumber)
 	
 					
 	-- Mission results:		    Notify Type		FadeStr		Mission Result	Reaction	Msn	Success		Incident	Summary		UnitSpawnType,	Notify X,		Notify Y-- default values for mission results data table
@@ -757,7 +749,6 @@ function ProcessMission (iMissionNumber, g_pSelectedCity, iSelectedBuildingID)		
 	
 	GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sSpyName, iSpyRank, currentEra, pTargetPlayer, pTargetCity, iSelectedBuildingID)	-- Get the results of this mission		
 	
-	--GetInternationalResponses(tMissionResultData, iMissionNumber, pPlayer, pTargetPlayer, pTargetCity, sSpyName, iSpyRank)		-- Get the international response
 	ProcessMissionResponses(tMissionResultData, iMissionNumber, pPlayer, pTargetPlayer, pTargetCity, sSpyName, iSpyRank)		-- Get the target civ & international response
 	
 	local sLongMessage = tMissionResultData[3]												-- Add the "Mission Result" string to the Notification long message
@@ -793,11 +784,9 @@ function ProcessMission (iMissionNumber, g_pSelectedCity, iSelectedBuildingID)		
 	ProcessReconPopup(sReportTitle, sReconHeader, sReconReport, iTopIcon)					-- Display Recon Report popup
 		
 	local iAttackingPlayerGold = pPlayer:GetGold()											-- Process mission costs; get attacking civ total gold on hand			
-	--print("GOH: " .. iAttackingPlayerGold .. "    mission cost: " .. iMissionCost)
 	iAttackingPlayerGold = iAttackingPlayerGold - iMissionCost								-- Get attacking civ gold on hand
 	if iAttackingPlayerGold < 0 then iAttackingPlayerGold = 0 end							-- If attacking civ gold is LT 0, set at 0 (cannot allow a negative number)
 	iAttackingPlayerGold = pPlayer:SetGold(iAttackingPlayerGold)							-- Set attacking civ total gold to previous amount less mission cost
-	--print("New GOH: " .. iAttackingPlayerGold)
 
 	g_bHumanAbleToLaunch = false															-- Set able to launch flag to false; mission complete
 					
