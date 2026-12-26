@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Created by ModBuddy on 02/16/18 4:18:21 AM -->
 <GameData>
-	<Language_en_US>
+	<Language_zh_CN>
 
 		<!-- ==============================================================================================================================================	-->
 		<!--												更新间谍总览界面的按键 / 提示 / 名称等																-->
@@ -495,8 +495,970 @@
 		
 		<Row Tag="TXT_KEY_CO_COSB_MENU_CHOOSE">
 			<Text>选择一座建筑……</Text>
-		</Row>		
+		</Row>
 
-	</Language_en_US>
+			<Row Tag="TXT_KEY_CO_MISSION_NAME_1">
+			<Text>执行侦察</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_2">
+			<Text>毒化水井</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_3">
+			<Text>散布谣言</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_4">
+			<Text>破坏单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_5">
+			<Text>劫掠改良设施</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_6">
+			<Text>刺杀伟人</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_7">
+			<Text>破坏生产</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_8">
+			<Text>窃取金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_9">
+			<Text>传播瘟疫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_10">
+			<Text>摧毁建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_11">
+			<Text>招募游击队</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_12">
+			<Text>散播宣传</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_13">
+			<Text>煽动抵抗</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_14">
+			<Text>制造无政府状态</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_15">
+			<Text>核手提箱</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_16">
+			<Text>策反城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_17">
+			<Text>中止任务</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_MISSION_NAME_18">
+			<Text>启用通知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_RUMORS">
+			<Text>谣言</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_PROPAGANDA">
+			<Text>宣传</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_ENEMY">
+			<Text>敌方</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_UNIT">
+			<Text>单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_IMPROVEMENT">
+			<Text>改良设施</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_BUILDING">
+			<Text>建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_PROJECT">
+			<Text>项目</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_TERM_UNKNOWN_NAME">
+			<Text>未知姓名</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_001">
+			<Text>侦察报告</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_002">
+			<Text>在{1_City}附近侦察成功！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_003">
+			<Text>{1_Rank} {2_Agent} 在{3_City}附近成功执行了侦察任务！[NEWLINE][NEWLINE]报告摘要：{4_Summary}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_004">
+			<Text>在{1_City}附近尝试侦察失败。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_005">
+			<Text>{1_Rank} {2_Agent} 试图在{3_City}附近执行侦察任务，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_006">
+			<Text>{1_City}附近的水井已被下毒！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_007">
+			<Text>外国特工已对{1_City}的水井下毒！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_008">
+			<Text>{1_Rank} {2_Agent} 成功对{3_City}附近的水井下毒！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_009">
+			<Text> 然而，由于该城市规模较小，总人口没有变化。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_010">
+			<Text> 该城市损失了{1_Num}点人口。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_011">
+			<Text>试图在{1_City}附近的水井下毒，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_012">
+			<Text>外国特工试图在{1_City}的水井下毒，但失败了！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_013">
+			<Text>{1_Rank} {2_Agent} 试图在{3_City}附近的水井下毒，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_014">
+			<Text>散布{1_Type}削弱了{2_Civ}的进度！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_015">
+			<Text>外国特工在{1_City}散布{2_Type}，使{3_Civ}的[ICON_CULTURE]文化进度减少了{4_Culture}，[ICON_GOLDEN_AGE]黄金时代进度减少了{5_GA}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_016">
+			<Text>{1_Rank} {2_Agent} 成功在{3_City}散布{4_Type}，使{5_Civ}的[ICON_CULTURE]文化进度减少了{6_Culture}，[ICON_GOLDEN_AGE]黄金时代进度减少了{7_GA}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_017">
+			<Text>试图在{1_City}附近散布{2_Type}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_018">
+			<Text>外国特工试图在{1_City}散布{2_Type}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_019">
+			<Text>{1_Rank} {2_Agent} 试图在{3_City}散布{4_Type}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_020">
+			<Text> 破坏行动极其严重，摧毁了该单位！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_021">
+			<Text> 破坏行动对该单位造成了{1_Dmg}点伤害！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_022">
+			<Text>{1_Civ}的{2_Unit}在{3_City}附近遭到破坏！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_023">
+			<Text>外国特工在{1_City}附近破坏了一个{2_Civ}的{3_Unit}单位！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_024">
+			<Text>{1_Rank} {2_Agent} 在{3_City}附近破坏了一个{4_Civ}的{5_Unit}单位！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_025">
+			<Text>试图在{1_City}附近破坏{2_Unit}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_026">
+			<Text>外国特工试图破坏{1_City}附近{2_Civ}的{3_Unit}单位，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_027">
+			<Text>{1_Rank} {2_Agent} 试图破坏{3_City}附近{4_Civ}的{5_Unit}单位，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_028">
+			<Text>地形改良设施已被劫掠！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_029">
+			<Text>外国特工劫掠了{1_City}附近的{2_Imp}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_030">
+			<Text>{1_Rank} {2_Agent} 劫掠了{3_City}附近的{4_Imp}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_031">
+			<Text>试图劫掠{1_City}附近的{2_Imp}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_032">
+			<Text>外国特工试图劫掠{1_City}附近的地形改良设施，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_033">
+			<Text>{1_Rank} {2_Agent} 试图劫掠{3_City}附近的{4_Imp}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_034">
+			<Text>{1_Rank} {2_Agent} 在{3_City}附近没有找到可劫掠的改良设施。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_035">
+			<Text>{1_Civ}的伟人在{2_City}被刺杀！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_036">
+			<Text>外国特工在{1_City}刺杀了{2_Civ}的伟人{3_GP}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_037">
+			<Text>{1_Rank} {2_Agent} 在{3_City}刺杀了{4_Civ}的伟人{5_GP}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_038">
+			<Text>试图在{1_City}刺杀伟人，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_039">
+			<Text>外国特工试图在{1_Civ}的{2_City}刺杀伟人，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_040">
+			<Text>{1_Rank} {2_Agent} 试图在{3_Civ}的{4_City}刺杀伟人，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_041">
+			<Text> 未找到任何伟人。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_042">
+			<Text>{1_Type}的生产在{2_City}遭到破坏。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_043">
+			<Text>{1_Rank} {2_Agent} 破坏了{3_Type}的生产，摧毁了{4_City}中{5_Hammers}点生产进度。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_044">
+			<Text>{1_Rank} {2_Agent} 破坏了{3_City}中{4_Type}的生产。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_045">
+			<Text>{1_City}没有任何可以破坏的目标。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_046">
+			<Text>{1_Rank} {2_Agent} 在{3_City}找不到值得破坏的目标。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_047">
+			<Text>试图破坏{1_City}的生产，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_048">
+			<Text>外国特工试图破坏{1_City}的生产，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_049">
+			<Text>{1_Rank} {2_Agent} 试图破坏{3_City}的生产，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_050">
+			<Text>从{1_City}窃取了{2_Gold} [ICON_GOLD]金币。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_051">
+			<Text>外国特工从{1_City}窃取了{2_Gold} [ICON_GOLD]金币。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_052">
+			<Text>{1_Rank} {2_Agent} 从{3_City}窃取了{4_Gold} [ICON_GOLD]金币。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_053">
+			<Text>试图从{1_City}窃取金币，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_054">
+			<Text>外国特工试图从{1_City}窃取金币，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_055">
+			<Text>{1_Rank} {2_Agent} 试图从{3_City}窃取金币，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_056">
+			<Text>瘟疫袭击了{1_City}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_057">
+			<Text>外国特工成功在{1_City}散播了瘟疫。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_058">
+			<Text>{1_Rank} {2_Agent} 成功在{3_City}引发了瘟疫！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_059">
+			<Text> 瘟疫已蔓延到该城市的贸易伙伴！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_060">
+			<Text>试图在{1_City}散播瘟疫，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_061">
+			<Text>外国特工试图在{1_City}散播瘟疫，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_062">
+			<Text>{1_Rank} {2_Agent} 试图将瘟疫传播到{3_City}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_063">
+			<Text>{1_Building}在{2_City}被摧毁！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_064">
+			<Text>外国特工在{1_City}摧毁了{2_Building}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_065">
+			<Text>{1_Rank} {2_Agent} 在{3_City}摧毁了{4_Building}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_066">
+			<Text>试图在{1_City}摧毁建筑，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_067">
+			<Text>外国特工试图在{1_City}摧毁{2_Building}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_068">
+			<Text>{1_Rank} {2_Agent} 试图在{3_City}摧毁{4_Building}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_069">
+			<Text>{1_Civ}的游击队已在{2_City}附近起义！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_070">
+			<Text>外国特工在{1_City}附近组建了一支{2_Civ}游击队，包括{3_Num}个{4_Unit}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_071">
+			<Text>{1_Rank} {2_Agent} 在{3_City}附近组建了一支{4_Civ}游击队，包括{5_Num}个{6_Unit}！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_072">
+			<Text>试图在{1_City}煽动叛乱，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_073">
+			<Text>外国特工试图在{1_City}煽动叛乱，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_074">
+			<Text>{1_Rank} {2_Agent} 试图在{3_City}煽动叛乱，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_075">
+			<Text>{1_City}正在发生抵抗！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_076">
+			<Text>外国特工在{1_Civ}的{2_City}煽动了抵抗！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_077">
+			<Text>{1_Rank} {2_Agent} 在{3_Civ}的{4_City}煽动了抵抗！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_078">
+			<Text>试图在{1_City}制造抵抗，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_079">
+			<Text>外国特工试图在{1_Civ}的{2_City}制造抵抗，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_080">
+			<Text>{1_Rank} {2_Agent} 试图在{3_Civ}的{4_City}煽动抵抗，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_081">
+			<Text>{1_Civ}文明正在陷入无政府状态！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_082">
+			<Text>外国特工使整个{1_Civ}文明陷入了无政府状态！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_083">
+			<Text>{1_Rank} {2_Agent} 使整个{3_Civ}文明陷入了无政府状态！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_084">
+			<Text>试图让{1_Civ}文明陷入无政府状态，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_085">
+			<Text>外国特工试图让{1_Civ}文明陷入无政府状态，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_086">
+			<Text>{1_Rank} {2_Agent} 试图让{3_Civ}文明陷入无政府状态，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_087">
+			<Text>城市{1_City}遭到了核手提箱袭击！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_088">
+			<Text>外国特工在{1_Civ}的{2_City}引爆了核手提箱！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_089">
+			<Text>{1_Rank} {2_Agent} 在{3_Civ}的{4_City}引爆了核手提箱！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_090">
+			<Text> 该城市损失了{1_Pop}点人口！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_091">
+			<Text> 爆炸摧毁了{1_Num}个单位！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_092">
+			<Text> 辐射已蔓延到该城市附近的{1_Num}个地块！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_093">
+			<Text>试图在{1_City}引爆核手提箱，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_094">
+			<Text>外国特工试图在{1_City}引爆核手提箱，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_095">
+			<Text>{1_Rank} {2_Agent} 试图在{3_City}引爆核手提箱，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_096">
+			<Text>{1_Civ}的城市{2_City}已加入{3_Att}帝国！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_097">
+			<Text>外国特工策动了{1_Civ}文明的城市{2_City}加入{3_Att}帝国！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_098">
+			<Text>{1_Rank} {2_Agent} 策动了{3_Civ}的城市{4_City}起义，并加入了{5_Att}帝国！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_099">
+			<Text> 忠于旧主的{1_Unit}单位已在城市附近起义！</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_100">
+			<Text>试图策反{1_City}，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_101">
+			<Text>外国特工试图策动{1_City}脱离{2_Civ}帝国，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_102">
+			<Text>{1_Rank} {2_Agent} 试图策动{3_City}脱离{4_Civ}帝国，但失败了。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_103">
+			<Text>针对{1_City}的秘密行动计划已被挫败。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_104">
+			<Text>当地安全部队在{1_City}挫败了一次`{2_Mission}`秘密行动，使其未能发动。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_105">
+			<Text>{1_Rank} {2_Agent} 原计划在{3_City}实施的`{4_Mission}`秘密行动在策划阶段就被当地当局粉碎，同谋者已被驱散。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_106">
+			<Text>秘密行动：{1_Mission}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_107">
+			<Text> [ICON_DENOUNCE]   任务失败！！！   [ICON_DENOUNCE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_108">
+			<Text>你在{1_City}附近由{2_Agent}执行的秘密行动结果</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_109">
+			<Text>来自{1_City}附近特工的情报</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_110">
+			<Text>来自{1_City}附近特工关于{2_Civ}的情报</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_L_111">
+			<Text>你在{1_City}附近由{2_Agent}执行的任务结果</Text>
+		</Row>
+
+
+		<Row Tag="TXT_KEY_CO_RESP_LIMITED_HUMAN_1">
+			<Text>你的特工成功避开了此次事件的所有牵连。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_LIMITED_HUMAN_2">
+			<Text>你的特工悄然脱身，没有留下任何把柄。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_LIMITED_HUMAN_3">
+			<Text>此次行动未引起外界关注。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_LIMITED_OTHER_1">
+			<Text>国际社会对此事件反应平淡。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_LIMITED_OTHER_2">
+			<Text>各国对此事仅有轻微议论。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_LIMITED_OTHER_3">
+			<Text>此事没有引起任何明显的反响。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_DENOUNCE">
+			<Text>{1_Civ}已被{2_List}公开谴责。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_WAR">
+			<Text>{1_Civ}已与{2_List}开战。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_PERMANENT">
+			<Text>（永久战争）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RESP_DOMESTIC">
+			<Text>[NEWLINE][NEWLINE]{1_Civ}首都的民众正在抗议其领导层（{2_Turns}回合）。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_UNKNOWN_RESULT">
+			<Text>行动结果未知。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_ANONYMOUS">
+			<Text>匿名</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_UNIDENTIFIED">
+			<Text>不明身份</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_DISTANT">
+			<Text>遥远的国度</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_RECENTLY">
+			<Text>最近</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_SOON">
+			<Text>即将</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_FAILED">
+			<Text>报告失败——未知文明</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_UNKNOWN_CIV">
+			<Text>未知文明</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_UNKNOWN_CITY">
+			<Text>未知城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_UNKNOWN_ATTACKER">
+			<Text>未知攻击者</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_GAMETURN">
+			<Text>在第{1_Turn}游戏回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_UNKNOWN_MISSION">
+			<Text>未知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_INTREP_LEVEL">
+			<Text>等级 {1_Level}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RUMINT_WARN">
+			<Text>军情通报：你的反间谍部门报告，{1_Att}特工正计划对{3_Loc}{4_Time}实施秘密行动（{2_Mission}）。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RUMINT_FADE">
+			<Text>军情通报：可能针对{1_Loc}的秘密行动</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_FIR_WARN">
+			<Text>历史情报：据{1_Rep}消息来源称，{3_Time}，{2_Att}特工对{4_Loc}实施了一次秘密行动。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_FIR_FADE">
+			<Text>历史情报：{1_Att}特工实施了一次秘密行动</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_AI_ATTACKER_UNKNOWN">
+			<Text>身份不明的文明</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_AI_ORIGIN_GUESS">
+			<Text>肇事者似乎属于{1_Civ}。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_AI_ORIGIN_KNOWN">
+			<Text>肇事者已被确认属于{1_Civ}。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_STATUS_UNKNOWN">
+			<Text>状态未知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_RANDOM_BUILDING">
+			<Text>随机建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_NOTIFY_CO_AVAILABLE_LONG">
+			<Text>你本回合可以发动一次秘密行动。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_NOTIFY_CO_AVAILABLE_FADE">
+			<Text>本回合可发动秘密行动</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_AGENT">
+			<Text>未知特工</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_REPORTING_SPY">
+			<Text>报告特工：{1_Agent}（{2_Rank}）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SIGNED">
+			<Text>签署：{1_Date}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_CITY">
+			<Text>未知城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN">
+			<Text>未知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_WONDER">
+			<Text>未知奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_BUILDING">
+			<Text>未知建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_PROJECT">
+			<Text>未知项目</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_UNIT">
+			<Text>未知单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_ERA">
+			<Text>未知时代</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_UNKNOWN_TECH">
+			<Text>未知科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_NONE_LINE">
+			<Text>[ICON_BULLET]无[NEWLINE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_REL_1">
+			<Text>传闻</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_REL_2">
+			<Text>可能</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_REL_3">
+			<Text>很可能</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_REL_4">
+			<Text>几乎确定</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_QUALITY_LINE">
+			<Text>[NEWLINE][NEWLINE]报告质量评估为『{1_Adj}』</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_QUALITY_SHORT">
+			<Text>（{1_Adj}）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_DATE_UNKNOWN">
+			<Text>未知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_DATE_AD">
+			<Text>公元</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_DATE_BC">
+			<Text>公元前</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_DATE_FORMAT">
+			<Text>{3_Qual}{4_Year}年{1_Month}{2_Day}日</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_1">
+			<Text>1月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_2">
+			<Text>2月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_3">
+			<Text>3月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_4">
+			<Text>4月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_5">
+			<Text>5月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_6">
+			<Text>6月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_7">
+			<Text>7月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_8">
+			<Text>8月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_9">
+			<Text>9月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_10">
+			<Text>10月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_11">
+			<Text>11月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_MONTH_12">
+			<Text>12月</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_UNITS_REPORT">
+			<Text>[ICON_BULLET]{1_City}附近有{2_Num}个属于该城市的单位[NEWLINE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_FOREIGN_UNITS">
+			<Text>[ICON_BULLET]{1_City}附近有{2_Num}个外国单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_UNITS_SUMMARY">
+			<Text>{1_City}附近有{2_Num}个友方单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_GOLD_REPORT">
+			<Text>[ICON_BULLET]{1_City}每回合产出{2_Num}[ICON_GOLD]金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_GOLD_SUMMARY">
+			<Text>{1_City}每回合产出{2_Num}金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_SCI_REPORT">
+			<Text>[ICON_BULLET]{1_City}每回合产出{2_Num}[ICON_RESEARCH]科技值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_SCI_SUMMARY">
+			<Text>{1_City}每回合产出{2_Num}科技值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_CULT_REPORT">
+			<Text>[ICON_BULLET]{1_City}每回合产出{2_Num}[ICON_CULTURE]文化值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_CULT_SUMMARY">
+			<Text>{1_City}每回合产出{2_Num}文化值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_FAITH_REPORT">
+			<Text>[ICON_BULLET]{1_City}每回合产出{2_Num}[ICON_PEACE]信仰值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_FAITH_SUMMARY">
+			<Text>{1_City}每回合产出{2_Num}信仰值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_HAPPY_REPORT">
+			<Text>[ICON_BULLET]{1_City}的本地幸福度为[ICON_HAPPINESS_1]{2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_HAPPY_SUMMARY">
+			<Text>{1_City}的本地幸福度为{2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_BLDG_REPORT">
+			<Text>[ICON_BULLET]{1_City}拥有{2_Num}座建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_BLDG_SUMMARY">
+			<Text>{1_City}拥有{2_Num}座建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_WONDER_WORLD">
+			<Text>世界</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_WONDER_NATIONAL">
+			<Text>国家</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_WONDER_REPORT">
+			<Text>[ICON_BULLET]{1_City}拥有{2_Num}座{3_Type}奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_WONDER_SUMMARY">
+			<Text>{1_City}拥有{2_Num}座{3_Type}奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_WORLD_WONDERS_HDR">
+			<Text>{1_City}拥有以下世界奇观：[NEWLINE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_NAT_WONDERS_HDR">
+			<Text>{1_City}拥有以下国家奇观：[NEWLINE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_BUILDINGS_HDR">
+			<Text>{1_City}拥有以下建筑：[NEWLINE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_WORLD_WONDERS_CNT">
+			<Text>{1_City}已建成{2_Num}座世界奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_NAT_WONDERS_CNT">
+			<Text>{1_City}已建成{2_Num}座国家奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_BUILDINGS_CNT">
+			<Text>{1_City}已建成{2_Num}座建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_BUILDING_PROG">
+			<Text>[ICON_BULLET]{1_City}正在建造：[NEWLINE]          {2_Name}（{3_Pct}%已完成）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_BUILDING_PROG_S">
+			<Text>{1_City}正在建造：{2_Name}（{3_Pct}%）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_PROJECT_PROG">
+			<Text>[ICON_BULLET]{1_City}正在参与项目：[NEWLINE]          {2_Name}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_PROJECT_PROG_S">
+			<Text>{1_City}正在参与项目：{2_Name}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_UNIT_PROG">
+			<Text>[ICON_BULLET]{1_City}正在训练：[NEWLINE]          {2_Name}（{3_Pct}%已完成）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_UNIT_PROG_S">
+			<Text>{1_City}正在训练：{2_Name}（{3_Pct}%）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_NOT_BUILDING">
+			<Text>[ICON_BULLET]{1_City}没有在建造建筑、项目或单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CITY_UNKNOWN_ITEM">
+			<Text>{1_City}正在生产未知项目</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_ERA_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}文明正处于{2_Era}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_ERA_SUMMARY">
+			<Text>{1_Civ}文明正处于{2_Era}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_RESEARCH_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}正在研究：{2_Tech}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_RESEARCH_SUMMARY">
+			<Text>{1_Civ}正在研究：{2_Tech}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_TECH_COUNT_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}已研究{2_Num}项科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_TECH_COMPARE">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]相比之下，{1_Civ}拥有{2_Num}项科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_TECH_COUNT_SUMMARY">
+			<Text>{1_Civ}已研究{2_Num}项科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_TECH_ETA_REPORT">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]预计还需{1_Num}回合完成研究</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_TECH_ETA_SUMMARY">
+			<Text>{1_Civ}将在{2_Turns}回合后发现{3_Tech}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_RESEARCH_UNKNOWN_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}正在研究未知科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_RESEARCH_UNKNOWN_SUMMARY">
+			<Text>{1_Civ}正在研究未知科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_POLICY_ETA_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}将在{2_Turns}回合后采用下一项社会政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_POLICY_ETA_SUMMARY">
+			<Text>{1_Civ}将在{2_Turns}回合后采用下一项社会政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_GOLDEN_REPORT">
+			<Text>{1_Civ}正处于黄金时代，还有{2_Turns}回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_GOLDEN_SUMMARY">
+			<Text>{1_Civ}正处于黄金时代，还有{2_Turns}回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_GA_METER_REPORT">
+			<Text>{1_Civ}的黄金时代进度为：{2_Now}/{3_Need}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_GA_METER_SUMMARY">
+			<Text>{1_Civ}的黄金时代进度为：{2_Now}/{3_Need}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_WONDER_NONE_REPORT">
+			<Text>{1_Civ}没有在建造任何奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_WONDER_NONE_SUMMARY">
+			<Text>{1_Civ}没有在建造任何奇观</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_TURNS_COMPLETION">
+			<Text>        完成还需：{1_Turns}回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_IN_TURNS">
+			<Text>，预计{1_Turns}回合后完成</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_WONDER_BUILDING_REPORT">
+			<Text>{1_Civ}正在建造{2_Wonder}[NEWLINE]地点：{3_City}{4_Turns}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_WONDER_BUILDING_SUMMARY">
+			<Text>{1_Civ}正在{3_City}附近建造{2_Wonder}{4_Turns}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_WORLD_WONDERS_EST_1">
+			<Text>[ICON_BULLET]根据与其他文明特工的交流，</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_WORLD_WONDERS_EST_2">
+			<Text>[NEWLINE]      估计已建成的世界奇观数量为{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_WORLD_WONDERS_EST_SUMMARY">
+			<Text>估计已建成的世界奇观数量为{1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_POLICY_COUNT_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}已采用{2_Num}项社会政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_POLICY_COMPARE">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]相比之下，{1_Civ}拥有{2_Num}项政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_POLICY_COUNT_SUMMARY">
+			<Text>{1_Civ}已采用{2_Num}项政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_GOLD_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}每回合产出{2_Num}[ICON_GOLD]金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_GOLD_SUMMARY">
+			<Text>{1_Civ}每回合产出{2_Num}金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_SCI_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}每回合产出{2_Num}[ICON_RESEARCH]科技值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_SCI_SUMMARY">
+			<Text>{1_Civ}每回合产出{2_Num}科技值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_CULT_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}每回合产出{2_Num}[ICON_CULTURE]文化值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_CULT_SUMMARY">
+			<Text>{1_Civ}每回合产出{2_Num}文化值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_FAITH_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}每回合产出{2_Num}[ICON_PEACE]信仰值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_FAITH_SUMMARY">
+			<Text>{1_Civ}每回合产出{2_Num}信仰值</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_HAPPY_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}的幸福度估计为{2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_HAPPY_SUMMARY">
+			<Text>{1_Civ}的幸福度估计为{2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_MIL_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}的军事实力评估为{2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_MIL_COMPARE">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]相比之下，{1_Civ}的实力评估为{2_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_MIL_SUMMARY">
+			<Text>{1_Civ}的军事实力评估为{2_Num}。{3_ActiveCiv}的实力为{4_Num}。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_UNITS_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}拥有{2_Num}个军事单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_UNITS_SUMMARY">
+			<Text>{1_Civ}拥有{2_Num}个军事单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_SUPPLY_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}有{2_Num}个单位处于补给不足状态</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_SUPPLY_SUMMARY">
+			<Text>{1_Civ}有{2_Num}个单位处于补给不足状态</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_NUKE_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}拥有{2_Num}个核单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_NUKE_SUMMARY">
+			<Text>{1_Civ}拥有{2_Num}个核单位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_SPY_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}拥有{2_Num}名间谍</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_SPY_SUMMARY">
+			<Text>{1_Civ}拥有{2_Num}名间谍</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SPY_LOC_LINE">
+			<Text>[ICON_BULLET]{1_Name}（{2_Rank}）位于{3_City}附近[NEWLINE]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SPY_DISPOSITION">
+			<Text>{1_Civ}间谍部署：[NEWLINE]{2_Body}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SPY_LOC_SUMMARY">
+			<Text>{1_Civ}拥有{2_Num}名间谍，分别位于：{3_Locs}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_BLDG_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}已建成{2_Num}座建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_BLDG_COMPARE">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]相比之下，{1_Civ}拥有{2_Num}座建筑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_BLDG_SUMMARY">
+			<Text>{1_Civ}拥有{2_Num}座建筑，{3_ActiveCiv}拥有{4_Num}座</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_BLDG_COST_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}每回合花费{2_Num}[ICON_GOLD]金币用于建筑维护</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_BLDG_COST_COMPARE">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]相比之下，{1_Civ}每回合花费{2_Num}[ICON_GOLD]金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_CIV_BLDG_COST_SUMMARY">
+			<Text>{1_Civ}每回合花费{2_Num}金币用于建筑维护，{3_ActiveCiv}花费{4_Num}金币</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_COMP_LAND">
+			<Text>领土</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_COMP_POP">
+			<Text>人口</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_COMP_WONDER">
+			<Text>奇迹</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_COMP_TECH">
+			<Text>科技</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SCORE_REPORT">
+			<Text>[ICON_BULLET]{1_Civ}的{2_Comp}得分为{3_Score}，总分为{4_Total}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SHARE_THEIR">
+			<Text>[NEWLINE]    这占其总得分的{1_Pct}%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SHARE_YOUR">
+			<Text>[NEWLINE]    这占你总得分的{1_Pct}%</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SCORE_COMPARE">
+			<Text>[NEWLINE][NEWLINE][ICON_BULLET]相比之下，{1_Civ}的{2_Comp}得分为{3_Score}，总分为{4_Total}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_SCORE_SUMMARY">
+			<Text>{1_Civ}的{2_Comp}得分为{3_Score}/{4_Total}，{5_ActiveCiv}的{6_Comp}得分为{7_ActiveScore}/{8_ActiveTotal}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_TOTAL_BLDG_REPORT">
+			<Text>[ICON_BULLET]总计，{1_Civ}已建成{2_Num}{3_Name}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_TOTAL_BLDG_SUMMARY">
+			<Text>{1_Civ}已建成{2_Num}{3_Name}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_TOTAL_BLDG_UNKNOWN_REPORT">
+			<Text>{1_Civ}拥有的建筑数量未知</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_R_TOTAL_BLDG_UNKNOWN_SUMMARY">
+			<Text>{1_Civ}拥有的建筑数量未知</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_CO_EO_TT_CITY">
+			<Text>城市：{1_City}{2_Capital}[NEWLINE][ICON_BULLET] 拥有者：{3_Civ}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_CITY2">
+			<Text>[NEWLINE][ICON_BULLET] 人口：{1_Pop}[NEWLINE][ICON_BULLET] 幸福度：{2_Happy}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_INTEL_HDR">
+			<Text>[NEWLINE][NEWLINE]---------------------[NEWLINE]{1_Civ}情报数据：</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_SCORE">
+			<Text>[NEWLINE][ICON_BULLET] 游戏得分：{1_Score}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_HAPPY">
+			<Text>[NEWLINE][ICON_BULLET] 文明幸福度：{1_Happy}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_ERA">
+			<Text>[NEWLINE][ICON_BULLET] 时代：{1_Era}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_GOLD">
+			<Text>[NEWLINE][ICON_BULLET] 总金币：{1_Gold} [ICON_GOLD]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_TT_NUCLEAR">
+			<Text>[NEWLINE][ICON_BULLET][COLOR_NEGATIVE_TEXT] 该文明拥有核能力！[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CO_EO_UNKNOWN_PLAYER">
+			<Text>未知玩家</Text>
+		</Row>
+
+	</Language_zh_CN>
 
 </GameData>

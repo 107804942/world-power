@@ -665,21 +665,21 @@ function RelocateAgent(agentID, city)
 			local sCapitalFlag = ""
 			if g_SelectedCity:IsCapital() then sCapitalFlag = " [ICON_CAPITAL]" end
 
-			sToolTipMessage = "City: " .. g_SelectedCity:GetName() .. sCapitalFlag .. "[NEWLINE][ICON_BULLET] Owner: " .. pOwningCiv:GetCivilizationShortDescription() 
-			sToolTipMessage = sToolTipMessage .. "[NEWLINE][ICON_BULLET] Population: " .. g_SelectedCity:GetPopulation() .. "[NEWLINE][ICON_BULLET] Happiness: " .. g_SelectedCity:GetHappiness()
+			sToolTipMessage = Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_CITY", g_SelectedCity:GetName(), sCapitalFlag, pOwningCiv:GetCivilizationShortDescription())
+			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_CITY2", g_SelectedCity:GetPopulation(), g_SelectedCity:GetHappiness())
 			
-			sToolTipMessage = sToolTipMessage .. "[NEWLINE][NEWLINE]---------------------[NEWLINE]" .. pOwningCiv:GetCivilizationAdjective() .. " Intelligence Data:"
-			sToolTipMessage = sToolTipMessage .. "[NEWLINE][ICON_BULLET] Game Score: " .. pOwningCiv:GetScore()
-			sToolTipMessage = sToolTipMessage .. "[NEWLINE][ICON_BULLET] Civ Happiness: " .. pOwningCiv:GetExcessHappiness()
+			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_INTEL_HDR", pOwningCiv:GetCivilizationAdjective())
+			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_SCORE", pOwningCiv:GetScore())
+			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_HAPPY", pOwningCiv:GetExcessHappiness())
 
-			local sTheirEraName = Locale.ConvertTextKey(GameInfo.Eras[pOwningCiv:GetCurrentEra()].Description) or "Unknown Era"		-- Era description			
-			sToolTipMessage = sToolTipMessage .. "[NEWLINE][ICON_BULLET] Era: " .. sTheirEraName 
+			local sTheirEraName = Locale.ConvertTextKey(GameInfo.Eras[pOwningCiv:GetCurrentEra()].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_ERA")
+			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_ERA", sTheirEraName)
 			
-			sToolTipMessage = sToolTipMessage .. "[NEWLINE][ICON_BULLET] Total Gold: " .. pOwningCiv:GetGold() .. " [ICON_GOLD]"
+			sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_GOLD", pOwningCiv:GetGold())
 			
 			if (Teams[pOwningCiv:GetTeam()]:IsHasTech(GameInfoTypes.TECH_NUCLEAR_FISSION)) then
 			--if (Teams[pOwningCiv:GetTeam()]:IsHasTech(GameInfoTypes.TECH_CONSTRUCTION)) then
-				sToolTipMessage = sToolTipMessage .. "[NEWLINE][ICON_BULLET][COLOR_NEGATIVE_TEXT] This civilization is nuclear capable![ENDCOLOR]"
+				sToolTipMessage = sToolTipMessage .. Locale.ConvertTextKey("TXT_KEY_CO_EO_TT_NUCLEAR")
 			end
 			--sToolTipMessage = sToolTipMessage .. "[NEWLINE]LEN: " .. string.len(sToolTipMessage)
 		end
@@ -1740,7 +1740,7 @@ function RefreshIntrigue()
 		local sortedMessages = {};
 		
 		for i,v in ipairs(intrigueMessages) do
-			local strLeaderName = "Unknown player";
+			local strLeaderName = Locale.ConvertTextKey("TXT_KEY_CO_EO_UNKNOWN_PLAYER");
 			local pPlayer = Players[v.DiscoveringPlayer];
 			local iPortraitIndex = -1;
 			local strIconAtlas = "";
@@ -2076,7 +2076,7 @@ function NotifyHumanPlayerCOIsAvailable(playerID)											-- Sends "notificati
 						iY = pCapCity:GetY() 
 					end
 				
-					SendNotification(6, "You have the possibility of launching a Covert Operation this turn", "Launching a Covert Operation is possible this turn", nil, iX, iY)
+					SendNotification(6, Locale.ConvertTextKey("TXT_KEY_CO_NOTIFY_CO_AVAILABLE_LONG"), Locale.ConvertTextKey("TXT_KEY_CO_NOTIFY_CO_AVAILABLE_FADE"), nil, iX, iY)
 					--print("Sending out launch notification, game turn " .. iGameTurn)				
 				else
 					--print("NOT Sending out launch notification, game turn " .. iGameTurn .. "   NO WORLDWIDE MISSIONS AVAILABLE!")

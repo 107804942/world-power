@@ -57,7 +57,7 @@ g_tCivReconPercentages = {	[1] = { "Current Era",						 1},				-- Function will 
 							[28] = { "Score (Tech Component)",			96}, 
 							[29] = { "Total Building Class Count",		97} }
 
-g_tReliability_Adjective =	{ "Rumor", "Possible", "Probable", "Almost Certain"}			-- Describes the quality of the report
+g_tReliability_Adjective = { Locale.ConvertTextKey("TXT_KEY_CO_R_REL_1"), Locale.ConvertTextKey("TXT_KEY_CO_R_REL_2"), Locale.ConvertTextKey("TXT_KEY_CO_R_REL_3"), Locale.ConvertTextKey("TXT_KEY_CO_R_REL_4") }
 
 g_tReliability_Coefficient = { 25, 20, 15, 10 }												-- Report data will be + or - amount from actual number	
 
@@ -114,31 +114,20 @@ function AdjustCount(iNumber, iReliabiltyIDX, bIsMinusOK)									-- Adjusts "iN
 	return iNewNumber																		-- Return the adjusted number
 end
 
-function GenerateGameDate()																	-- Returns a random date string, based on current game turn
-	local sGameYear = "Unknown"																-- Default return string is "unk"
-	local iCurrentGameYear = Game.GetGameTurnYear() or nil									-- Get game year or nil
-	if iCurrentGameYear then																-- If we have a valid game year (not nil), then
-		local sYearQualifier = "AD"															-- Default to an "AD" year
-		if iCurrentGameYear < 1 then														-- If game year is negative, then
-			sYearQualifier = "BC"															-- Change the qualifier to "BC"
+function GenerateGameDate()
+	local sGameYear = Locale.ConvertTextKey("TXT_KEY_CO_R_DATE_UNKNOWN")
+	local iCurrentGameYear = Game.GetGameTurnYear() or nil
+	if iCurrentGameYear then
+		local sYearQualifier = Locale.ConvertTextKey("TXT_KEY_CO_R_DATE_AD")
+		if iCurrentGameYear < 1 then
+			sYearQualifier = Locale.ConvertTextKey("TXT_KEY_CO_R_DATE_BC")
 		end
-		local iReportDate = math.random(1, 28)												-- Generate a random day of month
-		local sSuffix = "th"																-- Default suffix for ordinal numbers		
-		if (iReportDate == 1) or (iReportDate == 21) then									-- CHange the DOM suffix if needed
-			sSuffix = "st"
-		elseif (iReportDate == 2) or (iReportDate == 22) then
-			sSuffix = "nd"
-		elseif (iReportDate == 3) or (iReportDate == 23) then
-			sSuffix = "rd"
-		end
-		local iMonthIdx = math.random(1, 12)												-- Get month, 1..12
-		local sMonth = string.sub(g_tMonths[iMonthIdx], 1, 3)								-- Set month string at first 3 letters of month
-		if iMonthIdx ~= 5 then																-- If month is not May, then, ...
-			sMonth = sMonth .. "."															-- Add a period at the end of the abbreviation
-		end
-		sGameYear =  sMonth .. " " .. iReportDate .. sSuffix .. ", " ..  math.abs(iCurrentGameYear) .. " " .. sYearQualifier  -- Build date string
-	end	
-	return sGameYear																		-- Return date string
+		local iReportDate = math.random(1, 28)
+		local iMonthIdx = math.random(1, 12)
+		local sMonth = Locale.ConvertTextKey("TXT_KEY_CO_R_MONTH_" .. iMonthIdx)
+		sGameYear = Locale.ConvertTextKey("TXT_KEY_CO_R_DATE_FORMAT", sMonth, iReportDate, sYearQualifier, math.abs(iCurrentGameYear))
+	end
+	return sGameYear
 end
 
 -- ===============================================================================================
@@ -153,7 +142,7 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 	local sActivePlayerShortDescription = Players[Game.GetActivePlayer()]:GetCivilizationShortDescription()		-- Active player's short description
 	local sActivePlayerAdjective = Players[Game.GetActivePlayer()]:GetCivilizationAdjective()	-- Active player's adjective
 
-	local sReportingAgentName = g_sSelectedAgentName or "Unknown Agent"						-- Get unique short name for this unit 
+	local sReportingAgentName = g_sSelectedAgentName or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_AGENT")
 	local sSpyRank = Locale.ConvertTextKey("TXT_KEY_SPY_RANK_" .. g_iSelectedAgentRank-1)	-- Text version of spy rank
 
 
@@ -168,8 +157,8 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 	--end
 	
 	local sReconHeader = ""	
-	local sReconReport = "Reporting Spy:  " .. sReportingAgentName .. " (" .. sSpyRank .. ")[NEWLINE]"	 
-	sReconReport = sReconReport .. "Signed: " .. sReportDate .. "[NEWLINE][NEWLINE]"
+	local sReconReport = Locale.ConvertTextKey("TXT_KEY_CO_R_REPORTING_SPY", sReportingAgentName, sSpyRank) .. "[NEWLINE]"
+	sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SIGNED", sReportDate) .. "[NEWLINE][NEWLINE]"
 	local sReconSummary = ""	
 	
 	local iUnitLevel = g_iSelectedAgentRank or 1											-- Get the level of the operator unit
@@ -213,82 +202,82 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetCityUnits = AdjustCount(iTargetCityUnits, iReliabiltyIDX, false)			-- Adjust report results based on quality of report
 			iForeignUnits = AdjustCount(iForeignUnits, iReliabiltyIDX, false)				-- Adjust report results based on quality of report
 									
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " has " .. iTargetCityUnits .. " of its units nearby[NEWLINE]"
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " has " .. iForeignUnits .. " foreign units nearby"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has " .. iTargetCityUnits .. " friendly units nearby"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_UNITS_REPORT", pTargetCity:GetName(), iTargetCityUnits)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_FOREIGN_UNITS", pTargetCity:GetName(), iForeignUnits)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_UNITS_SUMMARY", pTargetCity:GetName(), iTargetCityUnits)
 
 		-- ======================		Report:	Local gold production	=========================
 		elseif iReconReportIDX == 2 then			
 			local iTargetCityGold = pTargetCity:GetYieldRate(YieldTypes.YIELD_GOLD)			-- Get city's yield of gold per turn
 			iTargetCityGold = AdjustCount(iTargetCityGold, iReliabiltyIDX, true)			-- Adjust report results based on quality of report
 
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityGold .. " [ICON_GOLD] gold per turn"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityGold .. " gold per turn"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_GOLD_REPORT", pTargetCity:GetName(), iTargetCityGold)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_GOLD_SUMMARY", pTargetCity:GetName(), iTargetCityGold)
 			
 		-- ======================		Report:	Local science production	=========================
 		elseif iReconReportIDX == 3 then	
 			local iTargetCityScience = pTargetCity:GetYieldRate(YieldTypes.YIELD_SCIENCE)	-- Get city's yield of science per turn
 			iTargetCityScience = AdjustCount(iTargetCityScience, iReliabiltyIDX, true)		-- Adjust report results based on quality of report
 
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityScience .. " [ICON_RESEARCH] science per turn"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityScience .. " science per turn"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_SCI_REPORT", pTargetCity:GetName(), iTargetCityScience)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_SCI_SUMMARY", pTargetCity:GetName(), iTargetCityScience)
 
 		-- ======================		Report:	Local culture production	=========================
 		elseif iReconReportIDX == 4 then													
 			local iTargetCityCulture = pTargetCity:GetYieldRate(YieldTypes.YIELD_CULTURE)	-- Get city's yield of culture per turn
 			iTargetCityCulture = AdjustCount(iTargetCityCulture, iReliabiltyIDX, false)		-- Adjust report results based on quality of report
 
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityCulture .. " [ICON_CULTURE] culture per turn"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityCulture .. " culture per turn"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_CULT_REPORT", pTargetCity:GetName(), iTargetCityCulture)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_CULT_SUMMARY", pTargetCity:GetName(), iTargetCityCulture)
 
 		-- ======================		Report:	Local faith production	=========================
 		elseif iReconReportIDX == 5 then		
 			local iTargetCityFaith = pTargetCity:GetYieldRate(YieldTypes.YIELD_FAITH)		-- Get city's yield of faith per turn
 			iTargetCityFaith = AdjustCount(iTargetCityFaith, iReliabiltyIDX, false)			-- Adjust report results based on quality of report
 
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityFaith .. " [ICON_PEACE] faith per turn"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " generates " .. iTargetCityFaith .. " faith per turn"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_FAITH_REPORT", pTargetCity:GetName(), iTargetCityFaith)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_FAITH_SUMMARY", pTargetCity:GetName(), iTargetCityFaith)
 		
 		-- ======================		Report:	Local happiness	=========================
 		elseif iReconReportIDX == 6 then		
 			local iTargetCityHappiness = pTargetCity:GetLocalHappiness()					-- Get city's happiness level
 			iTargetCityHappiness = AdjustCount(iTargetCityHappiness, iReliabiltyIDX, true)	-- Adjust report results based on quality of report
 
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " has local happiness of [ICON_HAPPINESS_1] " .. iTargetCityHappiness
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has local happiness of " .. iTargetCityHappiness	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_HAPPY_REPORT", pTargetCity:GetName(), iTargetCityHappiness)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_HAPPY_SUMMARY", pTargetCity:GetName(), iTargetCityHappiness)
 	
 		-- ======================		Report:	Local number of buildings	=========================
 		elseif iReconReportIDX == 7 then								
 			local iTargetCityBuildingCount = pTargetCity:GetNumBuildings()					-- Get city's total number of buildings
 			iTargetCityBuildingCount = AdjustCount(iTargetCityBuildingCount, iReliabiltyIDX, false)	-- Adjust report results based on quality of report
 
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " has " .. iTargetCityBuildingCount .. " buildings"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has " .. iTargetCityBuildingCount .. " buildings"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_BLDG_REPORT", pTargetCity:GetName(), iTargetCityBuildingCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_BLDG_SUMMARY", pTargetCity:GetName(), iTargetCityBuildingCount)
 			
 		-- ======================		Report:	Local number of wonders	=========================
 		elseif iReconReportIDX == 8 then				
 			local iTargetCityWonderCount = 0
-			local sWonderType = "National"
+			local sWonderType = Locale.ConvertTextKey("TXT_KEY_CO_R_WONDER_NATIONAL")
 			if math.random(1, 100) < 66 then
 				iTargetCityWonderCount = pTargetCity:GetNumNationalWonders()				-- Get city's total number of buildings
 			else
 				iTargetCityWonderCount = pTargetCity:GetNumWorldWonders()					-- Get city's total number of buildings
-				sWonderType = "World"
+				sWonderType = Locale.ConvertTextKey("TXT_KEY_CO_R_WONDER_WORLD")
 			end			
 			iTargetCityWonderCount = AdjustCount(iTargetCityWonderCount, iReliabiltyIDX, false)	-- Adjust report results based on quality of report
-			sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " has " .. iTargetCityWonderCount .. " " .. sWonderType .. " Wonders"
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has " .. iTargetCityWonderCount .. " " .. sWonderType .. " Wonders"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_WONDER_REPORT", pTargetCity:GetName(), iTargetCityWonderCount, sWonderType)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_WONDER_SUMMARY", pTargetCity:GetName(), iTargetCityWonderCount, sWonderType)
 	
 		-- ======================		Report:	Local list of world wonders	=========================     iReconReliabilityScore
 		elseif iReconReportIDX == 9 then		
-			sReconReport = sReconReport .. "The city of " .. pTargetCity:GetName() .. " has these World Wonders:[NEWLINE]"		-- Set up report header
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_WORLD_WONDERS_HDR", pTargetCity:GetName())
 			local iBuildingCount = 0														-- Track the number of buildings found - used if no buildings are found and for summary report
 			for Building in GameInfo.Buildings() do											-- Cycle through all building types				
 				if pTargetCity:GetNumBuilding(Building.ID) > 0 then							-- Does this city have this building?
 					if GameInfo.BuildingClasses[GameInfo.Buildings[Building.ID].BuildingClass].MaxGlobalInstances > -1 then		-- World Wonder						
 						local iAdjustedSpyCapability = 82 + (iUnitLevel * 3)				-- Higher level spies have better chance; 85% for Level 1, and 94% for Level 4																	
 						if math.random(1, 100 ) < iAdjustedSpyCapability then
-							local sWonderName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or "Unknown Wonder"		-- Update report
+							local sWonderName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_WONDER")		-- Update report
 							sReconReport = sReconReport .. "[ICON_BULLET]" .. sWonderName .. "[NEWLINE]"							
 							iBuildingCount = iBuildingCount + 1								-- Bump building count
 						end				
@@ -296,20 +285,20 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				end
 			end
 			if iBuildingCount == 0 then														-- If no World wonders in pTargetCity, update report accordingly
-				sReconReport = sReconReport .. "[ICON_BULLET]None[NEWLINE]"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_NONE_LINE")
 			end					
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has constructed " .. iBuildingCount .. " World Wonders"				
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_WORLD_WONDERS_CNT", pTargetCity:GetName(), iBuildingCount)
 
 		-- ======================		Report:	Local list of national wonder =========================
 		elseif iReconReportIDX == 10 then	
-			sReconReport = sReconReport .. "The city of " .. pTargetCity:GetName() .. " has these National Wonders:[NEWLINE]"		-- Set up report header
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_NAT_WONDERS_HDR", pTargetCity:GetName())
 			local iBuildingCount = 0														-- Track the number of buildings found - used if no buildings are found and for summary report
 			for Building in GameInfo.Buildings() do											-- Cycle through all building types				
 				if pTargetCity:GetNumBuilding(Building.ID) > 0 then							-- Does this city have this building?
 					if GameInfo.BuildingClasses[GameInfo.Buildings[Building.ID].BuildingClass].MaxPlayerInstances > -1 then		-- National Wonder
 						local iAdjustedSpyCapability = 80 + (iUnitLevel * 3)				-- Higher level spies have better chance; 83% for Level 1, and 92% for Level 4																	
 						if math.random(1, 100 ) < iAdjustedSpyCapability then
-							local sWonderName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or "Unknown Wonder"		-- Update report
+							local sWonderName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_WONDER")		-- Update report
 							sReconReport = sReconReport .. "[ICON_BULLET]" .. sWonderName .. "[NEWLINE]"							
 							iBuildingCount = iBuildingCount + 1								-- Bump building count
 						end				
@@ -317,13 +306,13 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				end
 			end
 			if iBuildingCount == 0 then														-- If no national wonders in pTargetCity, update report accordingly
-				sReconReport = sReconReport .. "[ICON_BULLET]None[NEWLINE]"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_NONE_LINE")
 			end					
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has constructed " .. iBuildingCount .. " National Wonders"	
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_NAT_WONDERS_CNT", pTargetCity:GetName(), iBuildingCount)
 
 		-- ======================		Report:	Local list of buildings	=========================
 		elseif iReconReportIDX == 11 then
-			sReconReport = sReconReport .. "The city of " .. pTargetCity:GetName() .. " has these buildings:[NEWLINE]"		-- Set up report header
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_BUILDINGS_HDR", pTargetCity:GetName())
 			local iBuildingCount = 0														-- Track the number of buildings found - used if no buildings are found and for summary report
 			for Building in GameInfo.Buildings() do											-- Cycle through all building types				
 				if pTargetCity:GetNumBuilding(Building.ID) > 0 then							-- Does this city have this building?
@@ -331,7 +320,7 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 							(GameInfo.BuildingClasses[GameInfo.Buildings[Building.ID].BuildingClass].MaxPlayerInstances  == -1) then		-- it's not a national wonder				
 						local iAdjustedSpyCapability = 80 + (iUnitLevel * 3)				-- Higher level spies have better chance; 83% for Level 1, and 92% for Level 4																	
 						if math.random(1, 100 ) < iAdjustedSpyCapability then
-							local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or "Unknown Building"		-- Update report
+							local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_BUILDING")		-- Update report
 							sReconReport = sReconReport .. "[ICON_BULLET]" .. sBuildingName .. "[NEWLINE]"							
 							iBuildingCount = iBuildingCount + 1								-- Bump building count
 						end				
@@ -339,9 +328,9 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				end
 			end
 			if iBuildingCount == 0 then														-- If no buildings in pTargetCity, update report accordingly
-				sReconReport = sReconReport .. "[ICON_BULLET]None[NEWLINE]"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_NONE_LINE")
 			end					
-			sReconSummary = "The city of " .. pTargetCity:GetName() .. " has constructed " .. iBuildingCount .. " buildings"	
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_BUILDINGS_CNT", pTargetCity:GetName(), iBuildingCount)
 
 		-- ======================		Report:	Current production	=========================
 		elseif iReconReportIDX == 12 then	
@@ -355,20 +344,20 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iPercentCompleted = math.floor((iHammersInvested / iHammersNeeded) * 100)		-- Get percent completed based on "adjusted" completion
 
 			if iBuildingProduced ~= -1 then													-- City is producing a building
-				local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iBuildingProduced].Description) or "Unknown Building"		-- Building description
-				sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " is constructing:[NEWLINE]          " .. sBuildingName .. " (" .. iPercentCompleted .. "% completed)"
-				sReconSummary = "The city of " .. pTargetCity:GetName() .. " is constructing: " .. sBuildingName .. " (" .. iPercentCompleted .. "%)"
+				local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iBuildingProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_BUILDING")		-- Building description
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_BUILDING_PROG", pTargetCity:GetName(), sBuildingName, iPercentCompleted)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_BUILDING_PROG_S", pTargetCity:GetName(), sBuildingName, iPercentCompleted)
 			elseif iProjectProduced ~= -1 then												-- City is producing a project
-				local sProjectName = Locale.ConvertTextKey(GameInfo.Projects[iProjectProduced].Description) or "Unknown Project"
-				sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " is contributing to Project:[NEWLINE]          " .. sProjectName 		
-				sReconSummary = "The city of " .. pTargetCity:GetName() .. " is working on Project: " .. sProjectName 
+				local sProjectName = Locale.ConvertTextKey(GameInfo.Projects[iProjectProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_PROJECT")
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_PROJECT_PROG", pTargetCity:GetName(), sProjectName)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_PROJECT_PROG_S", pTargetCity:GetName(), sProjectName)
 			elseif iUnitProduced ~= -1 then													-- City is producing a unit
-				local sUnitName = Locale.ConvertTextKey(GameInfo.Units[iUnitProduced].Description) or "Unknown Unit"
-				sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " is training:[NEWLINE]          " .. sUnitName .. " (" .. iPercentCompleted .. "% completed)"				
-				sReconSummary = "The city of " .. pTargetCity:GetName() .. " is training: " .. sUnitName .. " (" .. iPercentCompleted .. "%)"
+				local sUnitName = Locale.ConvertTextKey(GameInfo.Units[iUnitProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_UNIT")
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_UNIT_PROG", pTargetCity:GetName(), sUnitName, iPercentCompleted)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_UNIT_PROG_S", pTargetCity:GetName(), sUnitName, iPercentCompleted)
 			else																			-- City producing something that cannot be determined
-				sReconReport = sReconReport .. "[ICON_BULLET]The city of " .. pTargetCity:GetName() .. " is not constructing a Building, Project, or Unit"
-				sReconSummary = "The city of " .. pTargetCity:GetName() .. " is producing an unknown item"	
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_NOT_BUILDING", pTargetCity:GetName())
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CITY_UNKNOWN_ITEM", pTargetCity:GetName())
 			end						
 		else
 			print("Unknown local report - problem....  iReconReportIDX: " .. iReconReportIDX)
@@ -387,27 +376,27 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 						
 		-- ======================		Report: Current Era		=========================
 		if iReconReportIDX == 1 then					
-			local sEraName = "Unknown Era"
+			local sEraName = Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_ERA")
 			local sArticleName = "an"
 			local iTargetPlayerEra = pTargetPlayer:GetCurrentEra()							-- Get target civ's current era
 			local iAdjustedSpyCapability = 80 + (iUnitLevel * 3)							-- Higher level spies have better chance; 83% for Level 1, and 92% for Level 4
 			if (iTargetPlayerEra) and (math.random(1, 100 ) < iAdjustedSpyCapability) then		-- Is in a valid era and about 90% of the time, get the tech report right; otherwise "unknown era"			
-				sEraName = Locale.ConvertTextKey(GameInfo.Eras[iTargetPlayerEra].Description) or "Unknown Era"		-- Era description
+				sEraName = Locale.ConvertTextKey(GameInfo.Eras[iTargetPlayerEra].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_ERA")		-- Era description
 				sArticleName = "the"
 			end
-			sReconReport = sReconReport .. "[ICON_BULLET]The " .. sTargetPlayerAdjective .. " civilization is in " .. sArticleName .. " " .. sEraName
-			sReconSummary = "The " .. sTargetPlayerAdjective .. " civilization is in " .. sArticleName .. " " .. sEraName
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_ERA_REPORT", sTargetPlayerAdjective, sEraName)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_ERA_SUMMARY", sTargetPlayerAdjective, sEraName)
 
 		-- ======================		Report:	Tech being researched	=========================
 		elseif iReconReportIDX == 2 then	
-			local sTechName = "an Unknown Tech"												-- Default tech string to unknown
+			local sTechName = Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_TECH")												-- Default tech string to unknown
 			local iTargetPlayerTechRearching = pTargetPlayer:GetCurrentResearch()			-- Get target civ's current tech research
 			local iAdjustedSpyCapability = 80 + (iUnitLevel * 3)							-- Higher level spies have better chance; 83% for Level 1, and 92% for Level 4						
 			if (iTargetPlayerTechRearching >= 0) and (math.random(1, 100 ) < iAdjustedSpyCapability) then		-- Is researching a valid tech and about 90% of the time, get the tech report right; otherwise "unknown tech"
 				sTechName = Locale.ConvertTextKey(GameInfo.Technologies[iTargetPlayerTechRearching].Description)		-- Tech description	
 			end
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " is researching " .. sTechName
-			sReconSummary = sTargetPlayerShortDescription .. " is researching " .. sTechName
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_RESEARCH_REPORT", sTargetPlayerShortDescription, sTechName)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_RESEARCH_SUMMARY", sTargetPlayerShortDescription, sTechName)
 			
 		-- ======================		Report:	Number of researched techs	=========================
 		elseif iReconReportIDX == 3 then
@@ -415,9 +404,9 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iActivePlayerTechCount = pActivePlayerTeam:GetTeamTechs():GetNumTechsKnown()		-- Get total techs active player has discovered
 			local iTargetTeamTechCount = pTargetTeam:GetTeamTechs():GetNumTechsKnown()		-- Get total techs discovered by target team/player
 			iTargetTeamTechCount = AdjustCount(iTargetTeamTechCount, iReliabiltyIDX, false)	-- Adjust report results based on quality of report					
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has researched " .. iTargetTeamTechCount .. " technologies"			
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerShortDescription .. " has " .. iActivePlayerTechCount .. " techs"						
-			sReconSummary = sTargetPlayerShortDescription .. " has researched " .. iTargetTeamTechCount .. " technologies"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_TECH_COUNT_REPORT", sTargetPlayerShortDescription, iTargetTeamTechCount)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_TECH_COMPARE", sActivePlayerShortDescription, iActivePlayerTechCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_TECH_COUNT_SUMMARY", sTargetPlayerShortDescription, iTargetTeamTechCount)
 
 		-- ======================		Report:	Tech research progress	=========================
 		elseif iReconReportIDX == 4 then													-- Note: displayed tech is always correct; turns until completion is variable					
@@ -427,12 +416,12 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 
 			if iTargetPlayerTechRearching >= 0 then
 				local sTechName = Locale.ConvertTextKey(GameInfo.Technologies[iTargetPlayerTechRearching].Description)				
-				sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " is researching " .. sTechName
-				sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]Estimated turns until discovery: " .. iResearchTurnsLeft
-				sReconSummary = sTargetPlayerAdjective .. " will discover " .. sTechName .. " in " .. iResearchTurnsLeft .. " turns"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_RESEARCH_REPORT", sTargetPlayerShortDescription, sTechName)
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_TECH_ETA_REPORT", iResearchTurnsLeft)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_TECH_ETA_SUMMARY", sTargetPlayerAdjective, iResearchTurnsLeft, sTechName)
 			else
-				sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " is researching an unknown tech"
-				sReconSummary = sTargetPlayerShortDescription .. " is researching an unknown tech"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_RESEARCH_UNKNOWN_REPORT", sTargetPlayerShortDescription)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_RESEARCH_UNKNOWN_SUMMARY", sTargetPlayerShortDescription)
 			end			
 
 		-- ======================		Report:	Policy progress	=========================
@@ -442,23 +431,23 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iCultureNextPolicyCost = pTargetPlayer:GetNextPolicyCost()				-- Determine cost of next policy
 			local iTurnsRemaining =  math.floor((iCultureNextPolicyCost - iCultureOnHand) / iCulturePerTurn)		-- Basec on culture per turn, figure out how long until next policy is available
 			iTurnsRemaining = AdjustCount(iTurnsRemaining, iReliabiltyIDX, false)			-- Adjust report results based on quality of report								
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " will adopt its next social policy in " .. iTurnsRemaining .. " turns"
-			sReconSummary = sTargetPlayerShortDescription .. " will adopt its next social policy in " .. iTurnsRemaining .. " turns"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_POLICY_ETA_REPORT", sTargetPlayerShortDescription, iTurnsRemaining)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_POLICY_ETA_SUMMARY", sTargetPlayerShortDescription, iTurnsRemaining)
 
 		-- ======================		Report:	Golden Age progress	=========================
 		elseif iReconReportIDX == 6 then				
 			local iGATurns = pTargetPlayer:GetGoldenAgeTurns()								-- Get the number of GA turns left for target civ; if > 0 then they're in a GA
 			if iGATurns > 0 then				
 				iGATurns = AdjustCount(iGATurns, iReliabiltyIDX, false)						-- Adjust report results based on quality of report					
-				sReconReport = sReconReport .. sTargetPlayerShortDescription .. " is enjoying a Golden Age for " .. iGATurns .. " more turns"
-				sReconSummary = sTargetPlayerShortDescription .. " is enjoying a Golden Age for " .. iGATurns .. " more turns"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_GOLDEN_REPORT", sTargetPlayerShortDescription, iGATurns)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_GOLDEN_SUMMARY", sTargetPlayerShortDescription, iGATurns)
 			else																			-- Target civ is not in a GA
 				local iGAMeter = pTargetPlayer:GetGoldenAgeProgressMeter()					-- Get target civ progress to their next GA
 				local iGAThreshold = pTargetPlayer:GetGoldenAgeProgressThreshold()			-- What is the threshold for that next GA
 				iGAMeter = AdjustCount(iGAMeter, iReliabiltyIDX, false)						-- Adjust report results based on quality of report	
 				iGAThreshold = AdjustCount(iGAThreshold, iReliabiltyIDX, false)				-- Adjust report results based on quality of report								
-				sReconReport = sReconReport .. "The " .. sTargetPlayerAdjective .. " Golden Age meter looks like: " .. iGAMeter .. "/" .. iGAThreshold					
-				sReconSummary =  "The " .. sTargetPlayerAdjective .. " Golden Age meter looks like: " .. iGAMeter .. "/" .. iGAThreshold	
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_GA_METER_REPORT", sTargetPlayerAdjective, iGAMeter, iGAThreshold)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_GA_METER_SUMMARY", sTargetPlayerAdjective, iGAMeter, iGAThreshold)
 			end			
 
 		-- ======================		Report:	Wonder being built anywhere?	=========================
@@ -473,7 +462,7 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 						local iAdjustedSpyCapability = 70 + (iUnitLevel * 3)							-- Higher level spies have better chance; 73% for Level 1, and 82% for Level 4																	
 						if math.random(1, 100) < iAdjustedSpyCapability then							-- Successfully discovered building						
 							iNumWondersFound = iNumWondersFound + 1										-- Increment total reported wonders counter
-							local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iBuildingProduced].Description) or "Unknown Building"		-- Building description							
+							local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iBuildingProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_BUILDING")		-- Building description							
 							local turnsleft = pTargCity:GetBuildingProductionTurnsLeft( iBuildingProduced )
 							tWonderInfo[iNumWondersFound] = { pTargCity:GetName(), sBuildingName, turnsleft}						
 						end
@@ -481,8 +470,8 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				end
 			end						
 			if iNumWondersFound == 0 then
-				sReconReport = sReconReport .. sTargetPlayerShortDescription .. " is not constructing any wonders"
-				sReconSummary = sTargetPlayerShortDescription .. " is not constructing any wonders"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_WONDER_NONE_REPORT", sTargetPlayerShortDescription)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_WONDER_NONE_SUMMARY", sTargetPlayerShortDescription)
 			else				
 				local iIndex = math.random(1, #tWonderInfo)
 				local sTurnCompletionReport = ""
@@ -490,11 +479,11 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				if iReconReportIDX == 8 then
 					local iTurnsToComplete = tWonderInfo[iIndex][3]
 					iTurnsToComplete = AdjustCount(iTurnsToComplete, iReliabiltyIDX, false)		-- Adjust report results based on quality of report	
-					sTurnCompletionReport = "        Turns until Completion: " .. iTurnsToComplete
-					sTurnCompletionSummary = " in " .. iTurnsToComplete .. " turns"
+					sTurnCompletionReport = Locale.ConvertTextKey("TXT_KEY_CO_R_TURNS_COMPLETION", iTurnsToComplete)
+					sTurnCompletionSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_IN_TURNS", iTurnsToComplete)
 				end
-				sReconReport = sReconReport .. sTargetPlayerShortDescription .. " is constructing the " .. tWonderInfo[iIndex][2] .. "[NEWLINE]Location: " .. tWonderInfo[iIndex][1] .. sTurnCompletionReport
-				sReconSummary = sTargetPlayerShortDescription .. " is constructing the " .. tWonderInfo[iIndex][2] .. " near " .. tWonderInfo[iIndex][1] .. sTurnCompletionSummary
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_WONDER_BUILDING_REPORT", sTargetPlayerShortDescription, tWonderInfo[iIndex][2], tWonderInfo[iIndex][1], sTurnCompletionReport)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_WONDER_BUILDING_SUMMARY", sTargetPlayerShortDescription, tWonderInfo[iIndex][2], tWonderInfo[iIndex][1], sTurnCompletionSummary)
 			end			
 
 		-- ======================		Report:	Wonder progress?	=========================
@@ -506,9 +495,9 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iWorldWonderCount = Game.GetNumWorldWonders()								-- Get total world wonders			
 			iWorldWonderCount = AdjustCount(iWorldWonderCount, iReliabiltyIDX, false)		-- Adjust report results based on quality of report					
 
-			sReconReport = sReconReport .. "[ICON_BULLET]Based on discussions with Operatives with other civilizations,"			
-			sReconReport = sReconReport .. "[NEWLINE]       the estimated number of World Wonders is " .. iWorldWonderCount						
-			sReconSummary = "The estimated number of completed World Wonders is " .. iWorldWonderCount
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_WORLD_WONDERS_EST_1")
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_WORLD_WONDERS_EST_2", iWorldWonderCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_WORLD_WONDERS_EST_SUMMARY", iWorldWonderCount)
 
 		-- ======================		Report: Number of unlocked policies	=========================
 		elseif iReconReportIDX == 10 then
@@ -516,44 +505,44 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iTargetPlayerPolicyCount = pTargetPlayer:GetNumPolicies()					-- Get total techs discovered by target team/player
 			
 			iTargetPlayerPolicyCount = AdjustCount(iTargetPlayerPolicyCount, iReliabiltyIDX, false)		-- Adjust report results based on quality of report					
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has adopted " .. iTargetPlayerPolicyCount .. " social policies"			
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerShortDescription .. " has " .. iActivePlayerPolicyCount .. " policies"						
-			sReconSummary = sTargetPlayerShortDescription .. " has adopted " .. iTargetPlayerPolicyCount .. " policies"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_POLICY_COUNT_REPORT", sTargetPlayerShortDescription, iTargetPlayerPolicyCount)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_POLICY_COMPARE", sActivePlayerShortDescription, iActivePlayerPolicyCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_POLICY_COUNT_SUMMARY", sTargetPlayerShortDescription, iTargetPlayerPolicyCount)
 
 		-- ======================		Report:	Global gold production	=========================
 		elseif iReconReportIDX == 11 then
 			local iGoldPerTurn = pTargetPlayer:CalculateGoldRate()							-- Get target civ gold per turn
 			iGoldPerTurn = AdjustCount(iGoldPerTurn, iReliabiltyIDX, true)					-- Adjust report results based on quality of report
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " generates " .. iGoldPerTurn .. " [ICON_GOLD] Gold per turn"						
-			sReconSummary = sTargetPlayerShortDescription .. " generates " .. iGoldPerTurn .. " Gold per turn"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_GOLD_REPORT", sTargetPlayerShortDescription, iGoldPerTurn)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_GOLD_SUMMARY", sTargetPlayerShortDescription, iGoldPerTurn)
 
 		-- ======================		Report:	Global science production	=========================
 		elseif iReconReportIDX == 12 then
 			local iSciencePerTurn = pTargetPlayer:GetScience()								-- Get target civ gold per turn
 			iSciencePerTurn = AdjustCount(iSciencePerTurn, iReliabiltyIDX, true)			-- Adjust report results based on quality of report				
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " generates " .. iSciencePerTurn .. " [ICON_RESEARCH] Science per turn"						
-			sReconSummary = sTargetPlayerShortDescription .. " generates " .. iSciencePerTurn .. " Science per turn"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_SCI_REPORT", sTargetPlayerShortDescription, iSciencePerTurn)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_SCI_SUMMARY", sTargetPlayerShortDescription, iSciencePerTurn)
 
 		-- ======================		Report:	Global culture production	=========================
 		elseif iReconReportIDX == 13 then
 			local iCulturePerTurn = pTargetPlayer:GetTotalJONSCulturePerTurn()				-- Get how much culture is being generated each turn			
 			iCulturePerTurn = AdjustCount(iCulturePerTurn, iReliabiltyIDX, false)			-- Adjust report results based on quality of report
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " generates " .. iCulturePerTurn .. " [ICON_CULTURE] Culture per turn"						
-			sReconSummary = sTargetPlayerShortDescription .. " generates " .. iCulturePerTurn .. " Culture per turn"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_CULT_REPORT", sTargetPlayerShortDescription, iCulturePerTurn)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_CULT_SUMMARY", sTargetPlayerShortDescription, iCulturePerTurn)
 
 		-- ======================		Report:	Global faith production	=========================
 		elseif iReconReportIDX == 14 then
 			local iFaithPerTurn = pTargetPlayer:GetTotalFaithPerTurn()						-- Get how much culture is being generated each turn			
 			iFaithPerTurn = AdjustCount(iFaithPerTurn, iReliabiltyIDX, false)				-- Adjust report results based on quality of report
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " generates " .. iFaithPerTurn .. " [ICON_PEACE] Faith per turn"						
-			sReconSummary = sTargetPlayerShortDescription .. " generates " .. iFaithPerTurn .. " Faith per turn"	
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_FAITH_REPORT", sTargetPlayerShortDescription, iFaithPerTurn)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_FAITH_SUMMARY", sTargetPlayerShortDescription, iFaithPerTurn)
 
 		-- ======================		Report:	Global happiness	=========================
 		elseif iReconReportIDX == 15 then
 			local iHappiness = pTargetPlayer:GetExcessHappiness()							-- Get current excess happiness
 			iHappiness = AdjustCount(iHappiness, iReliabiltyIDX, true)						-- Adjust report results based on quality of report			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " happiness is estimated at " .. iHappiness
-			sReconSummary = sTargetPlayerAdjective .. " happiness is estimated at " .. iHappiness
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_HAPPY_REPORT", sTargetPlayerAdjective, iHappiness)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_HAPPY_SUMMARY", sTargetPlayerAdjective, iHappiness)
 
 		-- ======================		Report:	Military might	=========================
 		elseif iReconReportIDX == 16 then
@@ -562,23 +551,23 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			local iFriendlyMilMight = Players[Game.GetActivePlayer()]:GetMilitaryMight()	-- Get friendly military might setting
 			iTargetMilMight = AdjustCount(iTargetMilMight, iReliabiltyIDX, false)			-- Adjust report results based on quality of report					
 			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " military strength assessed at " .. iTargetMilMight			
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerAdjective .. " strength assessed at " .. iFriendlyMilMight
-			sReconSummary = sTargetPlayerAdjective .. " military strength assessed at " .. iTargetMilMight	.. ".  " .. sActivePlayerAdjective .. " might is " .. iFriendlyMilMight .. "."
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_MIL_REPORT", sTargetPlayerAdjective, iTargetMilMight)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_MIL_COMPARE", sActivePlayerAdjective, iFriendlyMilMight)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_MIL_SUMMARY", sTargetPlayerAdjective, iTargetMilMight, sActivePlayerAdjective, iFriendlyMilMight)
 			
 		-- ======================		Report:	Total military unit count	=========================
 		elseif iReconReportIDX == 17 then
 			local iTargetUnitCount = pTargetPlayer:GetNumMilitaryUnits()					-- Get target military unit count
 			iTargetUnitCount = AdjustCount(iTargetUnitCount, iReliabiltyIDX, false)			-- Adjust report results based on quality of report			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has " .. iTargetUnitCount .. " military units"
-			sReconSummary = sTargetPlayerShortDescription .. " has " .. iTargetUnitCount .. " military units"		
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_UNITS_REPORT", sTargetPlayerShortDescription, iTargetUnitCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_UNITS_SUMMARY", sTargetPlayerShortDescription, iTargetUnitCount)
 		
 		-- ======================		Report:	Total unit out of supply count	=========================
 		elseif iReconReportIDX == 18 then
 			local iTargetUnitCount = pTargetPlayer:GetNumUnitsOutOfSupply()					-- Get target units out of supply
 			iTargetUnitCount = AdjustCount(iTargetUnitCount, iReliabiltyIDX, false)			-- Adjust report results based on quality of report			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has " .. iTargetUnitCount .. " units out of supply"
-			sReconSummary = sTargetPlayerShortDescription .. " has " .. iTargetUnitCount .. " units out of supply"		
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_SUPPLY_REPORT", sTargetPlayerShortDescription, iTargetUnitCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_SUPPLY_SUMMARY", sTargetPlayerShortDescription, iTargetUnitCount)
 		
 		-- ======================		Report:	Total nuclear unit count	=========================
 		elseif iReconReportIDX == 19 then
@@ -586,16 +575,16 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetUnitCount = AdjustCount(iTargetUnitCount, iReliabiltyIDX, false)			-- Adjust report results based on quality of report						
 			local iTargetPlayerEra = pTargetPlayer:GetCurrentEra()							-- Get target civ's current era
 			if iTargetPlayerEra < GameInfo.Eras["ERA_MODERN"].ID then iTargetUnitCount = 0 end	-- If target's era is earlier than Modern, no possibility of a mistake like this			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has " .. iTargetUnitCount .. " nuclear units"
-			sReconSummary = sTargetPlayerShortDescription .. " has " .. iTargetUnitCount .. " nuclear units"				
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_NUKE_REPORT", sTargetPlayerShortDescription, iTargetUnitCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_NUKE_SUMMARY", sTargetPlayerShortDescription, iTargetUnitCount)
 		
 		-- ======================		Report:	Total spy count	=========================
 		elseif iReconReportIDX == 20 then
 			local tTargetSpyInfo = pTargetPlayer:GetEspionageSpies()						-- Get Spy Table data
 			local iSpyCount = #tTargetSpyInfo												-- Count rows for spy count
 			iSpyCount = AdjustCount(iSpyCount, iReliabiltyIDX, false)						-- Adjust report results based on quality of report; neg numbers NOT ok			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has " .. iSpyCount .. " spies"
-			sReconSummary = sTargetPlayerShortDescription .. " has " .. iSpyCount .. " spies"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_SPY_REPORT", sTargetPlayerShortDescription, iSpyCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_SPY_SUMMARY", sTargetPlayerShortDescription, iSpyCount)
 
 		-- ======================		Report:	Spy locations	=========================
 		elseif iReconReportIDX == 21 then
@@ -609,9 +598,9 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				local iAdjustedSpyCapability = 50 + (iUnitLevel * 5)						-- Higher level spies have better chance; 55% for Level 1, and 70% for Level 4																	
 				if math.random(1, 100) < iAdjustedSpyCapability then						-- Successfully discovered data concerning this spy				
 					local pSpyCity															-- Prep city instance for spy city location
-					local sSpyCityName = "an Unknown City"										-- Name for spy city
-					local sSpyName = Locale.ConvertTextKey(v.Name) or "Unknown"				-- Get spy's name
-					local sSpyRank = Locale.ConvertTextKey(v.Rank) or "Unknown"				-- Get spy's rank
+					local sSpyCityName = Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_CITY")
+					local sSpyName = Locale.ConvertTextKey(v.Name) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN")
+					local sSpyRank = Locale.ConvertTextKey(v.Rank) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN")
 					local pSpyPlot = Map.GetPlot(v.CityX, v.CityY)							-- Get plot of spy's location
 					if pSpyPlot ~= nil then													-- If plot is valid, then
 						local pSpyCity = pSpyPlot:GetPlotCity()								-- Create city instance for the spy plot
@@ -620,14 +609,14 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 						end
 					end								
 					iSpiesDiscovered = iSpiesDiscovered + 1							
-					sSpyMessageBody = sSpyMessageBody .. "[ICON_BULLET]" .. sSpyName .. " (" .. sSpyRank .. ") is located near " .. sSpyCityName .. "[NEWLINE]"
+					sSpyMessageBody = sSpyMessageBody .. Locale.ConvertTextKey("TXT_KEY_CO_R_SPY_LOC_LINE", sSpyName, sSpyRank, sSpyCityName)
 					sSpyMessageSummary = sSpyMessageSummary .. "   " .. sSpyCityName
 				end
 			end
 			
-			if iSpiesDiscovered == 0 then sSpyMessageBody = "[NEWLINE]Unknown" end
-			sReconReport = sReconReport .. sTargetPlayerAdjective .. " Spy Disposition:[NEWLINE]" .. sSpyMessageBody
-			sReconSummary = sTargetPlayerShortDescription .. " has " .. iSpyCount .. " spies located at: " .. sSpyMessageSummary
+			if iSpiesDiscovered == 0 then sSpyMessageBody = "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN") end
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SPY_DISPOSITION", sTargetPlayerAdjective, sSpyMessageBody)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SPY_LOC_SUMMARY", sTargetPlayerShortDescription, iSpyCount, sSpyMessageSummary)
 
 		-- ======================		Report:	Building count	=========================
 		elseif iReconReportIDX == 22 then
@@ -643,18 +632,18 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 				iActivePlayerBuildingCount = iActivePlayerBuildingCount + pActivePlayerCity:GetNumBuildings()
 			end			
 			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " has " .. iTargetBuildingCount .. " buildings completed"
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerShortDescription .. " has " .. iActivePlayerBuildingCount .. " buildings"
-			sReconSummary = sTargetPlayerShortDescription .. " has " .. iTargetBuildingCount .. " buildings, " .. sActivePlayerShortDescription .. " has " .. iActivePlayerBuildingCount
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_REPORT", sTargetPlayerShortDescription, iTargetBuildingCount)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_COMPARE", sActivePlayerShortDescription, iActivePlayerBuildingCount)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_SUMMARY", sTargetPlayerShortDescription, iTargetBuildingCount, sActivePlayerShortDescription, iActivePlayerBuildingCount)
 							
 		-- ======================		Report:	Building maintenance cost	=========================
 		elseif iReconReportIDX == 23 then		
 			local iActivePlayerBuildingCost = Players[Game.GetActivePlayer()]:GetBuildingGoldMaintenance()		-- Get active player total policies
 			local iTargetBuildingCost = pTargetPlayer:GetBuildingGoldMaintenance()			-- Get Spy Table data			
 			iTargetBuildingCost = AdjustCount(iTargetBuildingCost, iReliabiltyIDX, false)						-- Adjust report results based on quality of report; neg numbers NOT ok			
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerShortDescription .. " spends " .. iTargetBuildingCost .. " [ICON_GOLD] Gold for building maintenance"
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerShortDescription .. " spends " .. iActivePlayerBuildingCost .. " [ICON_GOLD] Gold"
-			sReconSummary = sTargetPlayerShortDescription .. " spends " .. iTargetBuildingCost .. " Gold for building maintenance, " .. sActivePlayerShortDescription .. " spends " .. iActivePlayerBuildingCost		
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_COST_REPORT", sTargetPlayerShortDescription, iTargetBuildingCost)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_COST_COMPARE", sActivePlayerShortDescription, iActivePlayerBuildingCost)
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_CIV_BLDG_COST_SUMMARY", sTargetPlayerShortDescription, iTargetBuildingCost, sActivePlayerShortDescription, iActivePlayerBuildingCost)
 		
 		-- ======================		Report:	Score: land	=========================
 		elseif iReconReportIDX == 24 then				
@@ -666,14 +655,14 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetPlayerLandScore = AdjustCount(iTargetPlayerLandScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
 			local iScorePercentage = math.floor((iTargetPlayerLandScore/iTargetPlayerScore) * 100)	
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " land score is " .. iTargetPlayerLandScore .. ", from " .. iTargetPlayerScore .. " total"
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of their total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
 			iScorePercentage = math.floor((iActivePlayerLandScore/iActivePlayerScore) * 100)
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerAdjective .. " land score is " .. iActivePlayerLandScore .. " from " .. iActivePlayerScore
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of your total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
-			sReconSummary = sTargetPlayerAdjective .. " land score is " .. iTargetPlayerLandScore .. " out of " .. iTargetPlayerScore .. " total, " .. sActivePlayerAdjective .. " land score is " .. iActivePlayerLandScore ..  " from " .. iActivePlayerScore					
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
 		
 		-- ======================		Report:	Score: cities (land score, actually)	=========================
 		elseif iReconReportIDX == 25 then
@@ -685,14 +674,14 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetPlayerLandScore = AdjustCount(iTargetPlayerLandScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
 			local iScorePercentage = math.floor((iTargetPlayerLandScore/iTargetPlayerScore) * 100)	
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " land score is " .. iTargetPlayerLandScore .. ", from " .. iTargetPlayerScore .. " total"
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of their total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
 			iScorePercentage = math.floor((iActivePlayerLandScore/iActivePlayerScore) * 100)
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerAdjective .. " land score is " .. iActivePlayerLandScore .. " from " .. iActivePlayerScore
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of your total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
-			sReconSummary = sTargetPlayerAdjective .. " land score is " .. iTargetPlayerLandScore .. " out of " .. iTargetPlayerScore .. " total, " .. sActivePlayerAdjective .. " land score is " .. iActivePlayerLandScore ..  " from " .. iActivePlayerScore					
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iTargetPlayerLandScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_LAND"), iActivePlayerLandScore, iActivePlayerScore)
 			
 		-- ======================		Report:	Score: population	=========================
 		elseif iReconReportIDX == 26 then
@@ -704,14 +693,14 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetPlayerPopScore = AdjustCount(iTargetPlayerPopScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
 			local iScorePercentage = math.floor((iTargetPlayerPopScore/iTargetPlayerScore) * 100)	
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " population score is " .. iTargetPlayerPopScore .. ", from " .. iTargetPlayerScore .. " total"
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of their total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_POP"), iTargetPlayerPopScore, iTargetPlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
 			iScorePercentage = math.floor((iActivePlayerPopScore/iActivePlayerScore) * 100)
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerAdjective .. " population score is " .. iActivePlayerPopScore .. " from " .. iActivePlayerScore
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of your total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_POP"), iActivePlayerPopScore, iActivePlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
-			sReconSummary = sTargetPlayerAdjective .. " population score is " .. iTargetPlayerPopScore .. " out of " .. iTargetPlayerScore .. " total, " .. sActivePlayerAdjective .. " population score is " .. iActivePlayerPopScore ..  " from " .. iActivePlayerScore					
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_POP"), iTargetPlayerPopScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_POP"), iActivePlayerPopScore, iActivePlayerScore)
 			
 		-- ======================		Report:	Score: wonders	=========================
 		elseif iReconReportIDX == 27 then
@@ -723,14 +712,14 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetPlayerWonderScore = AdjustCount(iTargetPlayerWonderScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
 			local iScorePercentage = math.floor((iTargetPlayerWonderScore/iTargetPlayerScore) * 100)	
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " Wonders score is " .. iTargetPlayerWonderScore .. ", from " .. iTargetPlayerScore .. " total"
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of their total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_WONDER"), iTargetPlayerWonderScore, iTargetPlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
 			iScorePercentage = math.floor((iActivePlayerWonderScore/iActivePlayerScore) * 100)
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerAdjective .. " Wonders score is " .. iActivePlayerWonderScore .. " from " .. iActivePlayerScore
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of your total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_WONDER"), iActivePlayerWonderScore, iActivePlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
-			sReconSummary = sTargetPlayerAdjective .. " Wonders score is " .. iTargetPlayerWonderScore .. " out of " .. iTargetPlayerScore .. " total, " .. sActivePlayerAdjective .. " Wonders score is " .. iActivePlayerWonderScore ..  " from " .. iActivePlayerScore					
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_WONDER"), iTargetPlayerWonderScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_WONDER"), iActivePlayerWonderScore, iActivePlayerScore)
 			
 		-- ======================		Report:	Score: tech	=========================
 		elseif iReconReportIDX == 28 then
@@ -742,14 +731,14 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			iTargetPlayerTechsScore = AdjustCount(iTargetPlayerTechsScore, iReliabiltyIDX, false)		-- Adjust report results based on quality of report; neg numbers NOT ok			
 			
 			local iScorePercentage = math.floor((iTargetPlayerTechsScore/iTargetPlayerScore) * 100)	
-			sReconReport = sReconReport .. "[ICON_BULLET]" .. sTargetPlayerAdjective .. " technology score is " .. iTargetPlayerTechsScore .. ", from " .. iTargetPlayerScore .. " total"
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of their total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_REPORT", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_TECH"), iTargetPlayerTechsScore, iTargetPlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_THEIR", iScorePercentage)
 			
 			iScorePercentage = math.floor((iActivePlayerTechsScore/iActivePlayerScore) * 100)
-			sReconReport = sReconReport .. "[NEWLINE][NEWLINE][ICON_BULLET]By comparison, " .. sActivePlayerAdjective .. " technology score is " .. iActivePlayerTechsScore .. " from " .. iActivePlayerScore
-			sReconReport = sReconReport .. "[NEWLINE]    This represents " .. iScorePercentage .. "% of your total score"
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_COMPARE", sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_TECH"), iActivePlayerTechsScore, iActivePlayerScore)
+			sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_SHARE_YOUR", iScorePercentage)
 			
-			sReconSummary = sTargetPlayerAdjective .. " technology score is " .. iTargetPlayerTechsScore .. " out of " .. iTargetPlayerScore .. " total, " .. sActivePlayerAdjective .. " technology score is " .. iActivePlayerTechsScore ..  " from " .. iActivePlayerScore					
+			sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_SCORE_SUMMARY", sTargetPlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_TECH"), iTargetPlayerTechsScore, iTargetPlayerScore, sActivePlayerAdjective, Locale.ConvertTextKey("TXT_KEY_CO_R_COMP_TECH"), iActivePlayerTechsScore, iActivePlayerScore)
 						
 		-- ======================		Report:	Total Building Class Count	=========================
 		elseif iReconReportIDX == 29 then			
@@ -765,7 +754,7 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 						if math.random(1, 100 ) < iAdjustedSpyCapability then				-- If so, it was "discovered" by recon														
 							iNumBuildings = AdjustCount(iNumBuildings, iReliabiltyIDX, false)	-- Adjust report results based on quality of report; neg numbers NOT ok
 							if iNumBuildings < 1 then iNumBuildings = 1 end					-- Ensure at least 1 on building in the list
-							local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or "Unknown Building"		-- Get the text building name														
+							local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[Building.ID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_R_UNKNOWN_BUILDING")		-- Get the text building name														
 							iBuildingCount = iBuildingCount + 1								-- Bump building count
 							tBuildingData[iBuildingCount] = { [1] = sBuildingName, [2] = iNumBuildings }	-- Add data to table (names and "adjusted" building count)
 
@@ -779,25 +768,25 @@ function ProcessReconMissionResults(g_sSelectedAgentName, g_iSelectedAgentRank, 
 			if #tBuildingData ~= 0 then
 				local iIndex = math.random(1, #tBuildingData)									-- Randomly select the building type from the table		
 				
-				if tBuildingData[iIndex][2] > 1 then											-- If more than 1 building, then
+				if false then
 					local sLastChar = string.sub(tBuildingData[iIndex][1], -1)					-- Get last character in string					
 					if sLastChar == "y" then tBuildingData[iIndex][1] = tBuildingData[iIndex][1]:sub(1, -2) .. "ies"	-- If it is a "y" then append an "ies" to the name
 					elseif sLastChar ~= "s" then tBuildingData[iIndex][1] = tBuildingData[iIndex][1] .. "s" end		-- If it is not an "s" then append an "s" to the name					
 				end				
 								
-				sReconReport = sReconReport .. "In total, " .. sTargetPlayerShortDescription .. " has constructed " .. tBuildingData[iIndex][2] .. " " .. tBuildingData[iIndex][1]
-				sReconSummary = sTargetPlayerShortDescription .. " has constructed " .. tBuildingData[iIndex][2] .. " " .. tBuildingData[iIndex][1] 
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_TOTAL_BLDG_REPORT", sTargetPlayerShortDescription, tBuildingData[iIndex][2], tBuildingData[iIndex][1])
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_TOTAL_BLDG_SUMMARY", sTargetPlayerShortDescription, tBuildingData[iIndex][2], tBuildingData[iIndex][1])
 			else
-				sReconReport = sReconReport .. sTargetPlayerShortDescription .. " has an unknown number of buildings"
-				sReconSummary = sTargetPlayerShortDescription .. " has an unknown number of buildings"
+				sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_TOTAL_BLDG_UNKNOWN_REPORT", sTargetPlayerShortDescription)
+				sReconSummary = Locale.ConvertTextKey("TXT_KEY_CO_R_TOTAL_BLDG_UNKNOWN_SUMMARY", sTargetPlayerShortDescription)
 			end
 		else
 			print("Unknown global report - problem....  iReconReportIDX: " .. iReconReportIDX)
 		end
 	end	
 
-	sReconReport = sReconReport .. "[NEWLINE][NEWLINE]Report Quality is assessed as '" .. g_tReliability_Adjective[iReliabiltyIDX] .. "'"
-	sReconSummary = sReconSummary .. "   (" .. g_tReliability_Adjective[iReliabiltyIDX] .. ")"
+	sReconReport = sReconReport .. Locale.ConvertTextKey("TXT_KEY_CO_R_QUALITY_LINE", g_tReliability_Adjective[iReliabiltyIDX])
+	sReconSummary = sReconSummary .. Locale.ConvertTextKey("TXT_KEY_CO_R_QUALITY_SHORT", g_tReliability_Adjective[iReliabiltyIDX])
 	
 	return sReconHeader, sReconReport, sReconSummary
 

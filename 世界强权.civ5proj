@@ -734,6 +734,7 @@
     <Folder Include="extend\lua\founction" />
     <Folder Include="extend\Health" />
     <Folder Include="extend\Crime" />
+    <Folder Include="extend\SpyEvent" />
     <Folder Include="extend\policy" />
     <Folder Include="extend\policy\art" />
     <Folder Include="extend\policy\lua" />
@@ -767,6 +768,7 @@
     <Folder Include="extend\sound\SIEGE WORM" />
     <Folder Include="extend\sound\soldier" />
     <Folder Include="extend\sound\sub" />
+    <Folder Include="extend\SpyEvent\art" />
     <Folder Include="extend\xml" />
     <Folder Include="extend\xml\extra Resources" />
     <Folder Include="extend\xml\extra Resources\Art Defines" />
@@ -20903,6 +20905,58 @@
     <Content Include="extend\sound\UEDRestoration.mp3">
       <SubType>Lua</SubType>
       <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\SPY_Text_zh.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsAction80.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsActionAtlas045.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsActionAtlas064.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsActionAtlas080.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsActionGold80.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsActionGolder80.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOpsActionRed80.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\CovertOps_AtlasDefinitions.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\no_gloss_16x16.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\art\sv_covert_operative.dds">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>True</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\Update_SpyDatabase.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
+    </Content>
+    <Content Include="extend\SpyEvent\SPY_Text.xml">
+      <SubType>Lua</SubType>
+      <ImportIntoVFS>False</ImportIntoVFS>
     </Content>
     <Content Include="extend\xml\art\font.xml">
       <SubType>Lua</SubType>

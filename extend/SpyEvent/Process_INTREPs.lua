@@ -9,12 +9,12 @@ function BuildWarningString(pPlayer, iGameTurn, iIndex, iEspionagePosture, bIsRU
 	local sWarnString = ""																	-- Return warning message value	
 	local sFadeString = ""																	-- Return fade value
 	
-	local sRumorReport = "Operation results unknown."										-- What is the default report value?
-	local sRumorReporter = "anonymous"														-- Who is issuing the report?
-	local sRumorAttacker = "unidentified"													-- Who is attacking in the report?
-	local sRumorLocation = "a distant land"													-- Where did they attack?  City?  Civ?				
-	local sRumorTurn = "recently"															-- Game turn mission executed	
-	if bIsRUMINT then sRumorTurn = "soon" end												-- Change Generig GT description from past to future for RUMINT
+	local sRumorReport = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_UNKNOWN_RESULT")
+	local sRumorReporter = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_ANONYMOUS")
+	local sRumorAttacker = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_UNIDENTIFIED")
+	local sRumorLocation = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_DISTANT")
+	local sRumorTurn = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_RECENTLY")
+	if bIsRUMINT then sRumorTurn = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_SOON") end
 	local iReportQuality = 0																-- A tally of the number of specific items were included in a report
 	
 	local sActualReporter																	-- Will contain the adjective of reporting civ, either target (if known) or attacker (if known)
@@ -23,12 +23,12 @@ function BuildWarningString(pPlayer, iGameTurn, iIndex, iEspionagePosture, bIsRU
 	elseif Teams[pPlayer:GetTeam()]:IsHasMet(gAiMissionTable[iIndex][1]) then				-- ElseIf: Has pPlayer met the attacking civ [1]?  If so, then they are the reporter		
 		sActualReporter = Players[gAiMissionTable[iIndex][1]]:GetCivilizationAdjective()	-- Adjective of actual target civ;  [7] = iTargetPlayerID	
 	else																					-- If pPlayer (human) hasn't met either civ, abandon the report
-		return "Failed Report - Unknown Civs", "Failed Report - Unknown Civs", -1, -1, -1	-- Ensure values depict abandoned report; return early
+		return Locale.ConvertTextKey("TXT_KEY_CO_INTREP_FAILED"), Locale.ConvertTextKey("TXT_KEY_CO_INTREP_FAILED"), -1, -1, -1
 	end
 	
-	local sActualTargetCiv = Players[gAiMissionTable[iIndex][7]]:GetCivilizationShortDescription() or "unknown civ"	-- Name of actual target civ;  [7] = iTargetPlayerID
-	local sActualTargetCity = gAiMissionTable[iIndex][8]:GetName() or "unknown city"		-- Name of actual target city;  [8] = target city pointer
-	local sActualAttacker = Players[gAiMissionTable[iIndex][1]]:GetCivilizationAdjective() or "unknown attacker"	-- Adjective of actual target civ;  [1] = mission owner PlayerID
+	local sActualTargetCiv = Players[gAiMissionTable[iIndex][7]]:GetCivilizationShortDescription() or Locale.ConvertTextKey("TXT_KEY_CO_INTREP_UNKNOWN_CIV")
+	local sActualTargetCity = gAiMissionTable[iIndex][8]:GetName() or Locale.ConvertTextKey("TXT_KEY_CO_INTREP_UNKNOWN_CITY")
+	local sActualAttacker = Players[gAiMissionTable[iIndex][1]]:GetCivilizationAdjective() or Locale.ConvertTextKey("TXT_KEY_CO_INTREP_UNKNOWN_ATTACKER")
 	
 	local pCapCity = pPlayer:GetCapitalCity()												-- Get the capital city for pPlayer 	
 	local iX = pCapCity:GetX()																-- Default the notification X to the pPlayer capital city X
@@ -82,29 +82,29 @@ function BuildWarningString(pPlayer, iGameTurn, iIndex, iEspionagePosture, bIsRU
 			if iAdjustedTurn > Game.GetGameTurn() then iAdjustedTurn = Game.GetGameTurn()-1 end	-- Ensure no "future reporting"		
 		end
 				
-		sRumorTurn = "on game turn " .. iAdjustedTurn										-- Set the value to the adjusted GT value		
+		sRumorTurn = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_GAMETURN", iAdjustedTurn)
 		iReportQuality = iReportQuality + 1													-- Increase report quality
 	end
 	
 	if bIsRUMINT then																		-- RUMINT: Adjust the warning ambiguity to more details that a home-civ should have	
-		local sMissionType = "unknown"														-- Default mission type to report
+		local sMissionType = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_UNKNOWN_MISSION")
 		local iMissionChances = math.random(1, 100)											-- Chance of discovering exactly what the enemy is up to
 		if iMissionChances < math.floor(iReportStrenth / 2) then							-- The iMissionsChance is less than half of the successful report number
-			sMissionType = "'" .. g_MissionList[gAiMissionTable[iIndex][6]][ML_MISSION_NAME] .. "'"		-- Get the exact name of impending attack
+			sMissionType = g_MissionList[gAiMissionTable[iIndex][6]][ML_MISSION_NAME]
 		elseif 	iMissionChances < iReportStrenth then
-			sMissionType = "Level " .. g_MissionList[gAiMissionTable[iIndex][6]][ML_MISSION_LEVEL]		-- Returns the level of the planned attack
+			sMissionType = Locale.ConvertTextKey("TXT_KEY_CO_INTREP_LEVEL", g_MissionList[gAiMissionTable[iIndex][6]][ML_MISSION_LEVEL])
 		end
 		
-		if sRumorLocation == "a distant land" then sRumorLocation = sActualTargetCiv end	-- Ensure the target location is either a city or civ; no "unknowns" allowed
+		if sRumorLocation == Locale.ConvertTextKey("TXT_KEY_CO_INTREP_DISTANT") then sRumorLocation = sActualTargetCiv end
 		--if sRumorTurn == "recently"	then sRumorTurn = "soon" end							-- If we don't have specific game turn, change default to a future time
 		
-		sWarnString = "RUMINT: Your Counter-Intelligence services report " .. sRumorAttacker .. " spies are planning to conduct a " .. sMissionType .. " Covert Operation against " .. sRumorLocation .. " " .. sRumorTurn .. "."
-		sFadeString = "RUMINT: Possible Covert Op against " .. sRumorLocation
+		sWarnString = Locale.ConvertTextKey("TXT_KEY_CO_RUMINT_WARN", sRumorAttacker, sMissionType, sRumorLocation, sRumorTurn)
+		sFadeString = Locale.ConvertTextKey("TXT_KEY_CO_RUMINT_FADE", sRumorLocation)
 	
 	else																					-- FIR: If not a "true" warning, insert "ambiguity" into the report
-		sWarnString ="FIR: Reports by " .. sRumorReporter .. " sources state that " .. sRumorTurn .. ", " .. sRumorAttacker .. " spies conducted a Covert Operation against " .. sRumorLocation .. "."
+		sWarnString = Locale.ConvertTextKey("TXT_KEY_CO_FIR_WARN", sRumorReporter, sRumorAttacker, sRumorTurn, sRumorLocation)
 		sWarnString = sWarnString .. " " .. sRumorReport
-		sFadeString = "FIR: " .. sRumorAttacker .. " spies conduct Covert Operation"		-- against " .. sRumorLocation
+		sFadeString = Locale.ConvertTextKey("TXT_KEY_CO_FIR_FADE", sRumorAttacker)
 	end
 
 	return sWarnString, sFadeString, iX, iY, iReportQuality									-- Report quality is the # of specific items in the report (max = 5)

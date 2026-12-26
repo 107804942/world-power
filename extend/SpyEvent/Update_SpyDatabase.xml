@@ -6,7 +6,7 @@
 		<!--	Change spy visibility from 1 tile to 2		-->
 		<Update>
 			<Where Name="ESPIONAGE_SURVEILLANCE_SIGHT_RANGE" />
-			<Set Value="2" />
+			<Set Value="3" />
 		</Update>
 	</Defines>
 

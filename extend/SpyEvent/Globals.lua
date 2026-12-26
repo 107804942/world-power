@@ -110,30 +110,30 @@ ML_TREATY_ENABLED = 14
 --	Mission IDX     =		Mission Name						Success		Incident	Level	Cost Factor		Available Era			AI Chance	Valid-Capital	Valid-CS	#Attempts	#Success	#Prevents	Enabled?	TreatyEnabled?
 
 g_MissionList = {  
-	[CONDUCT_RECON] = { "Conduct Reconnaisance",				90,			02,			1,		0.05,			ERA_CLASSICAL_ID,		0,			YES,			YES,		0,			0,			0,			YES,		YES		},	-- Level 1 Missions		
-	[POISON_WATER] = { "Poison Wells",							45,			33,			1,		0.20,			ERA_CLASSICAL_ID,		5,			YES,			YES,		0,			0,			0,			YES,		NO		},	-- Changed to "Poison Wells" from "Poison Water" - sounds more appropriate to the Era (sman: 20180209)
-	[SPREAD_RUMORS] = { "Spread Rumors",						33,			25,			1,		0.15,			ERA_CLASSICAL_ID,		10,			YES,			NO,			0,			0,			0,			YES,		YES		}, 
-	[SABOTAGE_UNIT] = { "Sabotage Unit",						45,			33,			1,		0.25,			ERA_CLASSICAL_ID,		8,			YES,			YES,		0,			0,			0,			YES,		NO		}, 
-	[PILLAGE_IMPROVEMENT] = { "Pillage Improvement",			45,			33,			1,		0.25,			ERA_MEDIEVAL_ID,		10,			YES,			YES,		0,			0,			0,			YES,		YES		},								
+	[CONDUCT_RECON] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_1"),				90,			02,			1,		0.05,			ERA_CLASSICAL_ID,		0,			YES,			YES,		0,			0,			0,			YES,		YES		},	-- Level 1 Missions		
+	[POISON_WATER] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_2"),							45,			33,			1,		0.20,			ERA_CLASSICAL_ID,		5,			YES,			YES,		0,			0,			0,			YES,		NO		},	-- Changed to "Poison Wells" from "Poison Water" - sounds more appropriate to the Era (sman: 20180209)
+	[SPREAD_RUMORS] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_3"),						33,			25,			1,		0.15,			ERA_CLASSICAL_ID,		10,			YES,			NO,			0,			0,			0,			YES,		YES		}, 
+	[SABOTAGE_UNIT] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_4"),						45,			33,			1,		0.25,			ERA_CLASSICAL_ID,		8,			YES,			YES,		0,			0,			0,			YES,		NO		}, 
+	[PILLAGE_IMPROVEMENT] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_5"),			45,			33,			1,		0.25,			ERA_MEDIEVAL_ID,		10,			YES,			YES,		0,			0,			0,			YES,		YES		},								
 	
-	[ASSASSINATE_GREAT_PERSON] = { "Assassinate Great Person",	30,			50,			2,		0.25,			ERA_MEDIEVAL_ID,		7,			YES,			NO,			0,			0,			0,			YES,		NO		},	-- Level 2 Missions							
-	[SABOTAGE_PRODUCTION] = { "Sabotage Production",			45,			33,			2,		0.25,			ERA_MEDIEVAL_ID,		12,			YES,			YES,		0,			0,			0,			YES,		YES		},	
-	[STEAL_GOLD] = { "Steal Gold",								45,			33,			2,		0.00,			ERA_RENAISSANCE_ID,		12,			YES,			NO,			0,			0,			0,			YES,		YES		},
-	[SPREAD_PLAGUE] = { "Spread Plague",						45,			33,			2,		0.33,			ERA_RENAISSANCE_ID,		7,			YES,			YES,		0,			0,			0,			YES,		NO		},
+	[ASSASSINATE_GREAT_PERSON] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_6"),	30,			50,			2,		0.25,			ERA_MEDIEVAL_ID,		7,			YES,			NO,			0,			0,			0,			YES,		NO		},	-- Level 2 Missions							
+	[SABOTAGE_PRODUCTION] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_7"),			45,			33,			2,		0.25,			ERA_MEDIEVAL_ID,		12,			YES,			YES,		0,			0,			0,			YES,		YES		},	
+	[STEAL_GOLD] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_8"),								45,			33,			2,		0.00,			ERA_RENAISSANCE_ID,		12,			YES,			NO,			0,			0,			0,			YES,		YES		},
+	[SPREAD_PLAGUE] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_9"),						45,			33,			2,		0.33,			ERA_RENAISSANCE_ID,		7,			YES,			YES,		0,			0,			0,			YES,		NO		},
 
-	[DESTROY_BUILDING] = { "Destroy Building",					45,			33,			3,		0.25,			ERA_INDUSTRIAL_ID,		10,			YES,			YES,		0,			0,			0,			YES,		YES		},	-- Level 3 Missions
-	[RECRUIT_PARTISANS] = { "Recruit Partisans",				33,			45,			3,		1.25,			ERA_INDUSTRIAL_ID,		5,			YES,			YES,		0,			0,			0,			YES,		NO		},
-	[SPREAD_PROPAGANDA] = { "Spread Propaganda",				33,			25,			3,		0.33,			ERA_MODERN_ID,			10,			YES,			NO,			0,			0,			0,			YES,		YES		},		
+	[DESTROY_BUILDING] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_10"),					45,			33,			3,		0.25,			ERA_INDUSTRIAL_ID,		10,			YES,			YES,		0,			0,			0,			YES,		YES		},	-- Level 3 Missions
+	[RECRUIT_PARTISANS] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_11"),				33,			45,			3,		1.25,			ERA_INDUSTRIAL_ID,		5,			YES,			YES,		0,			0,			0,			YES,		NO		},
+	[SPREAD_PROPAGANDA] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_12"),				33,			25,			3,		0.33,			ERA_MODERN_ID,			10,			YES,			NO,			0,			0,			0,			YES,		YES		},		
 					
-	[CAUSE_RESISTANCE] = { "Cause Resistance",					33,			45,			4,		1.00,			ERA_POSTMODERN_ID,		5,			YES,			NO,			0,			0,			0,			YES,		NO		},	-- Level 4 Missions
-	[CAUSE_ANARCHY] = { "Cause Anarchy",						33,			50,			4,		2.50,			ERA_POSTMODERN_ID,		5,			YES,			NO,			0,			0,			0,			YES,		NO		}, 
+	[CAUSE_RESISTANCE] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_13"),					33,			45,			4,		1.00,			ERA_POSTMODERN_ID,		5,			YES,			NO,			0,			0,			0,			YES,		NO		},	-- Level 4 Missions
+	[CAUSE_ANARCHY] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_14"),						33,			50,			4,		2.50,			ERA_POSTMODERN_ID,		5,			YES,			NO,			0,			0,			0,			YES,		NO		}, 
 
-	[NUKE_SUITCASE] = { "Nuclear Suitcase",						30,			90,			5,		3.50,			ERA_POSTMODERN_ID,		3,			YES,			YES,		0,			0,			0,			YES,		NO		}, 	-- Level 5 Missions			
-	[STEAL_CITY] = { "Steal City",								20,			75,			5,		5.00,			ERA_POSTMODERN_ID,		3,			NO,				NO,			0,			0,			0,			YES,		NO		}, 				
+	[NUKE_SUITCASE] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_15"),						30,			90,			5,		3.50,			ERA_POSTMODERN_ID,		3,			YES,			YES,		0,			0,			0,			YES,		NO		}, 	-- Level 5 Missions			
+	[STEAL_CITY] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_16"),								20,			75,			5,		5.00,			ERA_POSTMODERN_ID,		3,			NO,				NO,			0,			0,			0,			YES,		NO		}, 				
 					
-	[ABORT_MISSION] = { "Abort Mission",						100,		0,			0,		0.00,			ERA_ANCIENT_ID,			0,			YES,			YES,		0,			0,			0,			YES,		NO		},	-- Abort mission
+	[ABORT_MISSION] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_17"),						100,		0,			0,		0.00,			ERA_ANCIENT_ID,			0,			YES,			YES,		0,			0,			0,			YES,		NO		},	-- Abort mission
 
-	[ENABLE_NOTIFICATIONS] = { "Enable Notifications",			100,		0,			0,		0.00,			ERA_ANCIENT_ID,			0,			YES,			YES,		0,			0,			0,			YES,		NO		}  }	-- Dummy placeholder for the "Disable Notifications" 'mission...' 
+	[ENABLE_NOTIFICATIONS] = { Locale.ConvertTextKey("TXT_KEY_CO_MISSION_NAME_18"),			100,		0,			0,		0.00,			ERA_ANCIENT_ID,			0,			YES,			YES,		0,			0,			0,			YES,		NO		}  }	-- Dummy placeholder for the "Disable Notifications" 'mission...' 
 
 
 gT.g_MissionList = g_MissionList

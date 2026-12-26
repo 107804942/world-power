@@ -75,13 +75,13 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 	if iMissionNumber == CONDUCT_RECON then													-- No tests for human player, as AI never calls this mission
 		MissionResult = GetMissionOutcome(iMissionNumber, pPlayer, pTargetCity, tMissionResultData[12])	-- Get mission results; probably human only - AI shouldn't launch this mission				
 		if MissionResult == YES then														-- Conduct Recon mission was successful			
-			sReportTitle = "Reconnaisance Report"
+			sReportTitle = Locale.ConvertTextKey("TXT_KEY_CO_L_001")
 			sReconHeader, sReconReport, sReconSummary = ProcessReconMissionResults(sAgentName, iAgentRank, pTargetCity)	-- Get the results of the recon mission - even if it's a failure						
-			NotificationStringFading = "Successful reconnaisance near " .. sTargetCityName .. "!"  
-			NotificationStringLong = sSpyRank .. " " .. sAgentName .. " conducted a successful reconnaissance mission near " .. sTargetCityName .. "![NEWLINE][NEWLINE]Report Summary: " .. sReconSummary
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_002", sTargetCityName)
+			NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_003", sSpyRank, sAgentName, sTargetCityName, sReconSummary)
 		else																				-- Recon mission failed; only notification actions are taken			
-			NotificationStringFading = "Attempted reconnaissance near " .. sTargetCityName .. " failed."  
-			NotificationStringLong = sSpyRank .. " " .. sAgentName .." failed in an attempt to conduct reconnaissance near " .. sTargetCityName .. "."
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_004", sTargetCityName)
+			NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_005", sSpyRank, sAgentName, sTargetCityName)
 		end
 
 	-- ======================		Mission: Poison Wells (changed from Poison Water, sman:20180209)		=========================
@@ -95,25 +95,25 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			pTargetCity:SetPopulation(newPop, true)											-- Set target city's pop to the new (lower) number
 			pTargetCity:SetFood(0)															-- Remove all extra food from city (sman:20180215)
 																							
-			NotificationStringFading = "The wells near " .. sTargetCityName .. " were poisoned!"  			
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_006", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for a successful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have poisoned wells in " .. sTargetCityName .. "!"				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_007", sTargetCityName)
 			else			
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " successfully poisoned the wells near " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_008", sSpyRank, sAgentName, sTargetCityName)
 			end
 
 			if popLoss == 0 then
-				NotificationStringLong = NotificationStringLong .. "  However, due to the city's small size, the overall population did not change."
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_009")
 				MissionResult = INFEASIBLE
 			else			
-				NotificationStringLong = NotificationStringLong .. "  The city lost " .. popLoss .. " population."
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_010", popLoss)
 			end
 		else																				-- Poison mission failed; only notification actions are taken
-			NotificationStringFading = "An attempt to poison the wells near " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_011", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for a successful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents failed in their attempt to poison wells in " .. sTargetCityName .. "!"				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_012", sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to poison the wells near " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_013", sSpyRank, sAgentName, sTargetCityName)
 			end
 		end
 
@@ -121,12 +121,12 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 	elseif (iMissionNumber == SPREAD_RUMORS) or (iMissionNumber == SPREAD_PROPAGANDA) then	
 		MissionResult = GetMissionOutcome(iMissionNumber, pPlayer, pTargetCity, tMissionResultData[12])				-- Get mission results
 		if MissionResult == YES then														-- Spread Rumors/Propaganda mission was successful
-			local missionType = "rumors"													-- Default mission is Rumors
-			local targetAdjective = pTargetPlayer:GetCivilizationAdjective() or "Enemy"		-- Target city owner civ adjective
+			local missionType = Locale.ConvertTextKey("TXT_KEY_CO_TERM_RUMORS")
+			local targetAdjective = pTargetPlayer:GetCivilizationAdjective() or Locale.ConvertTextKey("TXT_KEY_CO_TERM_ENEMY")
 			local lowerRange = 10															-- Range for Rumors is 10..25
 			local higherRange = 25					
 			if iMissionNumber == SPREAD_PROPAGANDA then										-- Range for Propaganda is 5..66
-				missionType = "propaganda"
+				missionType = Locale.ConvertTextKey("TXT_KEY_CO_TERM_PROPAGANDA")
 				lowerRange = 5
 				higherRange = 66
 			end
@@ -146,22 +146,22 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			local iAGDelta = oldGAPoints - newGAPoints 
 			if iAGDelta < 1 then iAGDelta = 1 end
 			pTargetPlayer:SetGoldenAgeProgressMeter(newGAPoints)							-- Set the new, adjusted culture amount
-			NotificationStringFading = "Spreading of " .. missionType ..  " reduces " .. targetAdjective .. " progress!"
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_014", missionType, targetAdjective)
 
 			if not pPlayer:IsHuman() then 													-- Set the notification for a successful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents spreading " .. missionType .. " in " .. sTargetCityName .. " have reduced " .. targetAdjective .. " [ICON_CULTURE] Culture progress by " .. iCultureDelta .. " and [ICON_GOLDEN_AGE] Golden Age progress by " .. iAGDelta .."!"				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_015", sTargetCityName, missionType, targetAdjective, iCultureDelta, iAGDelta)
 			else	
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " successfully spread " .. missionType .. " in " .. sTargetCityName .. ". This has reduced " .. targetAdjective .. " [ICON_CULTURE] Culture progress by " .. iCultureDelta .. " and [ICON_GOLDEN_AGE] Golden Age progress by " .. iAGDelta .."!"				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_016", sSpyRank, sAgentName, sTargetCityName, missionType, targetAdjective, iCultureDelta, iAGDelta)
 			end
 		else																				-- Poison mission failed; only notification actions are taken
-			local missionType = "rumors"
-			if iMissionNumber == SPREAD_PROPAGANDA then missionType = "propaganda" end
-			NotificationStringFading = "An attempt to spread " .. missionType .. " near " .. sTargetCityName .. " failed."  
+			local missionType = Locale.ConvertTextKey("TXT_KEY_CO_TERM_RUMORS")
+			if iMissionNumber == SPREAD_PROPAGANDA then missionType = Locale.ConvertTextKey("TXT_KEY_CO_TERM_PROPAGANDA") end
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_017", sTargetCityName, missionType)
 
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents failed in their attempts to spread " .. missionType .. " in " .. sTargetCityName .. "."				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_018", sTargetCityName, missionType)
 			else																			-- Set notification for unsuccessful human player attack
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to spread " .. missionType .. " in " .. sTargetCityName .. "."		
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_019", sSpyRank, sAgentName, sTargetCityName, missionType)
 			end
 		end
 
@@ -173,7 +173,7 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 		local sLuckyUnitName = ""
 		if not pLuckyUnit then																-- Set mission result to "no GP found" if can't build target unit pointer
 			iLuckyUnitID = -1																-- Value means no unit found
-			sLuckyUnitName = "unit"															-- Generic "unit" used for a unit name
+			sLuckyUnitName = Locale.ConvertTextKey("TXT_KEY_CO_TERM_UNIT")
 		else																				-- If pLuckyUnit isn't nil, then...
 			sLuckyUnitName = pLuckyUnit:GetName() 											-- Get unit's name 
 		end										
@@ -193,28 +193,28 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 
 			if (iUnitCurrentDamage + iUnitNewDamage) > pLuckyUnit:GetMaxHitPoints() then	-- If current + new damage > max HP for this unit, remove the unit
 				iUnitDamage = pLuckyUnit:GetMaxHitPoints() + 1 
-				sDamageReport = " The sabotage was so severe it destroyed the unit!"				
+				sDamageReport = Locale.ConvertTextKey("TXT_KEY_CO_L_020")
 				NotificationType = 2														-- "Unit Killed" notification	
 				pLuckyUnit:Kill()															-- Remove the unit from the game
 			else
-				sDamageReport = " The sabotage resulted in " .. iUnitNewDamage .. " HP damage to the unit!"				
+				sDamageReport = Locale.ConvertTextKey("TXT_KEY_CO_L_021", iUnitNewDamage)
 				pLuckyUnit:SetDamage(iUnitCurrentDamage + iUnitNewDamage)
 			end
 
-			NotificationStringFading = targetAdjective .. " " .. sLuckyUnitName .. " sabotaged near  " .. sTargetCityName .. "!" 			
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_022", targetAdjective, sLuckyUnitName, sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents sabotaged a " .. targetAdjective .. " " .. sLuckyUnitName .. " unit near the city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_023", sTargetCityName, targetAdjective, sLuckyUnitName)
 			else		
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has sabotaged a " .. targetAdjective .. " " .. sLuckyUnitName .. " unit near the city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_024", sSpyRank, sAgentName, sTargetCityName, targetAdjective, sLuckyUnitName)
 			end	
 			NotificationStringLong = NotificationStringLong .. sDamageReport
 			
 		else		
-			NotificationStringFading = "Attempt to sabotage a " .. sLuckyUnitName .. " near " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_025", sTargetCityName, sLuckyUnitName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempt to sabotage a " .. sLuckyUnitName .. " unit near the " .. targetAdjective .. " city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_026", sTargetCityName, targetAdjective, sLuckyUnitName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to sabotage a " .. sLuckyUnitName .. " unit near the " .. targetAdjective .. " city of " .. sTargetCityName .. "."				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_027", sSpyRank, sAgentName, sTargetCityName, targetAdjective, sLuckyUnitName)
 			end
 
 			if iLuckyUnitID == -1 then														-- If no units in vicinity, mission is infeasible
@@ -226,25 +226,25 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 	elseif iMissionNumber == PILLAGE_IMPROVEMENT then			
 		MissionResult = GetMissionOutcome(iMissionNumber, pPlayer, pTargetCity, tMissionResultData[12])				-- Get mission results
 		local pPlot = GetRandomImprovement(pTargetCity)										-- Update the plot pointer - get a random plot with an improvement or nil
-		local improvementName = "Improvement"
+		local improvementName = Locale.ConvertTextKey("TXT_KEY_CO_TERM_IMPROVEMENT")
 		if not pPlot then																	-- No pPlot probably means no improvements in city; automatic fail
 			MissionResult = NO 
 		else
 			improvementName = GetImprovementString(pPlot)									-- Get the name of the improvement on the plot
-			if (not improvementName) or (improvementName == "") then improvementName = "improvement"	end		-- If no good name, give generic name
+			if (not improvementName) or (improvementName == "") then improvementName = Locale.ConvertTextKey("TXT_KEY_CO_TERM_IMPROVEMENT") end
 		end								
 		
 		if MissionResult == YES then														-- Pillage mission succeeded	
 			pPlot:SetImprovementPillaged(true)												-- Set the plot status to pillaged
 			NotificationX = pPlot:GetX()													-- Notification camera position will default to target city, not the attacking unit
 			NotificationY = pPlot:GetY()
-			NotificationStringFading = "Terrain improvement pillaged!"						-- File the Notification fade message
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_028")
 			if not pPlayer:IsHuman() then 													-- Set the notification for a successful AI attack; change Notification type from human attacks
 				NotificationType = 5														-- This is the Red Spy icon				
-				NotificationStringLong = "Foreign agents pillaged a " .. improvementName .. " near " .. sTargetCityName .. "!"  
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_029", sTargetCityName, improvementName)
 			else				
 				NotificationType = 4														-- This is the Blue Spy icon		
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " pillaged a " .. improvementName .. " near " .. sTargetCityName .. "!" 			
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_030", sSpyRank, sAgentName, sTargetCityName, improvementName)
 			end						
 		else																				-- Poison mission failed; only notification actions are taken
 			if not pPlayer:IsHuman() then								 					-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
@@ -252,14 +252,14 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			else
 				NotificationType = 5														-- This is the Red Spy icon				
 			end
-			NotificationStringFading = "Attempt to pillage " .. improvementName .. " near " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_031", sTargetCityName, improvementName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents failed in their attempts to pillage terrain improvements near " .. sTargetCityName .. "."				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_032", sTargetCityName)
 			else		
 				if pPlot then 
-					NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed an attempt to pillage a " .. improvementName .. " near " .. sTargetCityName .. "." 		
+					NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_033", sSpyRank, sAgentName, sTargetCityName, improvementName)
 				else
-					NotificationStringLong = sSpyRank .. " " .. sAgentName .. " found no improvements to pillage near " .. sTargetCityName .. "." 		
+					NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_034", sSpyRank, sAgentName, sTargetCityName)
 					MissionResult = INFEASIBLE
 				end
 			end
@@ -283,25 +283,25 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			NotificationX = pGreatPerson:GetX()												-- Change notification lookat to unit location, not target city
 			NotificationY = pGreatPerson:GetY()
 			
-			sGreatPersonName = pGreatPerson:GetName() or ", name unknown,"					-- Get GP's name with (type)				
-			NotificationStringFading = targetAdjective .. " Great Person assassinated in  " .. sTargetCityName .. "!" 			
+			sGreatPersonName = pGreatPerson:GetName() or Locale.ConvertTextKey("TXT_KEY_CO_TERM_UNKNOWN_NAME")
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_035", targetAdjective, sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents assassinated " .. targetAdjective .. " Great Person " .. sGreatPersonName .. " in the city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_036", sTargetCityName, targetAdjective, sGreatPersonName)
 			else		
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has assassinated " .. targetAdjective .. " Great Person " .. sGreatPersonName .. " in the city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_037", sSpyRank, sAgentName, sTargetCityName, targetAdjective, sGreatPersonName)
 			end			
 			NotificationType = 2															-- "Unit Killed" notification		
 			pGreatPerson:Kill()																-- Remove the unit from the game
 		else		
-			NotificationStringFading = "Attempt to assasinate a Great Person in " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_038", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to assassinate a Great Person in the " .. targetAdjective .. " city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_039", targetAdjective, sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to assassinate a Great Person in the " .. targetAdjective .. " city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_040", sSpyRank, sAgentName, targetAdjective, sTargetCityName)
 			end
 
 			if iLuckyGreatPersonID < 0 then													-- If no GPs, adjust the message (sman:20180217)
-				NotificationStringLong = NotificationStringLong .. " None could be found."
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_041")
 				MissionResult = INFEASIBLE
 			end
 
@@ -318,7 +318,7 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			if buildingProduced ~= -1 then													-- City is producing a building; buildingProduced = building type
 				local hammersInvested = pTargetCity:GetProduction()							-- How much production already completed?
 				local newHammers															-- How many hammers to remove?			
-				local buildingType = Locale.ConvertTextKey(GameInfo.Buildings[buildingProduced].Description) or "Building"		-- Building description
+				local buildingType = Locale.ConvertTextKey(GameInfo.Buildings[buildingProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_TERM_BUILDING")
 
 				local iMaxGlobInst = GameInfo.BuildingClasses[GameInfo.Buildings[buildingProduced].BuildingClass].MaxGlobalInstances or 0	-- Change: attempt to resolve too many nil value errors in testing (sman:20180215)
 				local iMaxPlayInst = GameInfo.BuildingClasses[GameInfo.Buildings[buildingProduced].BuildingClass].MaxPlayerInstances or 0	-- Change: attempt to resolve too many nil value errors in testing (sman:20180215)
@@ -334,28 +334,28 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 				end
 				pTargetCity:ChangeProduction(-newHammers)									-- Remove the hammers 
 
-				NotificationStringFading = buildingType .. " production sabotaged in " .. sTargetCityName .. "."
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " sabotaged " .. buildingType .. " production, destroying " .. newHammers .. " hammers of progress in " .. sTargetCityName .. "."
+				NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_042", buildingType, sTargetCityName)
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_043", sSpyRank, sAgentName, buildingType, sTargetCityName, newHammers)
 
 			elseif projectProduced ~= -1 then												-- City is producing a project; projectProduced = project type
 				local hammersInvested = pTargetCity:GetProduction()							-- How much production already completed?
 				local newHammers = math.ceil( hammersInvested * (math.random(25, 50) / 100) )	-- How many hammers to remove?
-				local projectType = Locale.ConvertTextKey(GameInfo.Projects[projectProduced].Description) or "Project"
+				local projectType = Locale.ConvertTextKey(GameInfo.Projects[projectProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_TERM_PROJECT")
 				
 				pTargetCity:ChangeProduction(-newHammers)									-- Remove the hammers 
 
-				NotificationStringFading = projectType .. " production sabotaged in " .. sTargetCityName .. "."
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " sabotaged " .. projectType .. " production, destroying " .. newHammers .. " hammers of progress in " .. sTargetCityName .. "."
+				NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_042", projectType, sTargetCityName)
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_043", sSpyRank, sAgentName, projectType, sTargetCityName, newHammers)
 
 			elseif unitProduced ~= -1 then													-- City is producing a unit; unitProduced = unit type
-				local unitType = Locale.ConvertTextKey(GameInfo.Units[unitProduced].Description) or "Unit"
+				local unitType = Locale.ConvertTextKey(GameInfo.Units[unitProduced].Description) or Locale.ConvertTextKey("TXT_KEY_CO_TERM_UNIT")
 				
 				pTargetCity:SetProduction(1)												-- Set production to 1
-				NotificationStringFading = unitType .. " production sabotaged in " .. sTargetCityName .. "."
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " sabotaged " .. unitType .. " production in " .. sTargetCityName .. "."
+				NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_042", unitType, sTargetCityName)
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_044", sSpyRank, sAgentName, sTargetCityName, unitType)
 			else																			-- City producing something that cannot be sabotaged
-				NotificationStringFading = "There is nothing that can be sabotaged in " .. sTargetCityName .. "."
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " can find nothing worth sabotaging in " .. sTargetCityName .. "."
+				NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_045", sTargetCityName)
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_046", sSpyRank, sAgentName, sTargetCityName)
 				tMissionResultData[2] = NotificationStringFading							-- If no valid target, exit early; different result from failing to sabotage...
 				tMissionResultData[3] = NotificationStringLong								-- Populate results table
 				tMissionResultData[6] = NotificationX
@@ -364,11 +364,11 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 				return																		-- Exit early
 			end							
 		else																				-- Poison mission failed; only notification actions are taken						
-			NotificationStringFading = "Attempt to sabotage production in " .. sTargetCityName .. " has failed." 
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_047", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents failed in their attempts to sabotage production in " .. sTargetCityName .. "."				
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_048", sTargetCityName)
 			else		
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to sabotage production in " .. sTargetCityName .. "." 		
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_049", sSpyRank, sAgentName, sTargetCityName)
 			end
 		end
 
@@ -387,18 +387,18 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			pTargetPlayer:SetGold(targetGold)												-- Set gold amount at new level
 			pPlayer:ChangeGold(stolenAmount)												-- Adds the stolen gold amount to your treasury
 
-			NotificationStringFading = stolenAmount .. " [ICON_GOLD] Gold stolen from " .. sTargetCityName .. "."
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_050", sTargetCityName, stolenAmount)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents stole " .. stolenAmount .. " [ICON_GOLD] Gold from " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_051", sTargetCityName, stolenAmount)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .." stole " .. stolenAmount .. " [ICON_GOLD] Gold from " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_052", sSpyRank, sAgentName, sTargetCityName, stolenAmount)
 			end
 		else			
-			NotificationStringFading = "Attempt to steal gold from " .. sTargetCityName .. " has failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_053", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to steal gold from " .. sTargetCityName .. "." 	
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_054", sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to steal gold from " .. sTargetCityName .. "." 	
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_055", sSpyRank, sAgentName, sTargetCityName)
 			end
 		end
 
@@ -434,28 +434,28 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 				end
 			end
 						
-			NotificationStringFading = "Plague has struck the city of " .. sTargetCityName .. "!"  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_056", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have successfully spread plague throughout the city of " .. sTargetCityName .. "." 	
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_057", sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has successfully caused a plague epidemic in the city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_058", sSpyRank, sAgentName, sTargetCityName)
 			end
 
 			if popLoss == 0 then
-				NotificationStringLong = NotificationStringLong .. "  However, due to the city's small size, the overall population did not change."
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_009")
 			else			
-				NotificationStringLong = NotificationStringLong .. "  The city lost " .. popLoss .. " population."
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_010", popLoss)
 			end
 
 			if tradePartnerImpact == YES then
-				NotificationStringLong = NotificationStringLong .. "  The contagion has spread to trading partners of this city!"
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_059")
 			end
 		else																				-- Poison mission failed; only notification actions are taken
-			NotificationStringFading = "An attempt to spread plague in the city of " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_060", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to spread plague in the city of " .. sTargetCityName .. "." 	
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_061", sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to spread plague to " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_062", sSpyRank, sAgentName, sTargetCityName)
 			end
 		end
 
@@ -469,15 +469,15 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			end
 						
 			if iSelectedBuildingID > -1 then												-- If a valid normal building was selected, then...
-				local buildingName = Locale.ConvertTextKey(GameInfo.Buildings[iSelectedBuildingID].Description) or "building"		-- Building description
+				local buildingName = Locale.ConvertTextKey(GameInfo.Buildings[iSelectedBuildingID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_TERM_BUILDING")
 
 				pTargetCity:SetNumRealBuilding(iSelectedBuildingID, 0)						-- Removes building type from city			
-				NotificationStringFading = buildingName .. " destroyed in the city of " .. sTargetCityName .. "!"  
+				NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_063", buildingName, sTargetCityName)
 
 				if not pPlayer:IsHuman() then 												-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-					NotificationStringLong = "Foreign agents destroyed a " .. buildingName .. " in the city of " .. sTargetCityName .. "!"
+					NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_064", sTargetCityName, buildingName)
 				else
-					NotificationStringLong = sSpyRank .. " " .. sAgentName .. " destroyed a " .. buildingName .. " in the city of " .. sTargetCityName .. "!"
+					NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_065", sSpyRank, sAgentName, sTargetCityName, buildingName)
 				end
 			end
 		end
@@ -488,12 +488,12 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 				MissionResult = INFEASIBLE
 			end
 
-			NotificationStringFading = "Attempt to destroy a building in " .. sTargetCityName .. " failed."  
-			local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iSelectedBuildingID].Description) or "building"
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_066", sTargetCityName)
+			local sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iSelectedBuildingID].Description) or Locale.ConvertTextKey("TXT_KEY_CO_TERM_BUILDING")
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to destroy a " .. sBuildingName .. " in the city of " .. sTargetCityName .. "."	
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_067", sTargetCityName, sBuildingName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to destroy a " .. sBuildingName .. " in the city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_068", sSpyRank, sAgentName, sTargetCityName, sBuildingName)
 			end
 		end
 
@@ -514,22 +514,22 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 
 				NotificationType = 3														-- "Rebels Apprear" notification
 				tMissionResultData[8] = spawnUnitType										-- unitID type
-				NotificationStringFading = targetAdjective .. " partisans have rebelled near " .. sTargetCityName .. "!"  
+				NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_069", targetAdjective, sTargetCityName)
 
 				if not pPlayer:IsHuman() then 												-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-					NotificationStringLong = "Foreign agents have raised an army of " .. targetAdjective .. " partisans, consisting of " .. numUnitsSpawned .. " " .. unitName .. " " .. unitDescriptor .. ", near the city of " .. sTargetCityName .. "!"
+					NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_070", sTargetCityName, targetAdjective, numUnitsSpawned, unitName)
 				else
-					NotificationStringLong = sSpyRank .. " " .. sAgentName .. " raised an army of " .. targetAdjective .. " partisans, consisting of " .. numUnitsSpawned .. " " .. unitName .. " " .. unitDescriptor .. ", near the city of " .. sTargetCityName .. "!"
+					NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_071", sSpyRank, sAgentName, sTargetCityName, targetAdjective, numUnitsSpawned, unitName)
 				end
 			end
 		end
 		
 		if MissionResult ~= YES	or numUnitsSpawned < 1 then
-			NotificationStringFading = "Attempt to raise rebellion in " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_072", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to raise rebellion in the city of " .. sTargetCityName .. "."	
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_073", sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to raise rebellion in the city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_074", sSpyRank, sAgentName, sTargetCityName)
 			end
 		end
 
@@ -543,18 +543,18 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			if resistanceDuration > taretCityPop then resistanceDuration = taretCityPop end			
 			pTargetCity:ChangeResistanceTurns(resistanceDuration)			
 						
-			NotificationStringFading = "The city of " .. sTargetCityName .. " is experiencing resistance!" 
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_075", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have created resistance in the " .. targetAdjective .. " city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_076", targetAdjective, sTargetCityName)
 			else		
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has incited resistance in the " .. targetAdjective .. " city of " .. sTargetCityName .. "!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_077", sSpyRank, sAgentName, targetAdjective, sTargetCityName)
 			end
 		else		
-			NotificationStringFading = "Attempt to create resistance in " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_078", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to create resistance in the " .. targetAdjective .. " city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_079", targetAdjective, sTargetCityName)
 			else
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to incite resistance in the " .. targetAdjective .. " city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_080", sSpyRank, sAgentName, targetAdjective, sTargetCityName)
 			end
 		end
 
@@ -570,18 +570,18 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 				pTargetPlayer:SetAnarchyNumTurns(anarchyDuration)
 			end			
 						
-			NotificationStringFading = "The " .. targetAdjective .. " civilization is experiencing anarchy!"  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_081", targetAdjective)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have created anarchy throughout the " .. targetAdjective .. " civilization!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_082", targetAdjective)
 			else	
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has incited anarchy throughout the " .. targetAdjective .. " civilization!"
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_083", sSpyRank, sAgentName, targetAdjective)
 			end
 		else					
-			NotificationStringFading = "Attempt to create anarchy in the " .. targetAdjective .. " civilization failed."  			
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_084", targetAdjective)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to create anarchy in the " .. targetAdjective .. " civilization."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_085", targetAdjective)
 			else			
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to incite anarchy in the " .. targetAdjective .. " civilization."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_086", sSpyRank, sAgentName, targetAdjective)
 			end
 		end
 
@@ -612,30 +612,30 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 			
 			local iNumTilesDamaged, iNumUnitsKilled = SetNukeSuitcaseDamage(pTargetCity, bIsFalloutShelter)	-- Function returns # of tiles with fallout, can be 0
 						
-			NotificationStringFading = "The city " .. sTargetCityName .. " has been attacked with a Nuclear Suitcase!"  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_087", sTargetCityName)
 
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have detonated a Nuclear Suitcase in the " .. targetAdjective .. " city of " .. sTargetCityName .. "!" 
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_088", targetAdjective, sTargetCityName)
 			else	
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has detonated a Nuclear Suitcase in the " .. targetAdjective .. " city of " .. sTargetCityName .. "!" 
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_089", sSpyRank, sAgentName, targetAdjective, sTargetCityName)
 			end
 
 			if iPopLoss > 0 then
-				NotificationStringLong = NotificationStringLong .. " The city has lost " .. iPopLoss .. " population!"
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_090", iPopLoss)
 			end
 			if iNumUnitsKilled > 0 then
-				NotificationStringLong = NotificationStringLong .. " Explosive damage has destroyed " .. iNumUnitsKilled .. " total units!"
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_091", iNumUnitsKilled)
 			end			
 			if iNumTilesDamaged >0 then
-				NotificationStringLong = NotificationStringLong .. " Fallout has spread to " .. iNumTilesDamaged .. " tiles near the city!"
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_092", iNumTilesDamaged)
 			end
 
 		else		
-			NotificationStringFading = "Attempt to detonate a Nuclear Suitcase in the city of " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_093", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to detonate a Nuclear Suitcase in the city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_094", sTargetCityName)
 			else			
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to detonate a Nuclear Suitcase in the city of " .. sTargetCityName .. "."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_095", sSpyRank, sAgentName, sTargetCityName)
 			end
 		end
 			
@@ -646,26 +646,26 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 		local targetAdjective = pTargetPlayer:GetCivilizationAdjective() or ""				-- Target city owner civ adjective
 		if MissionResult == YES then														-- Steal City mission succeeded				
 			local numUnitsSpawned, spawnUnitType = SpawnRebelUnits(pTargetCity, pTargetPlayer:GetID())  -- Function generates number of units based on target civ's CurrentEra - 3 near target city						
-			NotificationStringFading = "The " .. targetAdjective .. " city " .. sTargetCityName .. " has joined the " .. attackerAdjective .. " empire!"  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_096", targetAdjective, sTargetCityName, attackerAdjective)
 
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have inspired the citizens of the " .. targetAdjective .. " civilization's city of " .. sTargetCityName .. " to join the " .. attackerAdjective .. " empire!" 
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_097", targetAdjective, sTargetCityName, attackerAdjective)
 			else	
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " has inspired the citizens of the " .. targetAdjective .. " city of " .. sTargetCityName .. " to rebel, and join the " .. attackerAdjective .. " empire!" 
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_098", sSpyRank, sAgentName, targetAdjective, sTargetCityName, attackerAdjective)
 			end
 
 			if numUnitsSpawned > 0 then
 				local unitName = Locale.ConvertTextKey(GameInfo.Units[spawnUnitType].Description)	-- Get the spawned unit's description (name)
-				NotificationStringLong = NotificationStringLong .. "  Loyalist " .. unitName .. " units have risen up near the city!"
+				NotificationStringLong = NotificationStringLong .. Locale.ConvertTextKey("TXT_KEY_CO_L_099", unitName)
 			end
 
 			pPlayer:AcquireCity(pTargetCity, true, false)									-- pPlayer acquires target city, 2nd arg=Conquest, 3rd arg=Trade); move to hear, as after transfer pTargetCity instance disappears
 		else		
-			NotificationStringFading = "Attempt to steal the city of " .. sTargetCityName .. " failed."  
+			NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_100", sTargetCityName)
 			if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-				NotificationStringLong = "Foreign agents have failed in their attempts to inspire the city of " .. sTargetCityName .. " to leave the " .. targetAdjective .. " empire."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_101", sTargetCityName, targetAdjective)
 			else			
-				NotificationStringLong = sSpyRank .. " " .. sAgentName .. " failed in an attempt to inspire the city of " .. sTargetCityName .. " to leave the " .. targetAdjective .. " empire."
+				NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_102", sSpyRank, sAgentName, sTargetCityName, targetAdjective)
 			end
 		end
 	-- ======================		Mission: Abort Mission		===================
@@ -675,12 +675,12 @@ function GetMissionResult(tMissionResultData, iMissionNumber, pPlayer, sAgentNam
 		
 	-- ======================		Mission: Mission Prevented		===================
 	elseif iMissionNumber == MISSION_PREVENTED then											-- Mission Prevented - when iMissionNumber is changed above
-		NotificationStringFading = "A planned Covert Op in the city of " .. sTargetCityName .. " prevented."  
+		NotificationStringFading = Locale.ConvertTextKey("TXT_KEY_CO_L_103", sTargetCityName)
 		
 		if not pPlayer:IsHuman() then 													-- Set the notification for an unsuccessful AI attack; change Notification type from human attacks
-			NotificationStringLong = "Local security forces have prevented a `" .. g_MissionList[iOriginalMission][ML_MISSION_NAME] .. "` Covert Op in the city of " .. sTargetCityName .. " before it could be launched."
+			NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_104", sTargetCityName, g_MissionList[iOriginalMission][ML_MISSION_NAME])
 		else			
-			NotificationStringLong = "The `" .. g_MissionList[iOriginalMission][ML_MISSION_NAME] .. "` Covert Op that " .. sSpyRank .. " " .. sAgentName .. " had planned in the city of " .. sTargetCityName .. " was crushed by local authorities while still in the planning stage. The co-conspirators have been scattered."
+			NotificationStringLong = Locale.ConvertTextKey("TXT_KEY_CO_L_105", sSpyRank, sAgentName, sTargetCityName, g_MissionList[iOriginalMission][ML_MISSION_NAME])
 		end		
 		MissionResult = PREVENTED	
 	
@@ -770,21 +770,21 @@ function ProcessMission (iMissionNumber, g_pSelectedCity, iSelectedBuildingID)		
 			
 	if (tMissionResultData[5] ~= YES) then													-- Mission failed/infeasible ([5] is mission result), display popup
 		iTopIcon = 3																		-- Red icon, blue bg		
-		sReportTitle = "Covert Opertation: " .. g_MissionList[iMissionNumber][ML_MISSION_NAME]	-- Text name of mission
-		sReconHeader = "Results of your Covert Op near " .. sTargetCityName .. " conducted by " .. sSpyName	-- Assign the major civ header			
-		sReconReport = sLineSeperator .. sSeparatorString .. "                        [ICON_DENOUNCE]    MISSION FAILURE!!!    [ICON_DENOUNCE]" .. sSeparatorString .. sLineSeperator .. sSeparatorString .. tMissionResultData[3] .. sSeparatorString .. sLineSeperator .. sSeparatorString .. tMissionResultData[4]		-- Build report		
+		sReportTitle = Locale.ConvertTextKey("TXT_KEY_CO_L_106", g_MissionList[iMissionNumber][ML_MISSION_NAME])
+		sReconHeader = Locale.ConvertTextKey("TXT_KEY_CO_L_108", sTargetCityName, sSpyName)
+		sReconReport = sLineSeperator .. sSeparatorString .. Locale.ConvertTextKey("TXT_KEY_CO_L_107") .. sSeparatorString .. sLineSeperator .. sSeparatorString .. tMissionResultData[3] .. sSeparatorString .. sLineSeperator .. sSeparatorString .. tMissionResultData[4]
 	else																					-- Mission succeeded.  If mission was "Recon" popup alread		
 		if iMissionNumber == CONDUCT_RECON then												-- If mission isn't recon, generate a new title/header
-			sReportTitle = "Reconaissance Report"
-			sReconHeader = "Intelligence from agents near " .. sTargetCityName				-- Default header (city state mostly)
+			sReportTitle = Locale.ConvertTextKey("TXT_KEY_CO_L_001")
+			sReconHeader = Locale.ConvertTextKey("TXT_KEY_CO_L_109", sTargetCityName)
 			if (not pTargetPlayer:IsMinorCiv()) and (not pTargetPlayer:IsBarbarian()) then	-- If target civ isn't city state and not barb, then...
-				sReconHeader = "Intelligence concerning the " .. sTargetPlayerAdjective .. " from agents near " .. sTargetCityName	-- Assign the major civ header
+				sReconHeader = Locale.ConvertTextKey("TXT_KEY_CO_L_110", sTargetCityName, sTargetPlayerAdjective)
 			end
 			sReconReport = sLineSeperator .. "[NEWLINE]" .. tMissionResultData[7] .. sSeparatorString .. sLineSeperator .. sSeparatorString .. tMissionResultData[4]
 
 		else
-			sReportTitle = "Covert Opertation: " .. g_MissionList[iMissionNumber][ML_MISSION_NAME]
-			sReconHeader = "Results of your mission near " .. sTargetCityName .. " conducted by " .. sSpyName	-- Assign the major civ header			
+			sReportTitle = Locale.ConvertTextKey("TXT_KEY_CO_L_106", g_MissionList[iMissionNumber][ML_MISSION_NAME])
+			sReconHeader = Locale.ConvertTextKey("TXT_KEY_CO_L_111", sTargetCityName, sSpyName)
 			sReconReport = sLineSeperator .. sSeparatorString .. tMissionResultData[3] .. sSeparatorString .. sLineSeperator .. sSeparatorString .. tMissionResultData[4]			
 						
 		end		

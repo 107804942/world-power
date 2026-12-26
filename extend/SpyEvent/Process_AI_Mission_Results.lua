@@ -265,8 +265,8 @@ function Component3_Execute_Mission(pPlayer, iGameTurn, iCurrentEra)						-- Act
 				end
 				
 				if pTargetPlayer:IsHuman() then												-- Only build/display Notification if the human player is the AI CO target
-					local sAttackerInfo = "an unidentified civilization"					-- Default attacker ID to report
-					local sAppearenceInfo = "appear to be"									-- Default "certainty"
+					local sAttackerInfo = Locale.ConvertTextKey("TXT_KEY_CO_AI_ATTACKER_UNKNOWN")
+					local bAttackerCertain = false
 					local iEspionagePosture = CalculateEspionagePosture(pPlayer, pTargetCity) or 0		-- Target civ's EP (0..50 + (# Spies * 2)
 					--local iBuildingInfluence = GetBuildingInfluence(pTargetCity) or 0		-- Target City defensive buildings (0..50)
 					--local iUnitInfluence = GetUnitInfluence(pTargetPlayer, pTargetCity) or 0				-- # units*1 and Level of Covert Op units * 3
@@ -277,10 +277,10 @@ function Component3_Execute_Mission(pPlayer, iGameTurn, iCurrentEra)						-- Act
 
 					if math.random(1, 100) < iChanceToIDAttacker then						-- Is the random # less than the chance to ID threshold?  Then,
 						sAttackerInfo = pPlayer:GetCivilizationDescription()				-- Set the ID string from unid'd to id'd
-						if math.random(1, 100) < iChanceToIDAttacker then sAppearenceInfo = "have been identified, coming" end	-- Check to see if we're certain or guessing
+						if math.random(1, 100) < iChanceToIDAttacker then bAttackerCertain = true end
 					end
 										
-					local sAttackerOrigin = "The perpetrators " .. sAppearenceInfo .. " from the " .. sAttackerInfo .. "."		-- Set the OP Fate element to include in the Notification
+					local sAttackerOrigin = Locale.ConvertTextKey(bAttackerCertain and "TXT_KEY_CO_AI_ORIGIN_KNOWN" or "TXT_KEY_CO_AI_ORIGIN_GUESS", sAttackerInfo)
 										
 					local sSeparatorString = "[NEWLINE][NEWLINE]"									-- Experiment with how to separate message components
 					--local sSeparatorString = "  "
@@ -294,9 +294,9 @@ function Component3_Execute_Mission(pPlayer, iGameTurn, iCurrentEra)						-- Act
 
 					SendNotification(tMissionResultData[1], sLongMessage, tMissionResultData[2], pUnit, iTargetCityX, iTargetCityY)	-- Issue Notification
 				end					
-				gAiMissionTable[iIndex][9] = tMissionResultData[3] .. " " .. tMissionResultData[4] or "Status unknown"		-- Use the fade string as the summary message
+				gAiMissionTable[iIndex][9] = tMissionResultData[3] .. " " .. tMissionResultData[4] or Locale.ConvertTextKey("TXT_KEY_CO_STATUS_UNKNOWN")
 			else																			-- pTargetCity no longer valid - city doesn't exist or is captured (therefore new pointer)			
-				gAiMissionTable[iIndex][9] = "Status unknown"								-- Use the fade string as the summary message; may need to look here further
+				gAiMissionTable[iIndex][9] = Locale.ConvertTextKey("TXT_KEY_CO_STATUS_UNKNOWN")
 			end
 			gAiMissionTable[iIndex][2] = NO													-- Show the mission as completed ([2]=Active mission? NO)
 			--print("Executing a mission. Mission Index: " .. iIndex .. "    Player: " .. pPlayer:GetID() .. "  on game turn: " .. iGameTurn .. "  Planned Turn: " .. gAiMissionTable[iIndex][3] .. "    Target Civ: " .. gAiMissionTable[iIndex][7] .. "    Target City: " .. gAiMissionTable[iIndex][8]:GetName() .. "    Mission Number: " .. iMissionNumber .. "    Results: " .. gAiMissionTable[iIndex][9])

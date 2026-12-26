@@ -125,21 +125,12 @@ end
 -- ===================================================================================================
 --		Reponses
 
-function ProcessLimitedResponse(pAttackingPlayer)											-- Generate a randomized "non-response"
-	local sAdjectives = { "muted", "minor", "muzzled", "subdued", "moderate", "faint", "mild", "imperceptible", "muffled", "slight", "pro-forma" }
-	local sNouns = { "responses to", "reactions concerning", "acknowledgment of", "retorts to", "reverberations from", "ripostes to", "murmurs about", "murmurings concerning", "yawns in regards to", "reprisals from" }
-	local sEvent = { "incident", "affair", "event", "operation", "attack", "adventure", "episode", "matter", "strike", "offense", "undertaking" }
-	local sEvent2 = { "implications from", "ramifications from", "connections with", "entanglements from", "reprecussions from", "accusations of blame associated with", "accusations about" }
-	local sVerb = { "escaped", "avoided", "deflected", "side stepped", "parried", "evaded", "circumvented", "fended off", "dodged" }
-	local sActor = { "operative", "spy", "mole", "agent", "agitators", "seditionists", "spy", "agent", "operative", "operatives", "spies", "agents" }
-
-	local sReturnString = ""
-	if pAttackingPlayer:IsHuman() then														-- Added better defualt return message, if attacker is human (sman:20180211)
-		sReturnString = "Your " .. sActor[math.random(1, #sActor)] .. " " .. sVerb[math.random(1, #sVerb)] .. " all " .. sEvent2[math.random(1, #sEvent2)] .. " this " .. sEvent[math.random(1, #sEvent)] .. "."
-	else		
-		sReturnString = "There have been only " .. sAdjectives[math.random(1, #sAdjectives)] .. " " .. sNouns[math.random(1, #sNouns)] .. " this " .. sEvent[math.random(1, #sEvent)] .. "."
+function ProcessLimitedResponse(pAttackingPlayer)
+	local iPick = math.random(1, 3)
+	if pAttackingPlayer:IsHuman() then
+		return Locale.ConvertTextKey("TXT_KEY_CO_RESP_LIMITED_HUMAN_" .. iPick)
 	end
-	return sReturnString
+	return Locale.ConvertTextKey("TXT_KEY_CO_RESP_LIMITED_OTHER_" .. iPick)
 end
 
 
@@ -197,60 +188,33 @@ end
 
 
 function ProcessSeriousResponses(tRespondingCivs, iSeverityIDX, pAttackingPlayer, pTargetPlayer)
-	local iAttackingPlayerID
-	local pAttackingPlayerTeam = Teams[pAttackingPlayer:GetTeam()]											-- Get team pointer for attacking player
-	local iAttackingPlayerTeamID = pAttackingPlayerTeam:GetID()											-- Get team pointer for attacking player
-	local sEventDescription = " is now at war with "
-	if (iSeverityIDX == RESPONSE_DENOUNCE) or (iSeverityIDX == RESPONSE_DENOUNCE_WITH_ALLIES ) then
-		sEventDescription = " has been denounced by "
-	end
-
-	local sReturnString = pAttackingPlayer:GetCivilizationShortDescription() .. sEventDescription	-- Start string with Attacker + EventDescription
-	for idx = 1, #tRespondingCivs, 1 do														-- Loop through all AI players in the table
-		local iRespondingPlayerID = tRespondingCivs[idx]									-- Get ID for loop player
-		local pRespondingPlayer = Players[iRespondingPlayerID]								-- Set pointer for loop player
-		local sDuration = ""																-- Set the text description of type of war (normal or perma)
-
-		if (iSeverityIDX == RESPONSE_DENOUNCE) or											-- If the response is a Denounce of Allied Denounce, then...
-				(iSeverityIDX == RESPONSE_DENOUNCE_WITH_ALLIES ) then
-			--print("Player: " .. pRespondingPlayer:GetCivilizationShortDescription() .. " Denouncing...")
-			pRespondingPlayer:DoForceDenounce(iAttackingPlayerID)							-- Force denouncement by this player against the attacker
-			
-		elseif (iSeverityIDX == RESPONSE_WAR ) or											-- If the response if war of any kind, then...
-				(iSeverityIDX == RESPONSE_WAR_WITH_ALLIES ) or 
-				(iSeverityIDX == RESPONSE_WAR_PERMANENT ) or 
-				(iSeverityIDX == RESPONSE_WAR_GLOBAL) then				
-			--print("Player: " .. pRespondingPlayer:GetCivilizationShortDescription() .. " DoWing...")
-			pAttackingPlayerTeam:DeclareWar(pRespondingPlayer:GetTeam())					-- Ensure CO Attacker gets Warmonger penalty
-			
-			if (iSeverityIDX == RESPONSE_WAR_PERMANENT ) and ( pTargetPlayer:GetID() == tRespondingCivs[idx] ) then	-- Response type is Permanent War; only target civ can perma war
-				pAttackingPlayerTeam:SetPermanentWarPeace(pRespondingPlayer:GetTeam(), true)	-- Set war status to permanent
-				sDuration = " (PERMANENT)"													-- Adjust the text description
+	local iAttackingPlayerID = pAttackingPlayer:GetID()
+	local pAttackingPlayerTeam = Teams[pAttackingPlayer:GetTeam()]
+	local bIsDenounce = (iSeverityIDX == RESPONSE_DENOUNCE) or (iSeverityIDX == RESPONSE_DENOUNCE_WITH_ALLIES)
+	local sRespondingList = ""
+	for idx = 1, #tRespondingCivs, 1 do
+		local pRespondingPlayer = Players[tRespondingCivs[idx]]
+		local sDuration = ""
+		if bIsDenounce then
+			pRespondingPlayer:DoForceDenounce(iAttackingPlayerID)
+		elseif (iSeverityIDX == RESPONSE_WAR) or (iSeverityIDX == RESPONSE_WAR_WITH_ALLIES) or
+				(iSeverityIDX == RESPONSE_WAR_PERMANENT) or (iSeverityIDX == RESPONSE_WAR_GLOBAL) then
+			pAttackingPlayerTeam:DeclareWar(pRespondingPlayer:GetTeam())
+			if (iSeverityIDX == RESPONSE_WAR_PERMANENT) and (pTargetPlayer:GetID() == tRespondingCivs[idx]) then
+				pAttackingPlayerTeam:SetPermanentWarPeace(pRespondingPlayer:GetTeam(), true)
+				sDuration = Locale.ConvertTextKey("TXT_KEY_CO_RESP_PERMANENT")
 			end
 		end
-		
-		local sSeperator = ", "																-- Set up seperators, based on which entry in the list this is	
-		if (idx == 1) then																	-- There is exactly 1 civ in table 
-			sSeperator = ""
-		elseif (#tRespondingCivs == 2) and (idx == 2) then									-- There are exactly 2 civs in table & this is the first one
-			sSeperator = " and "															-- So prepend string with " and "		
-		elseif (#tRespondingCivs > 2) and (idx == #tRespondingCivs) then					-- There are 2 or more civs in table, and this is the last one
-			sSeperator = ", and "  										-- So prepend string with "and"
-		end
-
-		sReturnString = sReturnString .. sSeperator .. pRespondingPlayer:GetCivilizationShortDescription() .. sDuration
-
-		--print("Working string.  civ: " .. pRespondingPlayer:GetCivilizationShortDescription() .. "   string: " .. sReturnString)
-
+		local sSeparator = ""
+		if idx > 1 then sSeparator = "、" end
+		sRespondingList = sRespondingList .. sSeparator .. pRespondingPlayer:GetCivilizationShortDescription() .. sDuration
 	end
-
-	if #tRespondingCivs == 0 then															-- Adjust the return message, based on how many civs responded
-		sReturnString = ProcessLimitedResponse(pAttackingPlayer)							-- If no civs responded, genericize the message
+	if #tRespondingCivs == 0 then
+		return ProcessLimitedResponse(pAttackingPlayer)
 	end
-
-	sReturnString = sReturnString .. "."
-	--print("Return String: " .. sReturnString)
-	return sReturnString
+	local sKey = "TXT_KEY_CO_RESP_WAR"
+	if bIsDenounce then sKey = "TXT_KEY_CO_RESP_DENOUNCE" end
+	return Locale.ConvertTextKey(sKey, pAttackingPlayer:GetCivilizationShortDescription(), sRespondingList)
 end
 
 
@@ -270,7 +234,7 @@ function ProcessDomesticTurmoil(pAttackingPlayer, iSeverityIDX, iIncidentResult)
 			local pAttackingCapitalCity = pAttackingPlayer:GetCapitalCity()					-- Get the capital city instance
 			local iResistanceDuration = math.random(1, iDomesticTurmoilTurns)				-- Set duration of Resistance for 1..iDomesticTurmoilTurns  (should be 6 max)
 			pAttackingCapitalCity:ChangeResistanceTurns(iResistanceDuration)				-- These resistance turns are cumulative!  This action adds turns to previous Resistance
-			sReturnString = "[NEWLINE][NEWLINE]The citizens of the " .. pAttackingPlayer:GetCivilizationAdjective() .. " capital are protesting their leadership (" .. iResistanceDuration .. " turns)."
+			sReturnString = Locale.ConvertTextKey("TXT_KEY_CO_RESP_DOMESTIC", pAttackingPlayer:GetCivilizationAdjective(), iResistanceDuration)
 		end	
 	end	
 	return sReturnString

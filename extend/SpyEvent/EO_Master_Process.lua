@@ -197,7 +197,7 @@ function SortByName(a, b)																	-- QUAD sort function
 end
 
 function OnBuildingSelected(iBuildingID)													-- "Building has been selected" callback - "selected" but not confirmed!
-	local sBuildingName = "Random Building"  												-- Default selected building name is "Random"
+	local sBuildingName = Locale.ConvertTextKey("TXT_KEY_CO_RANDOM_BUILDING")
 	if not iBuildingID then iBuildingID = -1 end											-- If not a good ID, then force it to -1 (Random)
 	if iBuildingID ~= -1 then																-- If the building ID isn't random, get the actual building name
 		sBuildingName = Locale.ConvertTextKey(GameInfo.Buildings[iBuildingID].Description)	-- Localize the string
@@ -222,9 +222,9 @@ function UpdateBuildingList(pTargetCity)													-- Construct a list of non-
 	IconHookup(23, 128, "CIV_COLOR_ATLAS", Controls.SelectBuildingCenterIcon)				-- Initial center icon will be the question mark
 	local tEntry = {}																		-- Create an entry in the Pulldown Stack
 	Controls.COSBMenu:BuildEntry("InstanceOne", tEntry)									
-	g_SortTable[tostring(tEntry.Button)] = {Name="Random Building"}							-- Add "Random Building" to SortTable
+	g_SortTable[tostring(tEntry.Button)] = {Name=Locale.ConvertTextKey("TXT_KEY_CO_RANDOM_BUILDING")}
 	tEntry.Button:SetVoid1(-1)																-- Void1 on this entry
-	tEntry.Button:SetText("Random Building")												-- Set the text value for the menu item
+	tEntry.Button:SetText(Locale.ConvertTextKey("TXT_KEY_CO_RANDOM_BUILDING"))
 	for row in GameInfo.Buildings() do														-- Scroll through all buildings in the Buildings table
 		if pTargetCity:GetNumRealBuilding(row.ID) ~= 0  then								-- If the city has more than zero of these building types, then...
 			local BClass = GameInfo.Buildings[row.ID].BuildingClass							-- Get the Building class of the building in the city
