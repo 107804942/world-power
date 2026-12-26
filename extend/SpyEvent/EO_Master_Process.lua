@@ -13,7 +13,7 @@ include("Process_Recon_Results.lua")														-- Builds the Recon Report pop
 include("Process_AI_Mission_Results.lua")												-- Performs AI missions, in a similar way that the human player does, without UI features
 
 
-local g_ItemManager = InstanceManager:new( "COMenuInstance", "COMenuButton", Controls.COMenuStack )
+local g_ItemManager = InstanceManager:new( "COMenuInstance", "Base", Controls.COMenuStack )
 local g_sSelectedAgentName
 local g_iSelectedAgentRank
 local g_pSelectedCity

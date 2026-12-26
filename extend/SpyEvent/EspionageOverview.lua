@@ -676,12 +676,16 @@ function RelocateAgent(agentID, city)
 			end
 		end
 
-		Controls.RelocateInstructions:LocalizeAndSetToolTip("TXT_KEY_RELOCATIONS_INSTRUCTIONS_TOOLTIP", sToolTipMessage); 
+		if sToolTipMessage ~= "" then
+			Controls.RelocateInstructions:LocalizeAndSetToolTip("TXT_KEY_RELOCATIONS_INSTRUCTIONS_TOOLTIP", sToolTipMessage);
+		else
+			Controls.RelocateInstructions:SetToolTipString(nil);
+		end 
 
 	else																					-- If the spy is unassigned, then...
 		Controls.RelocateInstructions:LocalizeAndSetText("TXT_KEY_MOVE_SPY_INSTRUCTIONS_UNASSIGNED", agent.Rank, agent.Name);	-- Update the panel text without EP
 		
-		Controls.RelocateInstructions:LocalizeAndSetToolTip("TXT_KEY_RELOCATIONS_INSTRUCTIONS_TOOLTIP", ""); 
+		Controls.RelocateInstructions:SetToolTipString(nil); 
 
 	end
 	

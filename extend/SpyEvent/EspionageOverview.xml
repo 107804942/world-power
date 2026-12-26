@@ -550,7 +550,7 @@
 	
 	<!--	20180130: Covert mission selection popup (sman)	-->
 	<Instance Name="COMenuInstance">
-		<Box Anchor="L,C" Offset="0,0" Size="560,53" Color="255,255,255,0">
+		<Box Anchor="L,C" Offset="0,0" Size="560,53" Color="255,255,255,0" ID="Base">
 			<Button Anchor="L,C" Size="560,53" Color="255,255,255,255" Offset="0,0" StateOffsetIncrement="0,0" ID="COMenuButton">
 				<ShowOnMouseOver>
 					<AlphaAnim Anchor="L,C" Size="560,56" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
