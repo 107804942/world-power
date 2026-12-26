@@ -920,6 +920,10 @@ function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader, bNoMa
 		RangedStrikeModifier = L"TXT_KEY_CITY_RANGED_ATTACK_MOD" .. "%i%%",			-- TOTO
 		GlobalCityStrengthMod = L"TXT_KEY_GLOBAL_CITY_STRENGTH_MOD" .. "%i%%",			-- TOTO
 		GlobalRangedStrikeModifier = L"TXT_KEY_GLOBAL_CITY_RANGED_ATTACK_MOD" .. "%i%%",			-- TOTO
+		PlagueThresholdMod = L"TXT_KEY_LOCAL_CITY_PLAGUE_THRESHOLD_MOD" .. "%i%%",			-- TOTO
+		PlagueThresholdModGlobal = L"TXT_KEY_GLOBAL_CITY_PLAGUE_THRESHOLD_MOD" .. "%i%%",			-- TOTO
+		PlagueTurnMod = L"TXT_KEY_LOCAL_CITY_PLAGUE_TURN_MOD" .. "%+i%%",	
+		PlagueTurnModGlobal = L"TXT_KEY_GLOBAL_CITY_PLAGUE_TURN_MOD" .. "%+i%%",			-- TOTO		-- TOTO
 		UnmoddedHappiness = L"TXT_KEY_UH11" .. "%+i".."[ICON_HAPPINESS_1]",
 		UnhappinessModifier = L"TXT_KEY_UNHAPPINESS_MODIFIER111" .. "%+i%%",	-- TOTO
 		HappinessPerCity = L"TXT_KEY_HAPPINESS_PERCITY111" .. "%+i".."[ICON_HAPPINESS_1]",-- TOTO

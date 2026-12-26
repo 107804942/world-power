@@ -54,33 +54,7 @@ LuaEvents.UnitPanelActionAddin({
     end
 })
 
--- ÓÄÁé£º»úÐµÕòÑ¹
-LuaEvents.UnitPanelActionAddin({
-    Name = "Mech Control",
-    Title = "TXT_KEY_SP_BTNNOTE_UNIT_RIOT_CONTROL_SHORT2",
-    OrderPriority = 200,
-    IconAtlas = "SP_UNIT_ACTION_ATLAS2",
-    PortraitIndex = 25,
-    ToolTip = "TXT_KEY_SP_BTNNOTE_UNIT_RIOT_CONTROL2",
-    Condition = function(_, unit)
-        return unit:CanMove() and unit:GetUnitType() == GameInfoTypes.UNIT_MECH
-            and HasPromo(unit, "PROMOTION_GHOST_POWER")
-    end,
-    Disabled = function(_, unit)
-        local plot = unit:GetPlot()
-        if not plot:IsCity() then return true end
-        local city = plot:GetPlotCity()
-        return not city or city:GetOwner() ~= unit:GetOwner() or not city:IsResistance()
-    end,
-    Action = function(_, unit)
-        local city = unit:GetPlot():GetPlotCity()
-        if not city then return end
-        city:ChangeResistanceTurns(-city:GetResistanceTurns())
-        city:SetPopulation(math.ceil(city:GetPopulation() / 2), true)
-        Events.AudioPlay2DSound("AS2D_MECH_POWER")
-        unit:SetMoves(0)
-    end
-})
+
 
 -- Ì«¿ÕÕ½Ñ²£ºÖ÷ÅÚ
 local function DisplayCruiserHitArrow()
@@ -588,15 +562,7 @@ function ProduceCopy(iPlayer, iUnit, iGreatWork)
 end
 GameEvents.GreatWorkCreated.Add(ProduceCopy)
 
-function BuffForNaturalWonderDiscovered(iTeam, iFeature, iX, iY, bFirst)
-    local pTeam = Teams[iTeam]
-    local pPlayer = Players[pTeam:GetLeaderID()]
-    if not pPlayer or not pPlayer:IsMajorCiv() then return end
-    if pPlayer:HasWonder(GameInfoTypes.BUILDING_MALTA) then
-        pPlayer:ChangeGold(1000)
-    end
-end
-GameEvents.NaturalWonderDiscovered.Add(BuffForNaturalWonderDiscovered)
+
 
 function MagaBoughtPlot(iPlayer, iCity, iPlotX, iPlotY, bGold, bCulture)
     local Player = Players[iPlayer]
@@ -642,23 +608,7 @@ LuaEvents.MagellanNotificationIdRequest()
 -- ============================================================
 -- ÓÄÁéÉËº¦ / ±ù¶³Í¨Öª
 -- ============================================================
-function ghostdamage(iPlayer, iUnit, iFromX, iFromY, iToX, iToY)
-    local Player = Players[iPlayer]
-    local pUnit = Player:GetUnitByID(iUnit)
-    if not pUnit or not pUnit:IsHasPromotion(GameInfoTypes.PROMOTION_GHOST_POWER) then return end
-    for i = 0, 5 do
-        local adjPlot = Map.PlotDirection(iToX, iToY, i)
-        if adjPlot then
-            for j = 0, adjPlot:GetNumUnits() - 1 do
-                local pFoundUnit = adjPlot:GetUnit(j)
-                if Player:IsAtWarWith(pFoundUnit:GetOwner()) then
-                    pFoundUnit:ChangeDamage(33, Player)
-                end
-            end
-        end
-    end
-end
-GameEvents.ParadropAt.Add(ghostdamage)
+
 
 local iFreezeCollectionID = GameInfoTypes["PROMOTION_COLLECTION_FREEZE_BOMB"]
 local iFreezedCollectionID = GameInfoTypes["PROMOTION_COLLECTION_FREEZE_EFFECT"]

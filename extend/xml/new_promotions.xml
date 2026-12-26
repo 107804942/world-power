@@ -520,14 +520,8 @@
 			<PediaType>PEDIA_SHARED</PediaType>
 			<OrderPriority>11</OrderPriority>
 			<CannotBeChosen>true</CannotBeChosen>
-			<NumSpyStayDefenseMod>25</NumSpyStayDefenseMod>
-			<NumSpyStayAttackMod>25</NumSpyStayAttackMod>
-			<ExperiencePercent>100</ExperiencePercent>
-			<EnemyHealChange>25</EnemyHealChange>
-			<NeutralHealChange>25</NeutralHealChange>
-			<FriendlyHealChange>25</FriendlyHealChange>
-			<HealOutsideFriendly>true</HealOutsideFriendly>
-			<AlwaysHeal>true</AlwaysHeal>
+			<NumSpyStayDefenseMod>33</NumSpyStayDefenseMod>
+			<NumSpyStayAttackMod>33</NumSpyStayAttackMod>
 			<PediaEntry>TXT_KEY_PROMOTION_SPY_ADJACENCY_BUFF</PediaEntry>
 		</Row>
 
@@ -3630,6 +3624,10 @@
 			<PediaEntry>TXT_KEY_PROMOTION_GHOST_POWER</PediaEntry>
 			<NearNumEnemyDefenseMod>50</NearNumEnemyDefenseMod>
 			<NearNumEnemyAttackMod>50</NearNumEnemyAttackMod>
+			<IsNearbyPromotion>1</IsNearbyPromotion>
+			<GiveInvisibility>1</GiveInvisibility>
+			<GiveDomain>DOMAIN_LAND</GiveDomain>
+			<NearbyRange>4</NearbyRange>
 		</Row>
 
 
@@ -3795,7 +3793,6 @@
 			<OpenAttack>25</OpenAttack>
 			<SplashDamageImmune>1</SplashDamageImmune>
 			<CollateralDamageImmune>1</CollateralDamageImmune>
-			<IgnoreDamageChance>20</IgnoreDamageChance>
 			<PediaEntry>TXT_KEY_PROMOTION_COMBAT_TO_DEATH</PediaEntry>
 			<SplashDamagePercent>50</SplashDamagePercent>
 			<SplashDamageRadius>1</SplashDamageRadius>
@@ -3808,6 +3805,7 @@
 			<HealPercentFromAttackDamage>FORMULA_HEAL_PERCENT_ON_ATTACK_DAMAGE</HealPercentFromAttackDamage>
 			<IsNearbyPromotion>1</IsNearbyPromotion>
 			<GiveCombatMod>33</GiveCombatMod>
+			<GiveExtraAttacks>1</GiveExtraAttacks>
 			<GiveDomain>DOMAIN_LAND</GiveDomain>
 			<NearbyRange>5</NearbyRange>
 		</Row>

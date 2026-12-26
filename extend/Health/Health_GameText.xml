@@ -633,7 +633,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_LOCAL_HOSPITAL_HELP">
-			<Text>+5 [ICON_HEALTH]; provides three [ICON_GREAT_DOCTOR] Doctor slots and extra [ICON_HEALTH] Health depending on city size. When a [ICON_PLAGUE] plague breaks out in this city, the [ICON_PLAGUE] plague lasts 25% fewer turns. This city's [ICON_RESEARCH] Science output +15%.</Text>
+			<Text>+5 [ICON_HEALTH]; provides three [ICON_GREAT_DOCTOR] Doctor slots and extra [ICON_HEALTH] Health depending on city size. When a [ICON_PLAGUE] plague breaks out in this city, the [ICON_PLAGUE] plague lasts 10% fewer turns. This city's [ICON_RESEARCH] Science output +15%.</Text>
 		</Row>
 
 

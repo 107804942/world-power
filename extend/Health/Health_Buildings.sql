@@ -13,7 +13,25 @@ UPDATE Buildings SET FoodKept=-15 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_X
 UPDATE Buildings SET FoodKept=-25 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_XXL';
 UPDATE Buildings SET FoodKept=-50 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_GLOBAL';
 
+----建筑增加瘟疫阈值
+--UPDATE Buildings SET PlagueThresholdMod=10 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_TOWN';
+UPDATE Buildings SET PlagueThresholdMod=20 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_SMALL';
+UPDATE Buildings SET PlagueThresholdMod=20 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_MEDIUM';
+UPDATE Buildings SET PlagueThresholdMod=25 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_LARGE';
+UPDATE Buildings SET PlagueThresholdMod=25 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_XL';
+UPDATE Buildings SET PlagueThresholdMod=50 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_XXL';
+UPDATE Buildings SET PlagueThresholdMod=50 WHERE BuildingClass='BUILDINGCLASS_CITY_SIZE_GLOBAL';
+UPDATE Buildings SET PlagueThresholdModGlobal=15 WHERE BuildingClass='BUILDINGCLASS_PONTDUGARD';
+UPDATE Buildings SET PlagueThresholdModGlobal=100 WHERE BuildingClass='BUILDINGCLASS_NATIONAL_HOSPITAL';
 
+----建筑减少瘟疫持续回合数
+UPDATE Buildings SET PlagueTurnModGlobal=-15 WHERE BuildingClass='BUILDINGCLASS_CENTERS';  ---疾控中心
+UPDATE Buildings SET PlagueTurnMod=-10 WHERE BuildingClass='BUILDINGCLASS_LOCAL_HOSPITAL';  ---医馆
+UPDATE Buildings SET PlagueTurnMod=-10 WHERE BuildingClass='BUILDINGCLASS_HEALTH_BUREAU';	---卫生局
+UPDATE Buildings SET PlagueTurnMod=-10 WHERE BuildingClass='BUILDINGCLASS_HOSPITAL';	---医院
+UPDATE Buildings SET PlagueTurnMod=-10 WHERE BuildingClass='BUILDINGCLASS_HERBALIST';  ---草药铺
+UPDATE Buildings SET PlagueTurnMod=-10 WHERE BuildingClass='BUILDINGCLASS_PRIVATE_PHARMACY';	---私人药店
+UPDATE Buildings SET PlagueTurnMod=-10 WHERE BuildingClass='BUILDINGCLASS_COOKED_MEDICINE';	---熟药所
 
 ---全局专家产出
 INSERT INTO Building_SpecialistYieldChanges(BuildingType,	SpecialistType,	YieldType,	  Yield)
@@ -168,9 +186,7 @@ FROM Buildings AS b, BuildingClass_HealthYields AS h
 WHERE b.BuildingClass = h.BuildingClassType AND h.Yield>0 ;
 
 
----加尔桥
-INSERT INTO Building_HealthMods (BuildingType, PlagueMod) 
-SELECT 'BUILDING_PONTDUGARD',	15;  
+
 
 
 --INSERT INTO Building_Flavors (BuildingType, FlavorType, Flavor) 

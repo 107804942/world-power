@@ -681,7 +681,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_LOCAL_HOSPITAL_HELP">
-			<Text>+5[ICON_HEALTH]，提供三個[ICON_GREAT_DOCTOR]醫學家槽位，根據城市規模提供額外[ICON_HEALTH]健康度。本城爆發[ICON_PLAGUE]瘟疫時，[ICON_PLAGUE]瘟疫的持續回合數-25%。本城[ICON_RESEARCH]科研產出+15%。</Text>
+			<Text>+5[ICON_HEALTH]，提供三個[ICON_GREAT_DOCTOR]醫學家槽位，根據城市規模提供額外[ICON_HEALTH]健康度。本城爆發[ICON_PLAGUE]瘟疫時，[ICON_PLAGUE]瘟疫的持續回合數-10%。本城[ICON_RESEARCH]科研產出+15%。</Text>
 		</Row>
 
 

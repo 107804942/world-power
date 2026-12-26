@@ -2585,7 +2585,7 @@
 			<Plurality>2</Plurality>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_GHOST">
-			<Text>A guerrilla-type stealth unit; its high mobility and airdrop capability let you reach the battlefield faster or cut enemy supply lines. Requires the Ghost Special Forces Training project; you may only build one.</Text>
+			<Text>Possesses a variety of special abilities. Requires the Ghost Special Forces Training project to unlock. You may only build one.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GHOST_STRATEGY">
 			<Text>
@@ -3287,10 +3287,10 @@
 				Riding the "hyperloop" from Los Angeles to San Francisco, 960 km in all, takes only half an hour; the vehicle travels twice as fast as an airliner and three to four times as fast as a bullet train. Seated in a "capsule" car fired from the station like a shell, it accelerates steadily to 6,500 km/h: New York to Beijing in 2 hours, and around the world in only 6.[NEWLINE]This is not a scene from a science fiction film but the "hyperloop" concept and "capsule train" plans successively announced by technology companies. Though the names differ, the core principle is the same: use the idea of "vacuum tube transport" to build an entirely new means of transport.[NEWLINE]Take ET3's "capsule train" as an example. According to its designers, the system consists of a transport tube, a passenger capsule, vacuum equipment, levitation components, and launch and braking systems. In operation, magnetic levitation floats the capsule — 183 kg, 4.87 m long, about 1.5 m high, seating 4 to 6 passengers — inside an evacuated tube, and a launch device then fires the capsule along the tube without interruption to its destination. It is expected that, in an airless, frictionless transport environment, the capsule train can reach 6,500 km/h: New York to Los Angeles in just 45 minutes, and across the Pacific to Beijing in only 2 hours.
 			</Text>
 		</Row>
-
 		<Row Tag="TXT_KEY_BUILDING_INTERSTATE_HIGHWAY_SYSTEM_HELP">
 			<Text>
-				City trade routes +50% [ICON_GOLD] Gold. Maximum trade route length from this city +300%, and 3 extra trade routes.
+				+50% [ICON_GOLD]Gold from City Connections, and +10 [ICON_GOLD]Gold from each Land International Trade Route.
+				[NEWLINE]Maximum Trade Route length originating in this city increased by 300%, and provides 3 additional Trade Routes.
 			</Text>
 		</Row>
 
@@ -4122,7 +4122,11 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_NATIONAL_HOSPITAL_HELP">
-			<Text>All cities +3 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE][NEWLINE]All Hospitals and Medical Labs +6 [ICON_FOOD] Food.</Text>
+			<Text>
+				+3 [ICON_CITIZEN]Population and +1 [ICON_HAPPINESS_1]Happiness in all cities.
+				[NEWLINE]+6 [ICON_FOOD]Food from all Hospitals and Medical Labs.
+				[NEWLINE]Global [ICON_HEALTH]Health +50%, global [ICON_PLAGUE]Plague Threshold +100.
+			</Text>
 		</Row>
 
 
@@ -4657,7 +4661,7 @@
 			<Text>Malbork Castle</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_MALBORK_HELP">
-			<Text>Walls, Castles, Bastions, Barracks and Armories +2 [ICON_PEACE] Faith. +20 [ICON_GOLDEN_AGE] Golden Age points. During a Golden Age all military units +20% [ICON_STRENGTH] Combat Strength.</Text>
+			<Text>Walls, Castles, Bastions, Barracks and Armories +2 [ICON_PEACE] Faith. +20 [ICON_GOLDEN_AGE] Golden Age points. During a Golden Age all military units +33% [ICON_STRENGTH] Combat Strength.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_MALBORK_QUOTE">
 			<Text>[NEWLINE]"The cities and buildings are mine, but I trade your valor, your captives and plunder, your gold and silver treasures and your beautiful wealth, for you to be rich and happy."[NEWLINE]        — Muhammad[NEWLINE]</Text>
@@ -5283,7 +5287,7 @@
 			<Text>War Intelligence</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_SPY_ADJACENCY_BUFF_HELP">
-			<Text>+25% [ICON_STRENGTH] Combat Strength when fighting units of a civilization where one of our spies is stationed, and an extra 25 hit points recovered per turn. Experience gained in combat +100%.</Text>
+			<Text>+33% [ICON_STRENGTH] Combat Strength when fighting units of a civilization where one of our spies is stationed.</Text>
 		</Row>
 
 
@@ -5311,7 +5315,7 @@
 			<Text>Newgrange</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_NEWGRANGE_HELP">
-			<Text>Grants a Shrine to all cities; all Shrines +2 [ICON_PEACE] Faith. Greatly increases religious pressure from this city. +1000 [ICON_GOLD] Gold when a natural wonder is discovered.</Text>
+			<Text>A Shrine appears in every city, and all Shrines yield +2 [ICON_PEACE]Faith. Greatly increases this city's Religious Pressure. Nationwide, Mines adjacent to a Stone Altar or Holy Site yield +1 [ICON_PEACE]Faith and +1 [ICON_PRODUCTION]Production.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_WONDER_NEWGRANGE_QUOTE">
@@ -5518,7 +5522,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MONT_SAINT_MICHEL_HELP">
 			<Text>
-				[ICON_STRENGTH] City Defense +50, city [ICON_HP] maximum hit points +50, [ICON_HP] hit point recovery rate +50, and final damage the city takes when attacked reduced by 15.[NEWLINE]+3 [ICON_PEACE] Faith; riverside tiles +2 [ICON_PEACE] Faith and +1 [ICON_FOOD] Food.
+				[ICON_STRENGTH] City Defense +50, city maximum hit points +50, hit point recovery rate +70, and final damage the city takes when attacked reduced by 10.
+				[NEWLINE]+3 [ICON_PEACE] Faith; riverside tiles +2 [ICON_PEACE] Faith and +1 [ICON_FOOD] Food.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MONT_SAINT_MICHEL_PEDIA">
@@ -5783,7 +5788,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HERBALIST_HELP">
 			<Text>
-				+1 [ICON_RESEARCH] Science; jungle and forest tiles +1 [ICON_FOOD] Food.[NEWLINE][NEWLINE]Each [ICON_RES_SANPEDRO] San Pedro, [ICON_RES_LAVENDER] Lavender, [ICON_RES_SULFUR] Sulfur, [ICON_RES_SPICES] Spices, [ICON_RES_INCENSE] Incense and [ICON_RES_SAFFRON] Saffron +1 [ICON_HEALTH] Health.[NEWLINE][NEWLINE]While this building stands in the city, using a Doctor to treat a plague shortens its duration by one extra turn.
+				+1 [ICON_RESEARCH] Science; jungle and forest tiles +1 [ICON_FOOD] Food.[NEWLINE][NEWLINE]Each [ICON_RES_SANPEDRO] San Pedro, [ICON_RES_LAVENDER] Lavender, [ICON_RES_SULFUR] Sulfur, [ICON_RES_SPICES] Spices, [ICON_RES_INCENSE] Incense and [ICON_RES_SAFFRON] Saffron +1 [ICON_HEALTH] Health.
+				[NEWLINE][NEWLINE]City [ICON_PLAGUE]Plague outbreaks last 10% shorter.
 			</Text>
 		</Row>
 
@@ -6436,7 +6442,10 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_COMBAT_TO_DEATH_HELP">
 			<Text>
-				+200% maximum hit points, +50% [ICON_STRENGTH] Attack against anti-cavalry and anti-armor units.[NEWLINE]When attacking an enemy, deals 50% damage to enemies in the surrounding tiles. Each attack restores 20 HP.[NEWLINE]Immune to splash and penetrating damage, and grants land units within 5 tiles other than itself +33% [ICON_STRENGTH] Combat Strength.[NEWLINE]In combat it has a 20% chance to evade damage (evasion also works against splash and penetrating damage).[NEWLINE]+25% [ICON_STRENGTH] Attack in open terrain.
+				+200% Max HP. +50% [ICON_STRENGTH]Combat Strength vs Anti-Cavalry and Anti-Armor units.
+				[NEWLINE]When attacking, deals 50% of the damage to all enemy units within 1 tile of the target. Heals 20 HP after each attack.
+				[NEWLINE]Immune to splash and piercing damage. Grants +33% [ICON_STRENGTH]Combat Strength and 1 extra attack to friendly Land units within 5 tiles (except itself).
+				[NEWLINE]+25% [ICON_STRENGTH]Combat Strength on open terrain.
 			</Text>
 		</Row>
 
@@ -6447,7 +6456,10 @@
 		</Row>
 		<Row Tag="TXT_KEY_HITTITE_WAR_CHARIOT_HELP">
 			<Text>
-				[COLOR_YIELD_GOLD]Elite Chariot[ENDCOLOR], unlocked by completing the Ancient Chariot project; only one may be formed.[NEWLINE][NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]Battlefield Commander[ENDCOLOR]: +200% maximum hit points, comes with level 1–2 [ICON_PROMOTION_NEW_SHOCK_2] Shock promotions, and its [ICON_MOVES] Movement is unaffected by terrain. Grants land units within 5 tiles other than itself +33% [ICON_STRENGTH] Combat Strength.[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]Bloodied Blade[ENDCOLOR]: +50% [ICON_STRENGTH] Combat Strength against [ICON_PROMOTION_NEW_ANTI_MOUNTED][COLOR_POSITIVE_TEXT]phalanx infantry[ENDCOLOR] and [ICON_PROMOTION_NEW_ANTI_TANK][COLOR_POSITIVE_TEXT]anti-armor units[ENDCOLOR]; each attack restores [COLOR_POSITIVE_TEXT]20[ENDCOLOR] [ICON_HP] hit points. In combat it has a 20% chance to evade damage (evasion also works against splash and penetrating damage).[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]Shattering Charge[ENDCOLOR]: can charge and knock back enemy units, and its attacks deal 50% splash damage to enemy units in tiles adjacent to the target. +25% [ICON_STRENGTH] Attack in open terrain.
+				[COLOR_YIELD_GOLD]Elite War Chariot[ENDCOLOR]. Unlocked by completing the Ancient War Chariot project. Only one can be built.[NEWLINE]
+				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]Battlefield Commander[ENDCOLOR]: Starts with 1-2 levels of [ICON_PROMOTION_NEW_SHOCK_2]Shock promotions, and its [ICON_MOVES]Movement ignores terrain. Grants +33% [ICON_STRENGTH]Combat Strength and 1 extra attack to friendly Land units within 5 tiles (except itself).
+				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]Tread Blades, Drink Blood[ENDCOLOR]: +50% [ICON_STRENGTH]Combat Strength vs [ICON_PROMOTION_NEW_ANTI_MOUNTED][COLOR_POSITIVE_TEXT]Phalanx Infantry[ENDCOLOR] and [ICON_PROMOTION_NEW_ANTI_TANK][COLOR_POSITIVE_TEXT]Anti-Armor units[ENDCOLOR]. Heals itself [COLOR_POSITIVE_TEXT]20[ENDCOLOR][ICON_HP] HP after each attack.
+				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]Crush the Strong, Break the Sharp[ENDCOLOR]: Can charge to knock back enemy units. Attacks deal 50% splash damage to enemy units in tiles adjacent to the target. +25% [ICON_STRENGTH]Combat Strength on open terrain.
 			</Text>
 		</Row>
 
@@ -6481,7 +6493,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_GHOST_POWER_HELP">
 			<Text>
-				+50% [ICON_STRENGTH] Combat Strength for each adjacent enemy. No combat penalty when wounded.[NEWLINE]Gains a [COLOR_POSITIVE_TEXT]100%[ENDCOLOR] combat bonus in any terrain, and +33% [ICON_STRENGTH] Combat Strength against infantry units.[NEWLINE]The unit can carry out airdrops outside national borders, and may airdrop unlimited times per turn until its Movement is exhausted; each airdrop deals 33 damage to enemies within 1 tile of the target tile.[NEWLINE]Can suppress a resisting city, ending all resistance at once, but the city loses half its population.
+				+50% [ICON_STRENGTH] Combat Strength for each adjacent enemy. No combat penalty when wounded.[NEWLINE]Gains a [COLOR_POSITIVE_TEXT]100%[ENDCOLOR] combat bonus in any terrain, and +33% [ICON_STRENGTH] Combat Strength against infantry units.[NEWLINE]The unit can carry out airdrops outside national borders, and may airdrop unlimited times per turn until its Movement is exhausted; [NEWLINE]Can apply Invisibility to all friendly Land units within 4 tiles.
 			</Text>
 		</Row>
 
@@ -7610,7 +7622,10 @@
 			<Text>[ICON_HEALTH]Private Pharmacy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_PRIVATE_PHARMACY_HELP">
-			<Text>+3 [ICON_HEALTH] Health, +3 [ICON_GOLD] Gold; +1 [ICON_HEALTH] Health and +1 [ICON_GOLD] Gold per 5 population.</Text>
+			<Text>
+				+3 [ICON_HEALTH] Health, +3 [ICON_GOLD] Gold; +1 [ICON_HEALTH] Health and +1 [ICON_GOLD] Gold per 5 population.
+				[NEWLINE][NEWLINE]City [ICON_PLAGUE]Plague outbreaks last 10% shorter.
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_PRIVATE_PHARMACY_TEXT">
@@ -7641,7 +7656,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_COOKED_MEDICINE_HELP">
 			<Text>
-				+5 [ICON_HEALTH] Health, +20% city [ICON_HEALTH] Health. Each [ICON_FRU_RASPBERRY] Berry, [ICON_RES_SULFUR] Sulfur, [ICON_RES_TEA] Tea, [ICON_RES_LAVENDER] Lavender, [ICON_RES_INCENSE] Incense and [ICON_RES_SAFFRON] Saffron +2 [ICON_HEALTH] Health and +2 [ICON_GOLD] Gold. This city gains 3 Great Doctor slots. Snow and tundra tiles +1 [ICON_HEALTH] Health. Grants a Great Doctor when completed.
+				+5 [ICON_HEALTH] Health, +20% city [ICON_HEALTH] Health. Each [ICON_FRU_RASPBERRY] Berry, [ICON_RES_SULFUR] Sulfur, [ICON_RES_TEA] Tea, [ICON_RES_LAVENDER] Lavender, [ICON_RES_INCENSE] Incense and [ICON_RES_SAFFRON] Saffron +2 [ICON_HEALTH] Health and +2 [ICON_GOLD] Gold. This city gains 3 Great Doctor slots. Snow and tundra tiles +1 [ICON_HEALTH] Health.
+				[NEWLINE][NEWLINE]City [ICON_PLAGUE]Plague outbreaks last 10% shorter，Grants a Great Doctor when completed.
 			</Text>
 		</Row>
 
@@ -8297,7 +8313,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_INTELLIGENCE_BUREAU_HELP">
 			<Text>
-				+25% [ICON_STRENGTH] Combat Strength when fighting units of a civilization where one of our spies is stationed, plus an extra 25 hit points recovered per turn. Experience gained in combat +100%.
+				+33% [ICON_STRENGTH] Combat Strength when fighting units of a civilization where one of our spies is stationed .
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_INTELLIGENCE_BUREAU_TEXT">
@@ -8337,7 +8353,9 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HEALTH_BUREAU_HELP">
 			<Text>
-				Each Food Market, University, Hospital and Water Treatment Plant in this city +1 [ICON_HEALTH] Health. Local Doctors +1 [ICON_HEALTH] Health. Provides an extra 1 Great Doctor point.
+				+1 [ICON_HEALTH]Health for each Food Market, University, Hospital, and Sewage Treatment Plant in this city.
+				[NEWLINE]Provides 1 additional Great Physician point. Physicians in this city yield +1 [ICON_HEALTH]Health.
+				[NEWLINE]City [ICON_PLAGUE]Plague outbreaks last 10% shorter.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_HEALTH_BUREAU_TEXT">
@@ -8354,7 +8372,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CENTERS_HELP">
 			<Text>
-				Hospitals, Medical Labs and Health Bureaus +2 [ICON_RESEARCH] Science; this city's [ICON_RESEARCH] Science output +10%. The duration of [ICON_PLAGUE] plagues in all cities is reduced by 25% (this stacks with the effect of the Infirmary).
+				Hospitals, Medical Labs and Health Bureaus +2 [ICON_RESEARCH] Science; this city's [ICON_RESEARCH] Science output +10%. The duration of [ICON_PLAGUE] plagues in all cities is reduced by 15%.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_CENTERS_TEXT">
@@ -9372,6 +9390,19 @@
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP">
 			<Text>Nearby City Bonus</Text>
+		</Row>
+
+		<Row Tag="TXT_KEY_LOCAL_CITY_PLAGUE_THRESHOLD_MOD">
+			<Text>Local City Plague Threshold:</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GLOBAL_CITY_PLAGUE_THRESHOLD_MOD">
+			<Text>Global City Plague Threshold:</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LOCAL_CITY_PLAGUE_TURN_MOD">
+			<Text>Local City Plague Turns:</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GLOBAL_CITY_PLAGUE_TURN_MOD">
+			<Text>Global City Plague Turns:</Text>
 		</Row>
 </Language_en_US>
 

@@ -39,16 +39,14 @@ end
 -- ÎÁÒß»ù´¡Âß¼­
 -- ============================================================
 function GetNumTurn(player, city)
-    local mathcheck = 1
-    local NumTurn = math.max(0, math.ceil(city:GetPopulation() / 10) + 6)
-    if player and player:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CENTERS.ID) > 0 then
-        mathcheck = mathcheck - 0.25
+    local iPlagueTurnMod = 1
+    local NumTurn = math.max(0, math.ceil(city:GetPopulation() / 5) + 6)
+    if city.GetCityPlagueTurn then
+        iPlagueTurnMod = 1 + (city:GetCityPlagueTurn()/ 100)
     end
-    if city:IsHasBuilding(GameInfoTypes.BUILDING_LOCAL_HOSPITAL) then
-        mathcheck = mathcheck - 0.25
-    end
-    return math.ceil(mathcheck * NumTurn)
+    return math.max(1, math.ceil(iPlagueTurnMod * NumTurn))
 end
+
 
 function KillPopulation(player, city)
     local plagueID = city:GetPlagueType()
@@ -335,8 +333,8 @@ function GetExtraCureTurns(unit, city)
     local extra = 0
     local player = Players[unit:GetOwner()]
     if player:HasPolicy(GameInfo.Policies["POLICY_KNOWLEDGE_4"].ID) then extra = extra + 2 end
-    if city:IsHasBuilding(GameInfoTypes["BUILDING_HERBALIST"]) then extra = extra + 1 end
-    if city:IsHasBuilding(GameInfoTypes["BUILDING_HOSPITAL"]) then extra = extra + 2 end
+    --if city:IsHasBuilding(GameInfoTypes["BUILDING_HERBALIST"]) then extra = extra + 1 end
+    ---if city:IsHasBuilding(GameInfoTypes["BUILDING_HOSPITAL"]) then extra = extra + 2 end
     return extra
 end
 

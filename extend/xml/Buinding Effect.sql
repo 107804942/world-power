@@ -1754,4 +1754,13 @@ VALUES
     ('BUILDING_MONASTERY_OF_METEORA', 'YIELD_CULTURE', 600),
     ('BUILDING_MONASTERY_OF_METEORA', 'YIELD_FAITH',   1000);
 
-
+-- ============================================================
+-- 五十九、建筑对临近某改良设施的改良设施加成
+-- ============================================================
+INSERT INTO Building_AdjacentImprovementYieldChangesGlobal
+(BuildingType, ImprovementType, OtherImprovementType, YieldType, Yield)
+VALUES 
+('BUILDING_NEWGRANGE', 'IMPROVEMENT_CAIRN', 'IMPROVEMENT_MINE', 'YIELD_FAITH', 1),
+('BUILDING_NEWGRANGE', 'IMPROVEMENT_CAIRN', 'IMPROVEMENT_MINE', 'YIELD_FAITH', 1),
+('BUILDING_NEWGRANGE', 'IMPROVEMENT_HOLY_SITE', 'IMPROVEMENT_MINE', 'YIELD_PRODUCTION', 1),
+('BUILDING_NEWGRANGE', 'IMPROVEMENT_HOLY_SITE', 'IMPROVEMENT_MINE', 'YIELD_PRODUCTION', 1);

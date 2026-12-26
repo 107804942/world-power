@@ -10,18 +10,6 @@ CREATE TABLE IF NOT EXISTS
 	IsEventOnly													boolean											default 0,
 	IconString													text											default null);
 
---------------------------------------------------------------------------------------------------------------------------
--- Building_HealthMods
---------------------------------------------------------------------------------------------------------------------------	
-CREATE TABLE IF NOT EXISTS 
-Building_HealthMods (
-	BuildingType												text		REFERENCES Buildings(Type)				default null,
-	DiseaseConnectionMod										integer												default 0,
-	DiseasePopMod												integer												default 0,
-	DiseaseTRMod												integer												default 0,
-	HealthToFoodMod												integer												default 0,
-	PlagueMod													integer												default 0,
-	IsLocal														boolean												default 0);	
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 -- Colors

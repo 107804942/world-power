@@ -1638,7 +1638,7 @@
 			<NearbyMountainRequired>true</NearbyMountainRequired>
 			<Quote>TXT_KEY_BUILDING_OSARAGI_QUOTE</Quote>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
-			<LiberatedInfluence>20</LiberatedInfluence>
+			<LiberatedInfluence>60</LiberatedInfluence>
 			<ReligiousPressureModifier>300</ReligiousPressureModifier>
 			<WonderSplashImage>OSARAGI.dds</WonderSplashImage>
 			<WonderSplashAnchor>L,T</WonderSplashAnchor>
@@ -1720,8 +1720,8 @@
 			<Water>1</Water>
 			<Defense>5000</Defense>
 			<ExtraCityHitPoints>50</ExtraCityHitPoints>
-			<ExtraDamageHeal>50</ExtraDamageHeal>
-			<ReduceDamageValue>-15</ReduceDamageValue>						
+			<ExtraDamageHeal>70</ExtraDamageHeal>
+			<ReduceDamageValue>-05</ReduceDamageValue>						
 			<Quote>TXT_KEY_BUILDING_MONT_SAINT_MICHEL_QUOTE</Quote>
 			<MaxStartEra>ERA_RENAISSANCE</MaxStartEra>
 			<WonderSplashImage>MontStMichel_Splash.dds</WonderSplashImage>
@@ -2293,7 +2293,7 @@
 			<PortraitIndex>31</PortraitIndex>
 			<WonderSplashImage>MALBORK.dds</WonderSplashImage>
 			<WonderSplashAnchor>R,T</WonderSplashAnchor>
-			<GoldenAgeUnitCombatModifier>20</GoldenAgeUnitCombatModifier>
+			<GoldenAgeUnitCombatModifier>33</GoldenAgeUnitCombatModifier>
 		</Row>
 
 		<!--凡尔赛宫-->
@@ -2901,7 +2901,7 @@
 			<!--<TradeRouteModifier>50</TradeRouteModifier>-->
 			<BuildingClass>BUILDINGCLASS_INTERSTATE_HIGHWAY_SYSTEM</BuildingClass>
 			<PrereqTech>TECH_PHOTON_COMPUTER</PrereqTech>
-			<!--<GreatPeopleRateChange>15</GreatPeopleRateChange>-->
+			<TradeRouteLandGoldBonusGlobal>1000</TradeRouteLandGoldBonusGlobal>
 			<IconAtlas>ROBOT_ICON_ATLAS5</IconAtlas>
 			<PortraitIndex>86</PortraitIndex>
 		</Row>

@@ -121,7 +121,6 @@ function Crime_PlayerDoTurn(playerID)
                         end
                     end
                 end
-
                 -- 非首都且非原始首都才可能被割让
                 if not city:IsCapital() and not city:IsOriginalCapital() then
                     if #EnemyTAB > 0 then

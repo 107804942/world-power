@@ -2,6 +2,52 @@
 -- Author: 11585
 -- DateCreated: 2023/7/26 0:13:52
 --------------------------------------------------------------\
+---加尔桥
+--INSERT INTO Building_HealthMods (BuildingType, PlagueMod) 
+--SELECT 'BUILDING_PONTDUGARD',	15;  
+
+--------------------------------------------------------------------------------------------------------------------------
+-- Building_HealthMods
+--------------------------------------------------------------------------------------------------------------------------	
+--CREATE TABLE IF NOT EXISTS 
+--Building_HealthMods (
+	--BuildingType												text		REFERENCES Buildings(Type)				default null,
+	--DiseaseConnectionMod										integer												default 0,
+	--DiseasePopMod												integer												default 0,
+	--DiseaseTRMod												integer												default 0,
+	--HealthToFoodMod												integer												default 0,
+	--PlagueMod													integer												default 0,
+	--IsLocal														boolean												default 0);	
+
+
+function BuffForNaturalWonderDiscovered(iTeam, iFeature, iX, iY, bFirst)
+    local pTeam = Teams[iTeam]
+    local pPlayer = Players[pTeam:GetLeaderID()]
+    if not pPlayer or not pPlayer:IsMajorCiv() then return end
+    if pPlayer:HasWonder(GameInfoTypes.BUILDING_MALTA) then
+        pPlayer:ChangeGold(1000)
+    end
+end
+GameEvents.NaturalWonderDiscovered.Add(BuffForNaturalWonderDiscovered)
+
+function GetNumTurn(player, city)
+    local mathcheck = 1
+    local NumTurn = math.max(0, math.ceil(city:GetPopulation() / 10) + 6)
+    if player and player:GetBuildingClassCount(GameInfo.BuildingClasses.BUILDINGCLASS_CENTERS.ID) > 0 then
+        mathcheck = mathcheck - 0.25
+    end
+    if city:IsHasBuilding(GameInfoTypes.BUILDING_LOCAL_HOSPITAL) then
+        mathcheck = mathcheck - 0.25
+    end
+    local iPlagueTurnMod = 0
+    if city.GetCityPlagueTurn then
+        iPlagueTurnMod = city:GetCityPlagueTurn()
+    end
+    return math.max(1, math.ceil(mathcheck * NumTurn) + iPlagueTurnMod)
+end
+
+
+
 function CanHavePromotion(iPlayer, iUnit, iPromotionType)
     local pUnit = Players[iPlayer]:GetUnitByID(iUnit)
     if iPromotionType == GameInfoTypes.PROMOTION_GUN_2 and pUnit:GetBaseRangedCombatStrength() > 0 then
@@ -19,6 +65,53 @@ function CanHavePromotion(iPlayer, iUnit, iPromotionType)
 end
 GameEvents.CanHavePromotion.Add(CanHavePromotion)
 
+
+-- 幽灵：机械镇压
+LuaEvents.UnitPanelActionAddin({
+    Name = "Mech Control",
+    Title = "TXT_KEY_SP_BTNNOTE_UNIT_RIOT_CONTROL_SHORT2",
+    OrderPriority = 200,
+    IconAtlas = "SP_UNIT_ACTION_ATLAS2",
+    PortraitIndex = 25,
+    ToolTip = "TXT_KEY_SP_BTNNOTE_UNIT_RIOT_CONTROL2",
+    Condition = function(_, unit)
+        return unit:CanMove() and unit:GetUnitType() == GameInfoTypes.UNIT_MECH
+            and HasPromo(unit, "PROMOTION_GHOST_POWER")
+    end,
+    Disabled = function(_, unit)
+        local plot = unit:GetPlot()
+        if not plot:IsCity() then return true end
+        local city = plot:GetPlotCity()
+        return not city or city:GetOwner() ~= unit:GetOwner() or not city:IsResistance()
+    end,
+    Action = function(_, unit)
+        local city = unit:GetPlot():GetPlotCity()
+        if not city then return end
+        city:ChangeResistanceTurns(-city:GetResistanceTurns())
+        city:SetPopulation(math.ceil(city:GetPopulation() / 2), true)
+        Events.AudioPlay2DSound("AS2D_MECH_POWER")
+        unit:SetMoves(0)
+    end
+})
+
+
+function ghostdamage(iPlayer, iUnit, iFromX, iFromY, iToX, iToY)
+    local Player = Players[iPlayer]
+    local pUnit = Player:GetUnitByID(iUnit)
+    if not pUnit or not pUnit:IsHasPromotion(GameInfoTypes.PROMOTION_GHOST_POWER) then return end
+    for i = 0, 5 do
+        local adjPlot = Map.PlotDirection(iToX, iToY, i)
+        if adjPlot then
+            for j = 0, adjPlot:GetNumUnits() - 1 do
+                local pFoundUnit = adjPlot:GetUnit(j)
+                if Player:IsAtWarWith(pFoundUnit:GetOwner()) then
+                    pFoundUnit:ChangeDamage(33, Player)
+                end
+            end
+        end
+    end
+end
+GameEvents.ParadropAt.Add(ghostdamage)
 
 
 function RemoveErrorResources()

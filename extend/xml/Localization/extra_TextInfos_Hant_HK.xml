@@ -2685,7 +2685,7 @@
 			<Plurality>2</Plurality>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HELP_GHOST">
-			<Text>遊擊型的隱形單位，高機動性及空投能力能讓你更快趕往戰場或破壞敵人補給線。需要幽靈特戰隊訓練項目解鎖，你只能建造一個。</Text>
+			<Text>具備多種特殊能力。需要幽靈特戰隊訓練項目解鎖，你只能建造一個。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_GHOST_STRATEGY">
 			<Text>
@@ -3447,7 +3447,8 @@
 
 		<Row Tag="TXT_KEY_BUILDING_INTERSTATE_HIGHWAY_SYSTEM_HELP">
 			<Text>
-				城市貿易路線+50%[ICON_GOLD]金錢產出。本城出發的最大貿易路線長度增加300%，額外提供3條貿易路線。
+				城市連接+50%[ICON_GOLD]金錢產出，每條陸路國際貿易路線+10[ICON_GOLD]金錢。
+				[NEWLINE]本城出發的最大貿易路線長度增加300%，額外提供3條貿易路線。
 			</Text>
 		</Row>
 
@@ -4320,9 +4321,12 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_NATIONAL_HOSPITAL_HELP">
-			<Text>所有城市+3[ICON_CITIZEN]人口,+1[ICON_HAPPINESS_1]快樂。[NEWLINE][NEWLINE]所有醫院和醫學實驗室+6[ICON_FOOD]食物。</Text>
+			<Text>
+				所有城市+3[ICON_CITIZEN]人口，+1[ICON_HAPPINESS_1]快樂。
+				[NEWLINE]所有醫院和醫學實驗室+6[ICON_FOOD]食物。
+				[NEWLINE]全局[ICON_HEALTH]健康度+50%，全局[ICON_PLAGUE]瘟疫閾值+100。
+			</Text>
 		</Row>
-
 
 
 
@@ -4879,7 +4883,7 @@
 			<Text>馬爾堡城堡</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_MALBORK_HELP">
-			<Text>城牆、城堡、稜堡、軍營、軍械所+2[ICON_PEACE]信仰。+20[ICON_GOLDEN_AGE]黃金時代點數。處於黃金時代時所有軍事單位+20%[ICON_STRENGTH]戰鬥力。</Text>
+			<Text>城牆、城堡、稜堡、軍營、軍械所+2[ICON_PEACE]信仰。+20[ICON_GOLDEN_AGE]黃金時代點數。處於黃金時代時所有軍事單位+33%[ICON_STRENGTH]戰鬥力。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_MALBORK_QUOTE">
 			<Text>[NEWLINE]"城市和建築物都是我的，但是我向你的英勇，俘虜和掠奪物，金銀財寶和美麗的財富交易，你要富有，要快樂。"[NEWLINE]        ——穆罕默德[NEWLINE]</Text>
@@ -5532,7 +5536,7 @@
 			<Text>戰爭情報</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_SPY_ADJACENCY_BUFF_HELP">
-			<Text>與有我方間諜駐紮的文明的單位作戰時+25%[ICON_STRENGTH]戰鬥力,每回合額外恢復25點生命值。戰鬥獲得經驗的速率+100%。</Text>
+			<Text>與有我方間諜駐紮的文明的單位作戰時+25%[ICON_STRENGTH]戰鬥力。</Text>
 		</Row>
 
 
@@ -5560,7 +5564,7 @@
 			<Text>紐格蘭奇墓</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_NEWGRANGE_HELP">
-			<Text>所有城市贈送神祠，所有神祠+2[ICON_PEACE]信仰。大幅度增加本城的宗教壓力。發現自然奇觀時+1000[ICON_GOLD]金錢。</Text>
+			<Text>所有城市贈送神祠，所有神祠+2[ICON_PEACE]信仰。大幅度增加本城的宗教壓力。全國範圍內與石祭壇或者聖地相鄰的礦井獲得額外1[ICON_PEACE]信仰和1[ICON_PRODUCTION]產能產出。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_WONDER_NEWGRANGE_QUOTE">
@@ -5771,7 +5775,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MONT_SAINT_MICHEL_HELP">
 			<Text>
-				[ICON_STRENGTH]城防+50，城市[ICON_HP]生命值上限+50，[ICON_HP]生命值恢復速度+50，城市被攻擊時受到的最終傷害減少15。
+				[ICON_STRENGTH]城防+50，城市生命值上限+50，生命值恢復速度+70，城市被攻擊時受到的最終傷害減少10。
 				[NEWLINE]+3[ICON_PEACE]信仰，沿河地塊+2[ICON_PEACE]信仰+1[ICON_FOOD]食物。
 			</Text>
 		</Row>
@@ -6040,7 +6044,7 @@
 		<Row Tag="TXT_KEY_BUILDING_HERBALIST_HELP">
 			<Text>
 				+1[ICON_RESEARCH]科學，叢林、森林+1[ICON_FOOD]食物。[NEWLINE][NEWLINE]每處[ICON_RES_SANPEDRO]聖佩德羅、[ICON_RES_LAVENDER]薰衣草、[ICON_RES_SULFUR]硫磺、[ICON_RES_SPICES]香料、[ICON_RES_INCENSE]薰香、[ICON_RES_SAFFRON]藏紅花+1[ICON_HEALTH]健康度。
-				[NEWLINE][NEWLINE]當城市中建有該建築時，使用醫生治療瘟疫能額外減少一回合持續時間。
+				[NEWLINE][NEWLINE]城市爆發[ICON_PLAGUE]瘟疫時的持續時間減少10%。
 			</Text>
 		</Row>
 
@@ -6725,12 +6729,10 @@
 			<Text>
 				生命值上限+200%，對反騎兵與反裝甲單位+50%[ICON_STRENGTH]攻擊力。
 				[NEWLINE]攻擊敵軍時會對周圍一格內敵軍附加50%傷害。每次攻擊均可恢復20HP。
-				[NEWLINE]免疫濺射和穿透傷害,能夠為5格內除自身外的陸軍單位提供33%[ICON_STRENGTH]戰鬥力加成。
-				[NEWLINE]作戰時，有20%幾率規避傷害（規避效果對濺射，穿透傷害同樣有效）。
+				[NEWLINE]免疫濺射和穿透傷害，能夠為5格內除自身外的陸軍單位提供33%[ICON_STRENGTH]戰鬥力加成且額外獲得1次攻擊次數。
 				[NEWLINE]對空曠地形+25%[ICON_STRENGTH]攻擊力。
 			</Text>
 		</Row>
-
 
 		<Row Tag="TXT_KEY_UNIT_HITTITE_WAR_CHARIOT">
 			<Text>[COLOR_YELLOW]赫梯戰車[ENDCOLOR]</Text>
@@ -6739,8 +6741,8 @@
 		<Row Tag="TXT_KEY_HITTITE_WAR_CHARIOT_HELP">
 			<Text>
 				[COLOR_YIELD_GOLD]精英戰車[ENDCOLOR]，需要完成遠古戰車項目解鎖，僅能組建一隊。[NEWLINE]
-				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]戰場統帥[ENDCOLOR]：自帶1~2級[ICON_PROMOTION_NEW_SHOCK_2]衝擊晉升，且[ICON_MOVES]移動不受地形影響。為5格內除自身外的陸軍單位提供33%[ICON_STRENGTH]戰鬥力加成。
-				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]蹈鋒飲血[ENDCOLOR]：對抗[ICON_PROMOTION_NEW_ANTI_MOUNTED][COLOR_POSITIVE_TEXT]方陣步兵[ENDCOLOR]與[ICON_PROMOTION_NEW_ANTI_TANK][COLOR_POSITIVE_TEXT]反裝甲單位[ENDCOLOR]時+50%[ICON_STRENGTH]戰鬥力，每次攻擊可恢復自身[COLOR_POSITIVE_TEXT]20[ENDCOLOR][ICON_HP]生命。作戰時，有20%幾率規避傷害（規避效果對濺射，穿透傷害同樣有效）。
+				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]戰場統帥[ENDCOLOR]：自帶1~2級[ICON_PROMOTION_NEW_SHOCK_2]衝擊晉升，且[ICON_MOVES]移動不受地形影響。為5格內除自身外的陸軍單位提供33%[ICON_STRENGTH]戰鬥力加成且額外獲得1次攻擊次數。
+				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]蹈鋒飲血[ENDCOLOR]：對抗[ICON_PROMOTION_NEW_ANTI_MOUNTED][COLOR_POSITIVE_TEXT]方陣步兵[ENDCOLOR]與[ICON_PROMOTION_NEW_ANTI_TANK][COLOR_POSITIVE_TEXT]反裝甲單位[ENDCOLOR]時+50%[ICON_STRENGTH]戰鬥力，每次攻擊可恢復自身[COLOR_POSITIVE_TEXT]20[ENDCOLOR][ICON_HP]生命。
 				[NEWLINE][ICON_BULLET][COLOR_YIELD_GOLD]衝堅毀銳[ENDCOLOR]：能夠衝鋒擊退敵方單位，攻擊可對目標相鄰區域的敵方單位造成50%濺射傷害。對空曠地形+25%[ICON_STRENGTH]攻擊力。
 			</Text>
 		</Row>
@@ -6778,8 +6780,8 @@
 			<Text>
 				周圍每存在一個臨近的敵人則+50%[ICON_STRENGTH]戰鬥力。受傷時沒有戰鬥力懲罰。
 				[NEWLINE]在任意地貌均可獲得[COLOR_POSITIVE_TEXT]100%[ENDCOLOR]戰鬥力加成，對抗步兵單位時+33%[ICON_STRENGTH]戰鬥力。
-				[NEWLINE]單位在國境外也能執行空降任務，每回合可以無限次空降直到移動力用盡，每次空降會對目標地塊周圍一格內的敵人造成33點傷害。
-				[NEWLINE]可對抵抗中的城市進行鎮暴，一次性消除所有抵抗時間，但城市會損失一半人口。
+				[NEWLINE]單位在國境外也能執行空降任務，每回合可以無限次空降直到移動力用盡。
+				[NEWLINE]可對臨近4格內的所有我方陸軍單位施加隱身效果。
 			</Text>
 		</Row>
 
@@ -6887,7 +6889,7 @@
 			<Text>[NEWLINE]"羅馬城不是一天建成的。"[NEWLINE]        ——古羅馬諺語[NEWLINE]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_PONTDUGARD_HELP">
-			<Text>每處沿河地塊+1[ICON_HEALTH]健康度，每處引水渠+3[ICON_HEALTH]健康度，全局健康度+20%。所有城市的[ICON_PLAGUE]瘟疫閾值提升15%。</Text>
+			<Text>每處沿河地塊+1[ICON_HEALTH]健康度，每處引水渠+3[ICON_HEALTH]健康度，全局健康度+15%。所有城市的[ICON_PLAGUE]瘟疫閾值提升15%。</Text>
 		</Row>
 
 
@@ -8054,7 +8056,10 @@
 			<Text>[ICON_HEALTH]私人藥店</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_PRIVATE_PHARMACY_HELP">
-			<Text>+3[ICON_HEALTH]健康度，+3[ICON_GOLD]金錢，每5人口+1[ICON_HEALTH]健康度、+1[ICON_GOLD]金錢。</Text>
+			<Text>
+				+3[ICON_HEALTH]健康度，+3[ICON_GOLD]金錢，每5人口+1[ICON_HEALTH]健康度、+1[ICON_GOLD]金錢。
+				[NEWLINE][NEWLINE]城市爆發[ICON_PLAGUE]瘟疫時的持續時間減少10%。
+			</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_BUILDING_PRIVATE_PHARMACY_TEXT">
@@ -8089,7 +8094,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_COOKED_MEDICINE_HELP">
 			<Text>
-				+5[ICON_HEALTH]健康度，+20%城市[ICON_HEALTH]健康度。每處[ICON_FRU_RASPBERRY]漿果、[ICON_RES_SULFUR]硫磺、[ICON_RES_TEA]茶葉、[ICON_RES_LAVENDER]薰衣草、[ICON_RES_INCENSE]薰香、[ICON_RES_SAFFRON]藏紅花+2[ICON_HEALTH]健康度，+2[ICON_GOLD]金錢。本城獲得3個大醫學家槽位。雪原、凍土+1[ICON_HEALTH]健康度。建成後贈送一個大醫學家。
+				+5[ICON_HEALTH]健康度，+20%城市[ICON_HEALTH]健康度。每處[ICON_FRU_RASPBERRY]漿果、[ICON_RES_SULFUR]硫磺、[ICON_RES_TEA]茶葉、[ICON_RES_LAVENDER]薰衣草、[ICON_RES_INCENSE]薰香、[ICON_RES_SAFFRON]藏紅花+2[ICON_HEALTH]健康度，+2[ICON_GOLD]金錢。本城獲得3個大醫學家槽位。雪原、凍土+1[ICON_HEALTH]健康度。
+				[NEWLINE][NEWLINE]城市爆發[ICON_PLAGUE]瘟疫時的持續時間減少10%，建成後贈送一個大醫學家。
 			</Text>
 		</Row>
 
@@ -8784,7 +8790,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_INTELLIGENCE_BUREAU_HELP">
 			<Text>
-				與有我方間諜駐紮的文明的單位作戰時+25%[ICON_STRENGTH]戰鬥力,每回合額外恢復25點生命值。戰鬥獲得經驗的速率+100%。
+				與有我方間諜駐紮的文明的單位作戰時+25%[ICON_STRENGTH]戰鬥力。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_INTELLIGENCE_BUREAU_TEXT">
@@ -8827,7 +8833,9 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HEALTH_BUREAU_HELP">
 			<Text>
-				本城每個食品市場、大學、醫院、汙水處理廠+1[ICON_HEALTH]健康度。本地醫學家+1[ICON_HEALTH]健康度。額外提供1點大醫學家點數。
+				本城每個食品市場、大學、醫院、污水處理廠+1[ICON_HEALTH]健康度。
+				[NEWLINE]額外提供1點大醫學家點數，本地醫學家+1[ICON_HEALTH]健康度。
+				[NEWLINE]城市爆發[ICON_PLAGUE]瘟疫時的持續時間減少10%。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_HEALTH_BUREAU_TEXT">
@@ -8844,7 +8852,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CENTERS_HELP">
 			<Text>
-				醫院、醫學實驗室、衛生局+2[ICON_RESEARCH]科研，本城[ICON_RESEARCH]科研產出+10%。所有城市爆發[ICON_PLAGUE]瘟疫時的持續時間減少25%（與醫館效果疊加）。
+				醫院、醫學實驗室、衛生局+2[ICON_RESEARCH]科研，本城[ICON_RESEARCH]科研產出+10%。所有城市爆發[ICON_PLAGUE]瘟疫時的持續時間減少15%。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_CENTERS_TEXT">
@@ -9998,6 +10006,20 @@
 		</Row>
 		<Row Tag="TXT_KEY_EUPANEL_NEARBY_CITY_COMBAT_MOD_SP">
 			<Text>鄰近城市加成</Text>
+		</Row>
+
+
+		<Row Tag="TXT_KEY_LOCAL_CITY_PLAGUE_THRESHOLD_MOD">
+			<Text>本地城市瘟疫閾值：</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GLOBAL_CITY_PLAGUE_THRESHOLD_MOD">
+			<Text>全局城市瘟疫閾值：</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LOCAL_CITY_PLAGUE_TURN_MOD">
+			<Text>本地城市瘟疫回合數：</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GLOBAL_CITY_PLAGUE_TURN_MOD">
+			<Text>全局城市瘟疫回合數：</Text>
 		</Row>
 </Language_zh_Hant_HK>
 

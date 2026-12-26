@@ -107,13 +107,7 @@ function Player.GetCityPlagueCounterDetails(player, city, resturnsThreshold, ret
     local plagueThreshold = 0
 
     if resturnsThreshold then
-        plagueThreshold = defineCIDHealthPlagueMinThreshold
-        for row in GameInfo.Building_HealthMods("PlagueMod <> 0") do
-            if ((not row.IsLocal) and player:HasBuilding(GameInfoTypes[row.BuildingType]))
-                or city:HasBuilding(GameInfoTypes[row.BuildingType]) then
-                plagueThreshold = plagueThreshold + math.floor((plagueThreshold * row.PlagueMod) / 100)
-            end
-        end
+        plagueThreshold = defineCIDHealthPlagueMinThreshold + city:GetCityPlagueThreshold()
     end
 
     local plagueTurns = 0
