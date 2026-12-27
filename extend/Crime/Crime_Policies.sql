@@ -24,7 +24,7 @@ SELECT 'POLICY_COASTAL_ADMINISTRATION','BUILDINGCLASS_WOOD_DOCK','YIELD_CRIME',-
 
 
 
-SELECT 'POLICY_GRANDEUR_2','BUILDINGCLASS_JAIL',	'YIELD_CRIME',		-2 UNION ALL   
+SELECT 'POLICY_GRANDEUR_2','BUILDINGCLASS_LOCKUP',	'YIELD_CRIME',		-2 UNION ALL   
 SELECT 'POLICY_GRANDEUR_2','BUILDINGCLASS_DUNGEON',	'YIELD_CRIME',		-2 UNION ALL    
 SELECT 'POLICY_GRANDEUR_2','BUILDINGCLASS_COURTHOUSE',	'YIELD_CRIME',		-2 UNION ALL    
 SELECT 'POLICY_GRANDEUR_2','BUILDINGCLASS_CONSTABLE',	'YIELD_CRIME',		-2 UNION ALL    
@@ -98,8 +98,9 @@ SELECT 'POLICY_KNOWLEDGE_7', 'BUILDINGCLASS_POLICE_STATION' ,'YIELD_CRIME',-2 ;
 ------------------------------------------------------------------------------------------------------------------------
 -- 爱领袖日加成
 ------------------------------------------------------------------------------------------------------------------------
-INSERT  INTO Policy_CityLoveKingDayYieldMod(PolicyType,YieldType,Yield)VALUES
-('POLICY_GRANDEUR_4', 'YIELD_CRIME',-25);
+-- Removed duplicate POLICY_GRANDEUR_4 WLTKD crime modifier (effect belongs to POLICY_GRANDEUR_1)
+-- INSERT  INTO Policy_CityLoveKingDayYieldMod(PolicyType,YieldType,Yield)VALUES
+-- ('POLICY_GRANDEUR_4', 'YIELD_CRIME',-25);
 
 ------------------------------------------------------------------------------------------------------------------------
 -- 人口加成

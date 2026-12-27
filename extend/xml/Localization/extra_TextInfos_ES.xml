@@ -6749,22 +6749,9 @@
 		</Row>
 
 
-		<Row Tag="TXT_KEY_POLICY_ASSIMILATIONISM_HELP">
-			<Text>
-				[COLOR_POSITIVE_TEXT]Assimilationism[ENDCOLOR][NEWLINE][ICON_BULLET]+10% [ICON_CULTURE] Culture.
-			</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_POLICY_ASSIMILATIONISM">
-			<Text>Assimilationism</Text>
-		</Row>
 
 
-		<Row Tag="TXT_KEY_POLICY_ASSIMILATIONISM_TEXT">
-			<Text>
-				Assimilationism derives from the word "assimilation." It refers to an idea or theory by which a state forces a weaker nation or tribal group to accept its own traditional culture through the dominant culture of the nation-state or the majority ethnic group.[NEWLINE]In fact, the assimilation policies of modern "nation-states," framed on the theory of "exporting civilization" and assimilationist thinking, were directed both inward and outward. Outwardly they mainly took the form of the suzerain forcing colonies to accept its own traditional culture and setting distinctions between the suzerain's own nationals and colonial subjects, ranking them as superior and inferior and never legally recognizing equal rights between the two, so that freedom, democracy and human rights for the colonial peoples vanished. This can be traced throughout the modern Western colonial record: the well-known assimilation policies imposed by Spain and Portugal on the indigenous peoples of Central and South America in the Age of Discovery; the assimilation policies France imposed on its colonies in Asia and Africa; those of the British Empire across Africa, Asia and Latin America; those of Germany in its colonies; the assimilation policies of white settlers toward Indians in the opening of the New World; the Russification policies of the Russian Empire in Ukraine and neighboring regions; the assimilation policies first of Spain and later of the United States toward the indigenous peoples of the Philippines; Sweden's Swedishization policy in Finland; the assimilation policy the United States imposed on native Hawaiians after annexing Hawaii in 1893; and the Imperial Japanization policy applied to colonial Korea and Taiwan during the Empire of Japan. These outwardly cultural assimilation policies were inevitably accompanied by political distinctions, and racist discriminatory policies emerged with them.
-			</Text>
-		</Row>
+
 
 
 		<Row Tag="TXT_KEY_POLICY_BRANCH_INDUSTRY_CAP">

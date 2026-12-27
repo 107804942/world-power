@@ -227,20 +227,6 @@
 		</Row>
 
 
-		<!-- 赞助新增同化主义-->
-		<!--<Row>
-			<Type>POLICY_ASSIMILATIONISM</Type>
-			<Description>TXT_KEY_POLICY_ASSIMILATIONISM</Description>
-			<Civilopedia>TXT_KEY_POLICY_ASSIMILATIONISM_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_ASSIMILATIONISM_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_PATRONAGE</PolicyBranchType>
-			<CultureCost>10</CultureCost>
-			<GridX>3</GridX>
-			<GridY>3</GridY>
-			<PortraitIndex>43</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
-		</Row>-->
 
 	
 		
@@ -489,6 +475,7 @@
 			<GridY>2</GridY>
 			<PolicyBranchType>POLICY_BRANCH_INDUSTRY</PolicyBranchType>
 			<ProductionBeakerMod>50</ProductionBeakerMod>
+			<GreatEngineerRateModifier>50</GreatEngineerRateModifier>
 			<CultureCost>10</CultureCost>
 			<PortraitIndex>5</PortraitIndex>
 			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>

@@ -6,10 +6,8 @@ include( "InstanceManager" );
 include( "CityStateStatusHelper" );
 
 
---		20180130: Add included file (sman)
 include( "EO_Master_Process.lua" );
 include( "Mission_Support_Functions.lua" );
---		End of edit
 
 
 local g_AgentManager = GenerationalInstanceManager:new( "AgentInstance", "Base", Controls.AgentStack);
