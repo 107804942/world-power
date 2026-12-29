@@ -2097,6 +2097,36 @@
 			<CargoChange>1</CargoChange>
 		</Row>
 
+		<!-- ==================== 新增：陆军运载（五牙 / P1500） ==================== -->
+		<Row>
+			<Type>PROMOTION_SUI_FLEET_CARGO</Type>
+			<Description>TXT_KEY_PROMOTION_SUI_FLEET_CARGO</Description>
+			<Help>TXT_KEY_PROMOTION_SUI_FLEET_CARGO_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<LostWithUpgrade>true</LostWithUpgrade>
+			<OrderPriority>11</OrderPriority>
+			<PortraitIndex>27</PortraitIndex>
+			<IconAtlas>SP_PROMOTION_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_SUI_FLEET_CARGO</PediaEntry>
+			<CargoChange>3</CargoChange>
+		</Row>
+		<Row>
+			<Type>PROMOTION_P1500_CARGO</Type>
+			<Description>TXT_KEY_PROMOTION_P1500_CARGO</Description>
+			<Help>TXT_KEY_PROMOTION_P1500_CARGO_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<LostWithUpgrade>true</LostWithUpgrade>
+			<OrderPriority>11</OrderPriority>
+			<PortraitIndex>27</PortraitIndex>
+			<IconAtlas>SP_PROMOTION_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_P1500_CARGO</PediaEntry>
+			<CargoChange>3</CargoChange>
+		</Row>
+
 		<!-- ==================== 新增：COASTAL_RAIDER_1~3 ==================== -->
 		<Row>
 			<Type>PROMOTION_BOAT_1</Type>

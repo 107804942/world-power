@@ -128,6 +128,27 @@
 		<Row Tag="TXT_KEY_UNITCOMBAT_SETTLER">
 			<Text>Settler Units</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO">
+			<Text>Land Cargo</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO_HELP">
+			<Text>Can carry 3 land units.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO">
+			<Text>Land Cargo</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO_HELP">
+			<Text>Can carry 3 land units.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT">
+			<Text>Load onto Transport</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT_HELP">
+			<Text>Click to enter load mode: tiles of friendly transports (such as P1500 or Sui Fleet) on this or an adjacent tile that can carry this unit are highlighted in yellow. Left-click a highlighted tile to load; right-click or Esc cancels.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_CARGO_COUNT">
+			<Text>{1_number} Land Units Loaded</Text>
+		</Row>
 		<Row Tag="TXT_KEY_UNITCOMBAT_WORKER">
 			<Text>Worker Units</Text>
 		</Row>

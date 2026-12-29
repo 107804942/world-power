@@ -1803,3 +1803,12 @@ UPDATE UnitPromotions SET PenetrationDamage = 100 , PenetrationRange=4 WHERE Typ
   <Text>近战攻击时，对被攻击地块后方 2 格内的所有敌方单位造成相当于本次伤害 50% 的穿透伤害。</Text>
 </Row>
 
+AOE
+
+歼击机	<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
+轰炸机	<CombatClass>UNITCOMBAT_ARCHER</CombatClass>
+弓箭手 	<CombatClass>UNITCOMBAT_SIEGE</CombatClass>
+火炮 	<CombatClass>UNITCOMBAT_SIEGE</CombatClass>
+火箭炮	<CombatClass>UNITCOMBAT_BOMBER</CombatClass>
+
+UNIT_NUCLEAR_ARTILLERY  UNITCOMBAT_ARCHER

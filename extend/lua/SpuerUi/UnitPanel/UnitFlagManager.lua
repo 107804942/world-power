@@ -333,6 +333,18 @@ local g_UnitFlagClass         =
     ------------------------------------------------------------
     UpdateVisibility = function(self)
         local bVisible = self.m_IsCurrentlyVisible and not self.m_IsInvisible and not self.m_IsForceHide;
+        local bIsCargo = false;
+        local pOwner = Players[self.m_PlayerID];
+        if (pOwner ~= nil) then
+            local pFlagUnit = pOwner:GetUnitByID(self.m_UnitID);
+            if (pFlagUnit ~= nil and pFlagUnit:IsCargo()) then
+                bIsCargo = true;
+                -- Unselected cargo flags stay hidden; when selected the cargo flag is shown under its transport flag.
+                if (not self.m_IsSelected) then
+                    bVisible = false;
+                end
+            end
+        end
         self.m_Instance.Anchor:SetHide(not bVisible);
         if InStrategicView() and not g_DeleteALLStrategicUnitFlag then
             local bShowInStrategicView = bVisible and g_GarrisonedUnitFlagsInStrategicView and self.m_IsGarrisoned;
@@ -341,7 +353,7 @@ local g_UnitFlagClass         =
             self.m_Instance.FlagShadow:SetHide(not bVisible);
             -- Set the same plot units too.
             -- Do not change this in relation to the 'invisible' flag, that is a state of only that unit.  i.e. A sub does not hide the same plot units
-            if (self.m_StackOrders[1] > 1 and not self.m_IsAirCraft) then
+            if (self.m_StackOrders[1] > 1 and not self.m_IsAirCraft and not bIsCargo) then
                 local bPlotVisible = self.m_IsCurrentlyVisible and not self.m_IsForceHide;
                 self.m_Instance.Anchor:SetHide(not bPlotVisible);
             end
@@ -463,6 +475,7 @@ local g_UnitFlagClass         =
         end
 
         self:OverrideDimmedFlag(self.m_IsSelected);
+        self:UpdateVisibility();
     end,
     ------------------------------------------------------------------
     ------------------------------------------------------------------
@@ -572,6 +585,7 @@ local g_UnitFlagClass         =
     ------------------------------------------------------------------
     SetPlot = function(self, UnitCount, SameUnitCount, UnitOrder, HasCombat)
         self.m_StackOrders = { UnitCount, SameUnitCount, UnitOrder, HasCombat };
+        self:UpdateVisibility();
         self:UpdateFlagOffset();
         if (self.m_CarrierFlag ~= nil) then
             self:UpdateCargo(self.m_CargoCount);
@@ -593,7 +607,11 @@ local g_UnitFlagClass         =
 
             self.m_GroupControls.Count:LocalizeAndSetText(CargoCount);
             self.m_GroupControls.Count:SetColorByName("Beige_Black_Alpha");
-            self.m_GroupControls.AirButton:LocalizeAndSetToolTip("TXT_KEY_STATIONED_AIRCRAFT", CargoCount);
+            if (pUnit:DomainCargo() == DomainTypes.DOMAIN_LAND) then
+                self.m_GroupControls.AirButton:LocalizeAndSetToolTip("TXT_KEY_SP_LAND_CARGO_COUNT", CargoCount);
+            else
+                self.m_GroupControls.AirButton:LocalizeAndSetToolTip("TXT_KEY_STATIONED_AIRCRAFT", CargoCount);
+            end
         end
     end,
     -----------------------------------------------------------------
@@ -713,6 +731,10 @@ local g_UnitFlagClass         =
                 end
             else
                 if (self.m_IsAirCraft) then
+                    vertOffset = airCargoOffset;
+                elseif (pUnit:IsCargo()) then
+                    -- Selected cargo flag is drawn under its transport's flag (same as air cargo).
+                    horiOffset = 0;
                     vertOffset = airCargoOffset;
                 elseif (self.m_IsTrade and self.m_StackOrders[4] ~= 0) then
                     vertOffset = iconSize;
@@ -1144,7 +1166,13 @@ function CheckPlot(plot)
                     self.m_UnitID, i)); end
             if (test ~= nil and not test:IsDead() and not test:IsDelayedDeath() and not test:IsInvisible(Game.GetActiveTeam()) and not test:IsGarrisoned())
             then
-                if test:IsCombatUnit() and not test:IsEmbarked() then
+                if test:IsCargo() then
+                    -- Loaded units are shown via their carrier's cargo count, not as separate ground units.
+                    -- Air cargo is still counted for the city aircraft display.
+                    if test:GetDomainType() == DomainTypes.DOMAIN_AIR then
+                        airCraftNum = airCraftNum + 1;
+                    end
+                elseif test:IsCombatUnit() and not test:IsEmbarked() then
                     if (g_PrintDebug) then print(string.format("There is a Combat unit on that plot...")); end
                     combatUnitNum = combatUnitNum + 1;
                     nonAirUnitNum = nonAirUnitNum + 1;
@@ -1178,6 +1206,7 @@ function CheckPlot(plot)
                 and g_MasterList[stackUnit:GetOwner()] and g_MasterList[stackUnit:GetOwner()][stackUnit:GetID()]
             then
                 local stackUnitFlag = g_MasterList[stackUnit:GetOwner()][stackUnit:GetID()];
+                stackUnitFlag.m_Escort = plot;
                 if stackUnit:IsInvisible(Game.GetActiveTeam()) then
                     stackUnitFlag:SetPlot(1, 0, 0, 0);
                 else
@@ -1191,15 +1220,32 @@ function CheckPlot(plot)
 
                     if (stackUnit:CargoSpace() > 0) then
                         if stackUnit:HasCargo() then
+                            local cargoCount = 0;
+                            for k = 0, plot:GetNumUnits() - 1 do
+                                local cargoUnit = plot:GetUnit(k);
+                                if cargoUnit ~= nil and cargoUnit:IsCargo()
+                                    and not cargoUnit:IsInvisible(Game.GetActiveTeam())
+                                then
+                                    local pCargoTransport = cargoUnit:GetTransportUnit();
+                                    if pCargoTransport ~= nil and pCargoTransport:GetID() == stackUnit:GetID() then
+                                        cargoCount = cargoCount + 1;
+                                    end
+                                end
+                            end
                             stackUnitFlag.m_CarrierFlag = carrierFlag;
-                            stackUnitFlag.m_CargoCount = airCraftNum;
+                            stackUnitFlag.m_CargoCount = cargoCount;
                         else
                             stackUnitFlag.m_CarrierFlag = -1;
                             stackUnitFlag.m_CargoCount = 0;
                         end
                     end
 
-                    if stackUnit:IsCombatUnit() and not stackUnit:IsEmbarked() then
+                    if stackUnit:IsCargo() then
+                        -- Cargo flags use their own position under the transport; do not consume a stack order slot.
+                        AllUCou = 1;
+                        UnitCou = 1;
+                        UnitOrd = 1;
+                    elseif stackUnit:IsCombatUnit() and not stackUnit:IsEmbarked() then
                         combatUnitOrd = combatUnitOrd + 1;
                         AllUCou = nonAirUnitNum;
                         UnitCou = combatUnitNum;
@@ -1229,6 +1275,7 @@ function CheckPlot(plot)
             and (g_MasterList[pUnit:GetOwner()][pUnit:GetID()] ~= nil)
         then
             local pUnitFlag = g_MasterList[pUnit:GetOwner()][pUnit:GetID()];
+            pUnitFlag.m_Escort = plot;
 
             if (pUnit:CargoSpace() > 0) then
                 pUnitFlag.m_CarrierFlag = -1;
@@ -1245,6 +1292,41 @@ function CheckPlot(plot)
 
     return { airCraftNum, isHasGroupAir };
 end
+
+-------------------------------------------------
+-------------------------------------------------
+-- Refresh the cargo badge right after a Lua-driven load (land cargo like P1500).
+LuaEvents.SP_CargoChanged.Add(function(x, y)
+    local pPlot = Map.GetPlot(x, y);
+    if pPlot ~= nil then
+        CheckPlot(pPlot);
+    end
+end)
+
+-- Also refresh the cargo badge when a unit loads/unloads through gameplay actions.
+Events.UnitActionChanged.Add(function(playerID, unitID)
+    if Players[playerID] == nil then return end
+    local pUnit = Players[playerID]:GetUnitByID(unitID);
+    if pUnit ~= nil and pUnit:GetPlot() ~= nil then
+        CheckPlot(pUnit:GetPlot());
+    end
+end)
+
+-------------------------------------------------
+-------------------------------------------------
+-- Refresh cargo badges on the old and new plot whenever a unit changes plot.
+GameEvents.UnitSetXY.Add(function(playerID, unitID, x, y)
+    if g_MasterList[playerID] == nil or g_MasterList[playerID][unitID] == nil then return end
+    local flag = g_MasterList[playerID][unitID];
+    local newPlot = Map.GetPlot(x, y);
+    if newPlot == nil then return end
+    local oldPlot = flag.m_Escort;
+    if oldPlot ~= nil and oldPlot ~= newPlot then
+        CheckPlot(oldPlot);
+    end
+    flag.m_Escort = newPlot;
+    CheckPlot(newPlot);
+end)
 
 -------------------------------------------------
 -------------------------------------------------

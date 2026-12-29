@@ -270,6 +270,7 @@ end
 
 
 function InputHandler(uiMsg, wParam, lParam)
+    if HandleLoadTargetInput and HandleLoadTargetInput(uiMsg, wParam, lParam) then return true end
     if SpaceBattleCruiserSkill == 0 then return false end
 
     if uiMsg == MouseEvents.LButtonDown then
@@ -665,3 +666,284 @@ GameEvents.GetImprovementXPPerTurn.Add(GetTownFortXPPerTurn)
 
 
 
+
+
+-- ============================================================
+-- Load selected land unit onto a friendly land-cargo transport
+-- (UNIT_P1500 / UNIT_SUI_FLEET) on the same or adjacent plot.
+-- Flow (same as missile rebase):
+--   1) Click the load button on the unit panel to enter target mode.
+--   2) Valid transport plots are highlighted yellow.
+--   3) Left-click a highlighted plot to load into the transport there.
+--   4) Right-click / Esc cancels.
+-- ============================================================
+local SP_LOAD_HIGHLIGHT_STYLE = "SPLoadTargetBorder"
+local SP_LOAD_HIGHLIGHT_COLOR = Vector4(1.0, 1.0, 0.0, 1.0)
+local g_LoadTargetMode = false
+local g_LoadTargetUnitID = nil
+local g_LoadSwallowClick = false
+local g_LoadHighlightKey = nil
+local g_LoadHighlightPlots = {}
+local g_LoadHighlightTick = 0
+
+local function IsFriendlyLandTransport(unit, other, plot)
+    if not other or other == unit or other:IsDead() or other:IsDelayedDeath() then return false end
+    if other:GetOwner() ~= unit:GetOwner() then return false end
+    if other:IsCargo() then return false end
+    if other:CargoSpace() <= 0 then return false end
+    if other:DomainCargo() ~= DomainTypes.DOMAIN_LAND then return false end
+    if other:GetPlot() ~= plot then return false end
+    return true
+end
+
+-- All friendly land transports on the same plot or one adjacent plot.
+local function FindNearbyLandTransports(unit)
+    local result = {}
+    if not unit or unit:IsDead() or unit:IsCargo() then return result end
+    if unit:GetOwner() ~= Game.GetActivePlayer() then return result end
+    if unit:GetDomainType() ~= DomainTypes.DOMAIN_LAND then return result end
+    if unit:CargoSpace() > 0 then return result end -- transports cannot be loaded
+    local plot = unit:GetPlot()
+    if not plot then return result end
+
+    local x, y = plot:GetX(), plot:GetY()
+    for i = 0, plot:GetNumUnits() - 1 do
+        local other = plot:GetUnit(i)
+        if IsFriendlyLandTransport(unit, other, plot) then
+            table.insert(result, { unit = other, plot = plot, samePlot = true })
+        end
+    end
+    for dx = -1, 1 do
+        for dy = -1, 1 do
+            if not (dx == 0 and dy == 0) then
+                local adjPlot = Map.PlotXYWithRangeCheck(x, y, dx, dy, 1)
+                if adjPlot and not (adjPlot:GetX() == x and adjPlot:GetY() == y) then
+                    for i = 0, adjPlot:GetNumUnits() - 1 do
+                        local other = adjPlot:GetUnit(i)
+                        if IsFriendlyLandTransport(unit, other, adjPlot) then
+                            table.insert(result, { unit = other, plot = adjPlot, samePlot = false })
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return result
+end
+
+-- Only transports that currently have room for this unit.
+local function GetLoadTargets(unit)
+    local targets = {}
+    for _, item in ipairs(FindNearbyLandTransports(unit)) do
+        if unit:CanLoadUnit(item.unit, item.plot) then
+            table.insert(targets, item)
+        end
+    end
+    return targets
+end
+
+local function GetTransportFreeSpace(transport)
+    local cargo = transport:GetCargo() or 0
+    return math.max((transport:CargoSpace() or 0) - cargo, 0)
+end
+
+local function FindLoadTargetAtPlot(unit, plot)
+    if not unit or not plot then return nil end
+    local px, py = plot:GetX(), plot:GetY()
+    local best, bestSpace = nil, -1
+    for _, item in ipairs(GetLoadTargets(unit)) do
+        if item.plot:GetX() == px and item.plot:GetY() == py then
+            local space = GetTransportFreeSpace(item.unit)
+            if space > bestSpace then
+                best, bestSpace = item, space
+            end
+        end
+    end
+    return best
+end
+
+local function ClearLoadTargetHighlight()
+    Events.ClearHexHighlights()
+end
+
+local function StopLoadTargetMode()
+    g_LoadTargetMode = false
+    g_LoadTargetUnitID = nil
+    g_LoadHighlightKey = ""
+    g_LoadHighlightPlots = {}
+    ClearLoadTargetHighlight()
+end
+
+local function RefreshLoadTargetHighlight()
+    if not g_LoadTargetMode then
+        if g_LoadHighlightKey ~= "" then
+            g_LoadHighlightKey = ""
+            g_LoadHighlightPlots = {}
+            ClearLoadTargetHighlight()
+        end
+        return
+    end
+
+    local unit = UI.GetHeadSelectedUnit()
+    if not unit or unit:IsDead() or unit:IsCargo() or unit:GetID() ~= g_LoadTargetUnitID
+        or UI.GetHeadSelectedCity() ~= nil then
+        StopLoadTargetMode()
+        return
+    end
+
+    local plots = {}
+    local key = ""
+    for _, item in ipairs(GetLoadTargets(unit)) do
+        local p = item.plot
+        table.insert(plots, p)
+        key = key .. p:GetX() .. "," .. p:GetY() .. ";"
+    end
+    if key == "" then
+        StopLoadTargetMode()
+        return
+    end
+    if key ~= g_LoadHighlightKey then
+        g_LoadHighlightKey = key
+        g_LoadHighlightPlots = plots
+        ClearLoadTargetHighlight()
+    end
+    for _, p in ipairs(g_LoadHighlightPlots) do
+        Events.SerialEventHexHighlight(ToHexFromGrid(Vector2(p:GetX(), p:GetY())), true,
+            SP_LOAD_HIGHLIGHT_COLOR)
+    end
+end
+
+local function StartLoadTargetMode(unit)
+    if not unit or unit:IsDead() or unit:IsCargo() then return false end
+    if #GetLoadTargets(unit) == 0 then return false end
+    -- Cancel other targeting modes.
+    if SpaceBattleCruiserSkill ~= 0 then
+        SpaceBattleCruiserSkill = 0
+        Events.ClearHexHighlights()
+        Events.RemoveAllArrowsEvent()
+        Events.SerialEventMouseOverHex.Remove(ShowNukeArrow)
+        Events.SerialEventMouseOverHex.Remove(ShowNukeHitPlot)
+    end
+    g_LoadTargetMode = true
+    g_LoadTargetUnitID = unit:GetID()
+    g_LoadHighlightKey = nil
+    g_LoadHighlightPlots = {}
+    RefreshLoadTargetHighlight()
+    return true
+end
+
+local function DoLoadUnitIntoTransport(unit, target)
+    if not unit or not target then return false end
+    local transport, tPlot = target.unit, target.plot
+    local plot = unit:GetPlot()
+    if not plot or not tPlot then return false end
+    if not target.samePlot then
+        -- Move into the transport's plot instantly, then load.
+        unit:SetXY(tPlot:GetX(), tPlot:GetY())
+        plot = unit:GetPlot()
+    end
+    if plot and unit:CanLoadUnit(transport, plot) then
+        unit:LoadUnit(transport)
+        LuaEvents.SP_CargoChanged(tPlot:GetX(), tPlot:GetY())
+        return true
+    end
+    return false
+end
+
+-- Called from InputHandler (defined near the top of this file).
+function HandleLoadTargetInput(uiMsg, wParam, lParam)
+    -- Swallow the matching button-up of a click we already handled.
+    if g_LoadSwallowClick then
+        if uiMsg == MouseEvents.LButtonUp or uiMsg == MouseEvents.RButtonUp then
+            g_LoadSwallowClick = false
+            return true
+        end
+    end
+    if not g_LoadTargetMode then return false end
+
+    local unit = UI.GetHeadSelectedUnit()
+    if not unit or unit:IsDead() or unit:IsCargo() or unit:GetID() ~= g_LoadTargetUnitID then
+        StopLoadTargetMode()
+        return false
+    end
+
+    if uiMsg == MouseEvents.LButtonDown then
+        g_LoadSwallowClick = true
+        local plot = Map.GetPlot(UI.GetMouseOverHex())
+        local target = FindLoadTargetAtPlot(unit, plot)
+        if target then
+            DoLoadUnitIntoTransport(unit, target)
+            if unit:IsCargo() then
+                StopLoadTargetMode()
+            else
+                RefreshLoadTargetHighlight()
+            end
+        else
+            -- Clicking elsewhere cancels targeting, like rebase mode.
+            StopLoadTargetMode()
+        end
+        return true
+    elseif uiMsg == MouseEvents.LButtonUp then
+        return true
+    elseif uiMsg == MouseEvents.RButtonDown then
+        g_LoadSwallowClick = true
+        StopLoadTargetMode()
+        return true
+    elseif uiMsg == MouseEvents.RButtonUp then
+        StopLoadTargetMode()
+        return true
+    elseif KeyEvents and Keys and uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_ESCAPE then
+        StopLoadTargetMode()
+        return true
+    end
+    return false
+end
+
+Events.UnitSelectionChanged.Add(function() RefreshLoadTargetHighlight() end)
+Events.UnitActionChanged.Add(function() RefreshLoadTargetHighlight() end)
+Events.UnitEmbark.Add(function() RefreshLoadTargetHighlight() end)
+Events.UnitMoveQueueChanged.Add(function() RefreshLoadTargetHighlight() end)
+GameEvents.UnitSetXY.Add(function() RefreshLoadTargetHighlight() end)
+Events.SerialEventMouseOverHex.Add(function()
+    if g_LoadTargetMode then
+        RefreshLoadTargetHighlight()
+    end
+end)
+
+-- Keep the yellow target borders visible while in targeting mode.
+if ContextPtr and ContextPtr.SetUpdate then
+    ContextPtr:SetUpdate(function()
+        g_LoadHighlightTick = g_LoadHighlightTick + 1
+        if g_LoadTargetMode and g_LoadHighlightTick % 20 == 0 then
+            RefreshLoadTargetHighlight()
+        end
+    end)
+end
+
+LoadOntoTransportButton = {
+    Name = "Load Onto Transport",
+    Title = "TXT_KEY_SP_LOAD_ONTO_TRANSPORT",
+    OrderPriority = 250,
+    IconAtlas = "UNIT_ACTION_ATLAS",
+    PortraitIndex = 20,
+    ToolTip = "TXT_KEY_SP_LOAD_ONTO_TRANSPORT_HELP",
+    Condition = function(_, unit)
+        return #FindNearbyLandTransports(unit) > 0
+    end,
+    Disabled = function(_, unit)
+        return #GetLoadTargets(unit) == 0
+    end,
+    Action = function(_, unit, eClick)
+        if eClick == Mouse.eRClick then
+            StopLoadTargetMode()
+            return
+        end
+        if not unit or unit:IsDead() or unit:IsCargo() then return end
+        if g_LoadTargetMode and g_LoadTargetUnitID == unit:GetID() then
+            StopLoadTargetMode()
+        else
+            StartLoadTargetMode(unit)
+        end
+    end
+}
+LuaEvents.UnitPanelActionAddin(LoadOntoTransportButton)

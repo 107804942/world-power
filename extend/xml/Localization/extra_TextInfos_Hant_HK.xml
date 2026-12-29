@@ -145,6 +145,27 @@
 		<Row Tag="TXT_KEY_UNITCOMBAT_SETTLER">
 			<Text>移民單位</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO">
+			<Text>陸軍運載</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO_HELP">
+			<Text>可裝載 3 個陸軍單位。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO">
+			<Text>陸軍運載</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO_HELP">
+			<Text>可裝載 3 個陸軍單位。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT">
+			<Text>裝載到運輸單位</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT_HELP">
+			<Text>點擊後進入裝載模式：同格或相鄰一格內可容納的我方運輸單位（如 P1500、五牙）所在地塊會以黃色框標出，左鍵點擊該地塊即可裝載；右鍵或 Esc 取消。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_CARGO_COUNT">
+			<Text>已裝載 {1_number} 個陸軍單位</Text>
+		</Row>
 		<Row Tag="TXT_KEY_UNITCOMBAT_WORKER">
 			<Text>工人單位</Text>
 		</Row>

@@ -475,7 +475,6 @@
 			<GridY>2</GridY>
 			<PolicyBranchType>POLICY_BRANCH_INDUSTRY</PolicyBranchType>
 			<ProductionBeakerMod>50</ProductionBeakerMod>
-			<GreatEngineerRateModifier>50</GreatEngineerRateModifier>
 			<CultureCost>10</CultureCost>
 			<PortraitIndex>5</PortraitIndex>
 			<IconAtlas>ROG_POLICY_ATLAS</IconAtlas>
