@@ -1227,32 +1227,44 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					local buildingProduction = thisCity:GetProductionBuilding()
 					local projectProduction = thisCity:GetProductionProject()
 					local processProduction = thisCity:GetProductionProcess()
+
+					-- 计算当前在建项目的建造进度（供左侧图标的黄色进度环使用）
+					local progress, progressEnd = 0, 0
+					if unitProduction ~= -1 or buildingProduction ~= -1 or projectProduction ~= -1 then
+						local needed = thisCity:GetProductionNeeded() * 100
+						if needed and needed > 0 then
+							local change = thisCity:GetCurrentProductionDifferenceTimes100( false, false )
+							local stored = thisCity:GetProductionTimes100() + thisCity:GetCurrentProductionDifferenceTimes100( false, true ) - change
+							progress = stored / needed
+							progressEnd = ( stored + change ) / needed
+						end
+					end
 					
 					if unitProduction ~= -1 then
 						local index, atlas = UI.GetUnitPortraitIcon( unitProduction, thisCity:GetOwner() )
-						local tip = GetHelpTextForUnit( unitProduction, true )
+						local tip = GetHelpTextForUnit2( unitProduction )
 						-- 通过 LuaEvent 触发 EUI_ItemTooltip 的 handler
-						LuaEvents.EUI_ItemTooltip.Call( tip, index, atlas, unitProduction )
+						LuaEvents.EUI_ItemProgressTooltip.Call( tip, index, atlas, unitProduction, progress, progressEnd )
 						return ""
 					elseif buildingProduction ~= -1 then
 						local building = GameInfo.Buildings[ buildingProduction ]
 						local tip = GetHelpTextForBuilding( buildingProduction, false, false, thisCity:GetNumFreeBuilding(buildingProduction) > 0, thisCity )
-						LuaEvents.EUI_ItemTooltip.Call( tip, building and building.PortraitIndex, building and building.IconAtlas, nil )
+						LuaEvents.EUI_ItemProgressTooltip.Call( tip, building and building.PortraitIndex, building and building.IconAtlas, nil, progress, progressEnd )
 						return ""
 					elseif projectProduction ~= -1 then
 						local project = GameInfo.Projects[ projectProduction ]
 						local tip = GetHelpTextForProject( projectProduction, true, thisCity )
-						LuaEvents.EUI_ItemTooltip.Call( tip, project and project.PortraitIndex, project and project.IconAtlas, nil )
+						LuaEvents.EUI_ItemProgressTooltip.Call( tip, project and project.PortraitIndex, project and project.IconAtlas, nil, progress, progressEnd )
 						return ""
 					elseif processProduction ~= -1 then
 						local process = GameInfo.Processes[ processProduction ]
 						local tip = GetHelpTextForProcess( processProduction, true )
-						LuaEvents.EUI_ItemTooltip.Call( tip, process and process.PortraitIndex, process and process.IconAtlas, nil )
+						LuaEvents.EUI_ItemProgressTooltip.Call( tip, process and process.PortraitIndex, process and process.IconAtlas, nil )
 						return ""
 					else
 						local localizedCityName = Locale.ConvertTextKey( thisCity:GetNameKey() )
 						local tip = Locale.ConvertTextKey( "TXT_KEY_CITY_NOT_PRODUCING", localizedCityName )
-						LuaEvents.EUI_ItemTooltip.Call( tip, nil, nil, nil )
+						LuaEvents.EUI_ItemProgressTooltip.Call( tip, nil, nil, nil )
 						return ""
 					end
 				end )

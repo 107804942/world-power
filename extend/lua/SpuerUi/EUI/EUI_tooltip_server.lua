@@ -134,6 +134,9 @@ TTManager:GetTypeControlTable( "EUI_TopPanelProgressTooltip", g_TechProgressTool
 local g_ItemTooltipControls = {}
 TTManager:GetTypeControlTable( "EUI_ItemTooltip", g_ItemTooltipControls )
 
+local g_ItemProgressTooltipControls = {}
+TTManager:GetTypeControlTable( "EUI_ItemProgressTooltip", g_ItemProgressTooltipControls )
+
 --local g_PromotionIconIM2 = StackInstanceManager( "PromotionIcon2", "Image2", g_ItemTooltipControls.IconStack2 )
 
 local g_isCityStateLeaders, g_isBasicHelp, g_isScienceEnabled, g_isReligionEnabled
@@ -325,7 +328,8 @@ end
 -- unitID               ：可选；提供时填充免费晋升图标（与 tips.promotions 二者择一）
 --==========================================================
 include "StackInstanceManager"
-local g_PromotionRowIM = StackInstanceManager( "PromotionRow", "Row", g_ItemTooltipControls.PromotionList2 )
+-- 不绑定固定父控件，使用时由 GetInstance( parent ) 传入，这样可以同时给 EUI_ItemTooltip 与 EUI_ItemProgressTooltip 使用
+local g_PromotionRowIM = StackInstanceManager( "PromotionRow", "Row" )
 
 -- 晋升排序：PediaType 为 PEDIA_UNIT_CATEGORY 的晋升优先排在前面，其余按 ID 升序。
 local function ComparePromotions( a, b )
@@ -337,9 +341,7 @@ local function ComparePromotions( a, b )
 	return a.ID < b.ID
 end
 
-function ShowItemTooltip( tip, index, atlas, unitID )
-	local controls = g_ItemTooltipControls
-
+local function ShowItemTooltipOn( controls, tip, index, atlas, unitID, progress, progressEnd )
 	-- 防止 atlas 是数字（0/1），避免 IconHookup 报错
 	if type(atlas) ~= "string" then
 		atlas = nil
@@ -364,7 +366,20 @@ function ShowItemTooltip( tip, index, atlas, unitID )
 
 	-- 主图
 	controls.PortraitFrame2:SetHide( not ( atlas and IconHookup( index, 256, atlas, controls.Portrait2 ) ) )
-	controls.PortraitFrame2:SetAnchor( GetMousePos() > 300 and "L,C" or "R,C" )
+	if controls == g_ItemTooltipControls then
+		-- 普通物品提示保持原来的左右贴在框外侧、垂直居中
+		controls.PortraitFrame2:SetAnchor( GetMousePos() > 300 and "L,C" or "R,C" )
+	end
+
+	-- 黄色建造进度环（EUI_ItemProgressTooltip 专用；普通提示控件没有 ProgressMeter）
+	if controls.ProgressMeter then
+		if progress and progress > 0 then
+			controls.ProgressMeter:SetPercents( min( 1, progress ), min( 1, progressEnd or progress ) )
+			controls.ProgressMeter:SetHide( false )
+		else
+			controls.ProgressMeter:SetHide( true )
+		end
+	end
 
 	-- === 晋升行（仅当传了 unitID 且没在 table.promotions 里给文本时） ===
 	g_PromotionRowIM:ResetInstances()
@@ -395,7 +410,7 @@ function ShowItemTooltip( tip, index, atlas, unitID )
 	if showPromotions then
 		-- 优先渲染图标列表
 		controls.PromotionStack2:SetHide( false )
-		g_PromotionRowIM:Commit()
+		controls.PromotionList2:CalculateSize()
 	else
 		controls.PromotionStack2:SetHide( true )
 	end
@@ -426,6 +441,15 @@ function ShowItemTooltip( tip, index, atlas, unitID )
 	end
 end
 
+function ShowItemTooltip( tip, index, atlas, unitID )
+	return ShowItemTooltipOn( g_ItemTooltipControls, tip, index, atlas, unitID )
+end
+
+-- 带建造进度显示的物品提示（城市在建项目）
+function ShowItemProgressTooltip( tip, index, atlas, unitID, progress, progressEnd )
+	return ShowItemTooltipOn( g_ItemProgressTooltipControls, tip, index, atlas, unitID, progress, progressEnd )
+end
+
 --==========================================================
 -- EUI_ItemTooltip 类型的 tooltip handler
 -- 引擎通过 LuaEvents.EUI_ItemTooltip.Call(...) 调用它
@@ -437,6 +461,17 @@ LuaEvents.EUI_ItemTooltip.Add( function( tip, index, atlas, unitID )
 		ShowItemTooltip( tip, index, atlas, unitID )
 	end
 	-- 返回空字符串，避免引擎显示 ToolTipType 字面文本
+	return ""
+end )
+
+--==========================================================
+-- EUI_ItemProgressTooltip 类型的 handler（城市在建项目：左侧金边肖像 + 黄色建造进度环）
+-- 参数: tip, index, atlas, unitID, progress(0~1), progressEnd(含本回合的 0~1)
+--==========================================================
+LuaEvents.EUI_ItemProgressTooltip.Add( function( tip, index, atlas, unitID, progress, progressEnd )
+	if tip then
+		ShowItemProgressTooltip( tip, index, atlas, unitID, progress, progressEnd )
+	end
 	return ""
 end )
 
@@ -1602,6 +1637,11 @@ Controls.UnitTooltipTimer2:RegisterAnimCallback( function()
 	---g_ItemTooltipControls.PromotionText2:SetHide( false )
 	g_ItemTooltipControls.Box:ReprocessAnchoring()
 	g_ItemTooltipControls.Box:DoAutoSize()
+	if g_ItemProgressTooltipControls.Box then
+		g_ItemProgressTooltipControls.PortraitFrame2:SetHide( false )
+		g_ItemProgressTooltipControls.Box:ReprocessAnchoring()
+		g_ItemProgressTooltipControls.Box:DoAutoSize()
+	end
 end)
 
 

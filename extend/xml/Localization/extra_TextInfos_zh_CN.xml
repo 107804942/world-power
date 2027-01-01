@@ -147,18 +147,7 @@
 		<Row Tag="TXT_KEY_UNITCOMBAT_SETTLER">
 			<Text>移民单位</Text>
 		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO">
-			<Text>陆军运载</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO_HELP">
-			<Text>可装载 3 个陆军单位。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO">
-			<Text>陆军运载</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO_HELP">
-			<Text>可装载 3 个陆军单位。</Text>
-		</Row>
+
 		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT">
 			<Text>装载到运输单位</Text>
 		</Row>
@@ -4489,7 +4478,7 @@
 		<Row Tag="TXT_KEY_PROMOTION_LAND_BATTLESHIP_HELP">
 			<Text>
 				攻击时可造成50%溅射伤害，移动时会对相邻敌方单位造成10点伤害。
-				[NEWLINE]+400%最大生命值。
+				[NEWLINE]+400%最大生命值，可转载陆军单位。
 				[NEWLINE]克制堡垒，被[COLOR_NEGATIVE_TEXT]空军单位[ENDCOLOR]克制。
 				[NEWLINE]能够为5格内除自身外的陆军单位提供光环效果：免疫溅射和穿透伤害并且被攻击时受到的伤害减少10点。
 			</Text>
@@ -7032,12 +7021,12 @@
 
 
 		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET2">
-			<Text>坚固船仓</Text>
+			<Text>大型舰船</Text>
 		</Row>
 
 
 		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET2_HELP">
-			<Text>生命值上限+100%。</Text>
+			<Text>生命值上限+100%，可转载陆军单位。</Text>
 		</Row>
 
 
@@ -7893,7 +7882,7 @@
 				对反骑兵、反装甲单位+33%[ICON_STRENGTH]战斗力,对陆作战时+15%[ICON_STRENGTH]战斗力，攻城时不会一次性损失所有移动力且对城市+50%[ICON_STRENGTH]战斗力，无攻击次数限制。
 				[NEWLINE]5格范围内每死亡一个战斗单位，则该单位+1[ICON_MOVES]移动力(仅当本单位剩余移动力不超过5时可触发移动力增加效果)。
 				[NEWLINE]临近一格内每存在一个步兵系单位则增加8%[ICON_STRENGTH]战斗力。
-				[NEWLINE]近战攻击时，沿着直线方向对被攻击地块的后方5格内的所有敌方单位或城市造成100%的穿透伤害。
+				[NEWLINE]攻击时，以该单位所在地块为中心，沿着六角网格的六个直线方向对除被攻击地块以外的5格内的所有地块上的敌方单位或城市造成100%的穿透伤害。
 				[NEWLINE]本回合每次攻击后[ICON_STRENGTH]攻击力+5%。
 			</Text>
 		</Row>

@@ -128,18 +128,7 @@
 		<Row Tag="TXT_KEY_UNITCOMBAT_SETTLER">
 			<Text>Settler Units</Text>
 		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO">
-			<Text>Land Cargo</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO_HELP">
-			<Text>Can carry 3 land units.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO">
-			<Text>Land Cargo</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO_HELP">
-			<Text>Can carry 3 land units.</Text>
-		</Row>
+		
 		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT">
 			<Text>Load onto Transport</Text>
 		</Row>
@@ -4285,10 +4274,12 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_LAND_BATTLESHIP_HELP">
 			<Text>
-				Attacks deal 50% splash damage, and moving deals 10 damage to adjacent enemy units.[NEWLINE]+400% maximum hit points.[NEWLINE]Counters fortresses, and is countered by [COLOR_NEGATIVE_TEXT]air units[ENDCOLOR].[NEWLINE]Provides an aura to land units within 5 tiles other than itself: immunity to splash and penetrating damage, and 10 less damage taken when attacked.
+				Deals 50% splash damage when attacking, and deals 10 damage to adjacent enemy units when moving.
+				[NEWLINE]+400% Max HP. Can transport Land units.
+				[NEWLINE]Strong against Forts, and weak against [COLOR_NEGATIVE_TEXT]Air units[ENDCOLOR].
+				[NEWLINE]Provides an aura to friendly Land units within 5 tiles (except itself): they are immune to splash and piercing damage, and take 10 less damage when attacked.
 			</Text>
 		</Row>
-
 		<Row Tag="TXT_KEY_PROMOTION_LAND_BATTLESHIP_EFFECT">
 			<Text>Wall of Sighs</Text>
 		</Row>
@@ -6718,12 +6709,12 @@
 
 
 		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET2">
-			<Text>Reinforced Hull</Text>
+			<Text>Large Ship</Text>
 		</Row>
 
 
 		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET2_HELP">
-			<Text>+100% maximum hit points.</Text>
+			<Text>+100% Max HP. Can transport Land units.</Text>
 		</Row>
 
 
@@ -7485,7 +7476,11 @@
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_ANTI_ANTI_MOUNTED_BONUS_HELP">
 			<Text>
-				+33% [ICON_STRENGTH] Combat Strength against anti-cavalry and anti-armor units, +15% [ICON_STRENGTH] Combat Strength in land combat; when attacking cities it does not lose all its Movement at once and gains +50% [ICON_STRENGTH] Combat Strength against cities, with no limit on the number of attacks.[NEWLINE]For each combat unit that dies within 5 tiles, this unit gains +1 [ICON_MOVES] Movement (the Movement increase only triggers when its remaining Movement is 5 or less).[NEWLINE]+8% [ICON_STRENGTH] Combat Strength for each infantry unit within 1 tile.[NEWLINE]When making a melee attack, deals 100% penetrating damage along a straight line to all enemy units or cities up to 5 tiles behind the attacked tile.[NEWLINE]Each attack this turn +5% [ICON_STRENGTH] Attack.
+				+33% [ICON_STRENGTH] Combat Strength against anti-cavalry and anti-armor units, +15% [ICON_STRENGTH] Combat Strength in land combat; when attacking cities it does not lose all its Movement at once and gains +50% [ICON_STRENGTH] Combat Strength against cities, with no limit on the number of attacks.
+				[NEWLINE]For each combat unit that dies within 5 tiles, this unit gains +1 [ICON_MOVES] Movement (the Movement increase only triggers when its remaining Movement is 5 or less).
+				[NEWLINE]+8% [ICON_STRENGTH] Combat Strength for each infantry unit within 1 tile.
+				[NEWLINE]When attacking, centered on this unit's tile, deals 100% penetration damage to enemy units or cities on all tiles within 5 tiles along the six straight-line directions of the hex grid, excluding the attacked tile.
+				[NEWLINE]Each attack this turn +5% [ICON_STRENGTH] Attack.
 			</Text>
 		</Row>
 

@@ -1216,7 +1216,7 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_P1500</UnitType>
-			<PromotionType>PROMOTION_P1500_CARGO</PromotionType>
+			<PromotionType>PROMOTION_CARGO_VI</PromotionType>
 		</Row>
 
 
@@ -2478,13 +2478,11 @@
 			<UnitType>UNIT_SUI_FLEET</UnitType>
 			<PromotionType>PROMOTION_SUNDER_2</PromotionType>
 		</Row>
+
 		<Row>
 			<UnitType>UNIT_SUI_FLEET</UnitType>
-			<PromotionType>PROMOTION_SUI_FLEET_CARGO</PromotionType>
+			<PromotionType>PROMOTION_CARGO_VI</PromotionType>
 		</Row>
-		
-		
-		
 
 		<Row>
 			<UnitType>UNIT_SPARTAN300</UnitType>

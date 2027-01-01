@@ -145,18 +145,7 @@
 		<Row Tag="TXT_KEY_UNITCOMBAT_SETTLER">
 			<Text>移民單位</Text>
 		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO">
-			<Text>陸軍運載</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET_CARGO_HELP">
-			<Text>可裝載 3 個陸軍單位。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO">
-			<Text>陸軍運載</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_P1500_CARGO_HELP">
-			<Text>可裝載 3 個陸軍單位。</Text>
-		</Row>
+	
 		<Row Tag="TXT_KEY_SP_LOAD_ONTO_TRANSPORT">
 			<Text>裝載到運輸單位</Text>
 		</Row>
@@ -4495,12 +4484,11 @@
 		<Row Tag="TXT_KEY_PROMOTION_LAND_BATTLESHIP_HELP">
 			<Text>
 				攻擊時可造成50%濺射傷害，移動時會對相鄰敵方單位造成10點傷害。
-				[NEWLINE]+400%最大生命值。
-				[NEWLINE]剋制堡壘，被[COLOR_NEGATIVE_TEXT]空軍單位[ENDCOLOR]剋制。
+				[NEWLINE]+400%最大生命值，可裝載陸軍單位。
+				[NEWLINE]克制堡壘，被[COLOR_NEGATIVE_TEXT]空軍單位[ENDCOLOR]克制。
 				[NEWLINE]能夠為5格內除自身外的陸軍單位提供光環效果：免疫濺射和穿透傷害並且被攻擊時受到的傷害減少10點。
 			</Text>
 		</Row>
-
 		<Row Tag="TXT_KEY_PROMOTION_LAND_BATTLESHIP_EFFECT">
 			<Text>嘆息之壁</Text>
 		</Row>
@@ -7030,12 +7018,12 @@
 
 
 		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET2">
-			<Text>堅固船倉</Text>
+			<Text>大型艦船</Text>
 		</Row>
 
 
 		<Row Tag="TXT_KEY_PROMOTION_SUI_FLEET2_HELP">
-			<Text>生命值上限+100%。</Text>
+			<Text>生命值上限+100%，可裝載陸軍單位。</Text>
 		</Row>
 
 
@@ -7906,7 +7894,7 @@
 				對反騎兵、反裝甲單位+33%[ICON_STRENGTH]戰鬥力,對陸作戰時+15%[ICON_STRENGTH]戰鬥力，攻城時不會一次性損失所有移動力且對城市+50%[ICON_STRENGTH]戰鬥力，無攻擊次數限制。
 				[NEWLINE]5格範圍內每死亡一個戰鬥單位，則該單位+1[ICON_MOVES]移動力(僅當本單位剩餘移動力不超過5時可觸發移動力增加效果)。
 				[NEWLINE]臨近一格內每存在一個步兵系單位則增加8%[ICON_STRENGTH]戰鬥力。
-				[NEWLINE]近戰攻擊時，沿著直線方向對被攻擊地塊的後方5格內的所有敵方單位或城市造成100%的穿透傷害。
+				[NEWLINE]攻擊時，以該單位所在地塊為中心，沿著六角網格的六個直線方向對除被攻擊地塊以外的5格內的所有地塊上的敵方單位或城市造成100%的穿透傷害。
 				[NEWLINE]本回合每次攻擊後[ICON_STRENGTH]攻擊力+5%。
 			</Text>
 		</Row>

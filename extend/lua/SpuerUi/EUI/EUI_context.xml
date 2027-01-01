@@ -65,6 +65,27 @@
 		</Grid>
 	</ToolTipType>
 
+	<!-- 城市在建项目提示（图二样式）：左侧金边圆形肖像 + 黄色建造进度环 -->
+	<ToolTipType Name="EUI_ItemProgressTooltip" >
+		<Grid ID="Box" Size="530,90" Offset="8.0" Padding="8,8" Style="GridBlack8" NoClip="1" >
+			<!-- 左侧文本主容器 -->
+			<Stack ID="TextStack" Offset="12,12" StackGrowth="Down" Padding="4">
+				<Label ID="Text2" WrapWidth="300" ColorSet="Beige_Black_Alpha" Font="TwCenMT14"/>
+				<!-- 晋升区容器（仅在有晋升时显示） -->
+				<Stack ID="PromotionStack2" StackGrowth="Down" Hidden="1" Padding="0">
+					<Stack ID="PromotionList2" StackGrowth="Down" Padding="0"/>
+				</Stack>
+				<Label ID="Text3" WrapWidth="300" ColorSet="Beige_Black_Alpha" Font="TwCenMT14" LeadingOffset="-2"/>
+			</Stack>
+			<!-- 左侧圆形肖像：圆底 + 黄色进度环 + 金边圆框 + 肖像，锚在框的左上角外侧 -->
+			<Image ID="PortraitFrame2" Anchor="L,T" Offset="0,0" AnchorSide="O.i" Size="256,256" Texture="ProductionPanelBack.dds">
+				<Meter ID="ProgressMeter" Anchor="C,C" Size="256,256" Texture="ProductionPanelMeter.dds" HasShadow="1" Hidden="1"/>
+				<Image Anchor="C,C" Size="256,256" Texture="ProductionPanelFrame.dds"/>
+				<Image ID="Portrait2" Anchor="C,C" Size="256,256"/>
+			</Image>
+		</Grid>
+	</ToolTipType>
+
 	<!-- 新增：用于在晋升列表中复制的一行（图标 + 名字） -->
 <Instance Name="PromotionRow">
     <Stack ID="Row" StackGrowth="Right" Padding="4">
